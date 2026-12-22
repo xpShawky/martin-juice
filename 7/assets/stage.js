@@ -5,10 +5,10 @@ export const small = matchMedia('(max-width: 899px)');
 const here = new URL('.', import.meta.url), made = new URL('../made/', here), footage = new URL('../../shared/making/', here);
 const ease = 'cubic-bezier(.2,.8,.2,1)';
 
-/** drinks that are made inside their own photographed cup. A second one is one more entry here. */
+/** drinks that are made in front of you. The film is the whole cup and its last frame is the approved picture. A second one is one more entry here. */
 export const MADE = {
   's-choco-pom': {
-    pack: { s: 'film/pom-s.pack', l: 'film/pom-l.pack' }, cup: 'cup_chocopom', done: 'pom-done',
+    pack: { s: 'film/pom-s.pack', l: 'film/pom-l.pack' }, cup: 'pom-empty',
     steps: [{ ar: 'الرمان', en: 'Pomegranate' }, { ar: 'الشوكولاتة', en: 'Chocolate' }, { ar: 'رمان تاني', en: 'More pomegranate' }, { ar: 'الشوكولاتة لحد فوق', en: 'Chocolate to the top' }].map((s, k) => ({ ...s, pic: `pom-${k + 1}` })),
   },
 };
@@ -28,9 +28,9 @@ export const scaleOf = (it, size) => { const k = Math.max(0, it.sizes.findIndex(
 const kind = (it, size) => (it.sizes.find((z) => z.id === size)?.pic || it.sizes[0]?.pic || it.pic)[0];
 export const px = () => (small.matches ? 640 : 1100);
 
-/** one cup standing on the floor: its shadow, its reflection, itself. own: where it is made in front of you its last frame stays; everywhere else the approved picture */
-export function cup(it, size, p = px(), eager = false, own = false) {
-  const url = own && MADE[it.id] ? new URL(`img/${MADE[it.id].done}-${p}.webp`, here).href : shop.img(it, size, p), d = document.createElement('div'); d.className = `cup k-${kind(it, size)}`; d.dataset.of = `${it.id}:${size || ''}`;
+/** one cup standing on the floor: its shadow, its reflection, itself. */
+export function cup(it, size, p = px(), eager = false) {
+  const url = shop.img(it, size, p), d = document.createElement('div'); d.className = `cup k-${kind(it, size)}`; d.dataset.of = `${it.id}:${size || ''}`;
   d.innerHTML = `<i class="sh"></i><span class="rf"><img src="${url}" alt="" draggable="false" decoding="async"></span><img class="me" src="${url}" alt="" width="1100" height="1500" draggable="false" ${eager ? 'fetchpriority="high"' : 'decoding="async"'}>`;
   d.style.setProperty('--k', scaleOf(it, size)); return d;
 }
@@ -58,7 +58,7 @@ class Film {
     })().catch((e) => { this.no(e); throw e; }));
   }
   pic(k) { if (k >= this.have) return null; let p = this.pics.get(k); if (!p) { p = { }; createImageBitmap(new Blob([this.buf.slice(this.o[k], this.o[k] + this.h.sizes[k])], { type: 'image/webp' })).then((i) => { p.i = i; if (this.want === k) this.draw(k); }, () => { p.bad = true; }); this.pics.set(k, p); if (this.pics.size > 36) for (const [j, q] of this.pics) if (q.i && (j < k - 6 || j > k + 16)) { q.i.close(); this.pics.delete(j); } } return p; }
-  draw(k) { const p = this.pic(k); if (p?.bad) { this.k = k; return true; } if (!p?.i) return false; const x = this.c.getContext('2d'); x.clearRect(0, 0, this.c.width, this.c.height); x.drawImage(p.i, 0, 0); if (this.m) { const y = this.m.getContext('2d'); y.clearRect(0, 0, this.m.width, this.m.height); y.drawImage(p.i, 0, 0, this.m.width, this.m.height); } this.k = k; return true; }
+  draw(k) { const p = this.pic(k); if (p?.bad) { this.k = k; return true; } if (!p?.i) return false; const x = this.c.getContext('2d'); x.clearRect(0, 0, this.c.width, this.c.height); x.drawImage(p.i, 0, 0, this.c.width, this.c.height); this.up?.(); if (this.m) { const y = this.m.getContext('2d'); y.clearRect(0, 0, this.m.width, this.m.height); y.drawImage(p.i, 0, 0, this.m.width, this.m.height); } this.k = k; return true; }
   show(k) { this.stop(); this.want = k; this.draw(k); }
   stop() { this.run = null; this.want = -1; }
   /** plays from one place to another (0..1). True when it reached the end, false when something newer took over */
@@ -68,13 +68,14 @@ class Film {
   }
 }
 
-/** a cup that can be made in front of you: the contents stand behind the empty photographed cup, the finished picture closes it */
+/** a cup that can be made in front of you: the empty cup stands there until the film draws, the film ends as the picture itself */
 export class Maker {
   constructor(box, id) {
     const m = MADE[id]; this.box = box; this.m = m; box.classList.add('made'); const u = new URL(`${m.cup}-${px()}.webp`, made).href, me = box.querySelector('.me'), rf = box.querySelector('.rf');
     const w = document.createElement('div'); w.className = 'inside'; w.innerHTML = `<canvas></canvas><img src="${u}" alt="" draggable="false">`; me.before(w);
     const r = document.createElement('div'); r.className = 'inside'; r.innerHTML = `<canvas></canvas><img src="${u}" alt="" draggable="false">`; rf.prepend(r);
     this.film = new Film(w.firstChild, r.firstChild, new URL(m.pack[small.matches ? 's' : 'l'], here).href);
+    this.film.up = () => { box.classList.add('drawn'); this.film.up = null; };
     this.film.tick = (p) => this.mark?.(this.ends.findLastIndex((e, k) => k < this.ends.length - 1 && p >= e - .001));
   }
   get ends() { return this.film.h?.steps || [0, .244, .542, .756, 1]; }

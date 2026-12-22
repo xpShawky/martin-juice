@@ -48,8 +48,8 @@ h1,h2{font-family:var(--big);font-weight:800;line-height:1.28;text-wrap:balance}
 .sh{position:absolute;pointer-events:none;filter:contrast(1);width:204.5%;height:25%;left:-52.25%;bottom:-13.4%;background:url(img/shadow.webp) center/100% 100% no-repeat}.k-b .sh{transform:scaleX(1.24)}.k-g .sh,.k-h .sh{transform:scale(.94)}
 .rf{position:absolute;left:0;width:100%;top:98.7%;height:27%;overflow:hidden;opacity:.42;filter:blur(1.4px);-webkit-mask:linear-gradient(#000,rgba(0,0,0,.3) 45%,transparent 92%);mask:linear-gradient(#000,rgba(0,0,0,.3) 45%,transparent 92%)}
 .rf>img,.rf>.inside{height:370.37%;transform:scaleY(-1) scaleX(var(--k));bottom:auto}.k-b .rf{opacity:.34}
-/* made in its own cup: contents behind, the empty photographed cup before them, the finished picture closes it */
-.made .inside{opacity:0;transition:opacity 0s .3s}.made.empty .inside{opacity:1;transition:none}.made .me,.made .rf>img{transition:opacity .3s ease-out}.made.empty>.me,.made.empty .rf>img{opacity:0;transition:opacity .1s}
+/* made in front of you: the empty cup, then the film, whose last frame is the picture itself */
+.made .inside{opacity:0;transition:opacity 0s .3s}.made.empty .inside{opacity:1;transition:none}.made.drawn .inside>img{display:none}.made .me,.made .rf>img{transition:opacity .3s ease-out}.made.empty>.me,.made.empty .rf>img{opacity:0;transition:none}
 .pick{display:none}.backto{position:absolute;top:var(--head);inset-inline-start:var(--pad);display:flex;align-items:center;gap:4px;min-height:44px;font-weight:600;color:var(--ink);z-index:7}.backto svg{transform:scaleX(-1)}html[dir=rtl] .backto svg{transform:none}
 
 /* the words of a drink */
