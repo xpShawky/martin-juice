@@ -1,5 +1,5 @@
 import { shop } from '../../shared/shop.js'; import { route } from '../../shared/ui/route.js'; import { opening } from '../../shared/ui/opening.js'; import { T } from './words.js';
-import { $, $$, I, bump, cup, draft, esc, money, nav, playFilm, sync } from './parts.js';
+import { $, $$, I, bump, cup, draft, esc, money, nav, pressFilm, runFilms, sync } from './parts.js';
 import { home, ink, light } from './home.js'; import { branches, drink, drinkSync, lost, menu, pick, setDraft, toGroup } from './pages.js';
 import { leave, order, orderClick, orderInput, orderSync, setBranch, status, statusSync, submit } from './order.js';
 const v = $('#view'), head = $('#head'), bar = $('#bar'), sheet = $('#sheet'); let page = '', at = {}, key = ''; history.scrollRestoration = 'manual';
@@ -28,20 +28,20 @@ const closeSheet = () => { if (sheet.open) sheet.close(); };
 const foot = () => `<footer class="foot"><div class="wrap"><div class="f-a">${logo()}<p>${esc(T('foot'))}</p></div><nav aria-label="${esc(shop.w('menu'))}">${shop.groups.map((g) => `<a href="#/menu/${g.id}">${esc(shop.t(g.name))}</a>`).join('')}</nav><nav aria-label="Martin"><a href="#/branches">${esc(shop.w('branches'))}</a><a href="#/order">${esc(T('order'))}</a><a href="tel:${shop.hotline}">${esc(T('call'))}</a><button type="button" class="lang" data-lang lang="${shop.lang === 'ar' ? 'en' : 'ar'}">${T('lang')}</button></nav></div></footer>`;
 const paint = (r) => { const { id, sub } = parts(r); document.title = T('title'); $('#skip').textContent = T('skip'); page = ['home', 'menu', 'drink', 'order', 'status', 'branches'].includes(r.page) ? r.page : 'home'; document.body.dataset.page = page; if (page !== 'order') leave();
   if (page === 'menu') menu(v, id); else if (page === 'drink') { if (!drink(v, id, sub)) lost(v); else document.title = `${shop.t(shop.item(id).name)} · ${T('title')}`; } else if (page === 'order') order(v); else if (page === 'status') status(v); else if (page === 'branches') branches(v); else home(v);
-  v.insertAdjacentHTML('beforeend', foot()); sync(v); drawHead(); drawBar(); return { id }; };
+  v.insertAdjacentHTML('beforeend', foot()); sync(v); runFilms(v); drawHead(); drawBar(); return { id }; };
 const draw = (r) => { closeSheet(); const same = r.page === 'menu' && page === 'menu' && $('.menu'); const { id } = parts(r); if (same) { key = location.hash; return toGroup(id || shop.groups[0].id, true); } key = location.hash; paint(r); const y = popped && !nav.pushed ? at[key] : 0; popped = nav.pushed = false; if (y != null && y > 0) scrollTo({ top: y, behavior: 'instant' }); else if (!(page === 'menu' && id && toGroup(id))) scrollTo({ top: 0, behavior: 'instant' }); headInk(); if (r.from) v.focus({ preventScroll: true }); };
 let popped = false; addEventListener('popstate', () => { popped = true; }); const go = (p, el) => { nav.pushed = true; route.go(p, el); };
 const headInk = () => { if (page === 'home') ink(); else head.dataset.on = page === 'drink' && scrollY < 12 ? 'clear' : 'solid'; };
 let tick = 0; addEventListener('scroll', () => { at[key] = scrollY; if (!tick) tick = requestAnimationFrame(() => { tick = 0; headInk(); }); }, { passive: true });
 
 /* ---- one listener for every tap ---- */
-addEventListener('click', (e) => { const t = e.target.closest('a,button,[data-film]'); if (!t) return; const d = t.dataset;
+addEventListener('click', (e) => { const t = e.target.closest('a,button'); if (!t) return; const d = t.dataset;
   if (d.by) { const s = t.parentElement; return bump(s.dataset.i, s.dataset.z, +d.by, 'own' in s.dataset); }
   if (page === 'order' && orderClick(e)) return;
   if (d.size) return pick(d.size); if ('nw' in d) { t.hidden = true; const x = t.nextElementSibling; x.hidden = false; return x.firstElementChild.focus(); }
   if ('sheet' in d) return openSheet(); if ('close' in d) return closeSheet();
   if ('lang' in d) { const y = scrollY; closeSheet(); shop.setLang(shop.lang === 'ar' ? 'en' : 'ar'); paint(route.now); headInk(); scrollTo({ top: y, behavior: 'instant' }); return; }
-  if (d.film) return playFilm(t);
+  if (d.film || 'room' in d) return pressFilm(t);
   if (d.branch) { setBranch(d.branch); $$('[data-branch]').forEach((b) => { const on = b.dataset.branch === d.branch; b.setAttribute('aria-pressed', on); b.textContent = T(on ? 'chosen' : 'pickHere'); }); return; }
   if ('usual' in d) { if (!shop.count) shop.repeat(); else for (const l of shop.last?.cart || []) shop.add(l.item, l.size, l.qty, l.note); return go('order'); }
   const h = t.getAttribute('href'); if (h?.startsWith('#/')) { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); if (h === location.hash || (h === '#/' && page === 'home')) { closeSheet(); const g = h.split('/')[2]; if (page === 'menu' && g) toGroup(g, true); else scrollTo({ top: 0 }); return; } const pic = d.go && ($(`[data-hand-id="${CSS.escape(d.go)}"]`, t.closest('.card,.world,section') || document)); go(h.slice(2), pic || null); } });

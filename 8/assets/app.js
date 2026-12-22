@@ -1,4 +1,4 @@
-import { shop } from '../../shared/shop.js'; import { route } from '../../shared/ui/route.js'; import { Slider } from '../../shared/ui/slider.js'; import { warm } from '../../shared/ui/swap.js';
+import { shop } from '../../shared/shop.js'; import { route } from '../../shared/ui/route.js'; import { Slider } from '../../shared/ui/slider.js'; import { warm } from '../../shared/ui/swap.js'; import { Row } from '../../shared/ui/reels.js';
 import { slabs, groundOf, gimg, ledge, scaleOf, fill, broad, label, makingOf, film, poster } from './data.js';
 const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)], main = $('#main'), top = $('#top'), dock = $('#dock'), burger = $('#burger');
 const T = (ar, en) => (shop.lang === 'en' ? en : ar), esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -84,13 +84,13 @@ const turned = (k) => { st.at = k; hydrate(k); $$('#pager>.slab').forEach((s, j)
   $$('#chips button').forEach((b, j) => b.setAttribute('aria-current', j === k)); const c = $$('#chips button')[k], box = $('#chips'); if (c && box) { const a = c.getBoundingClientRect(), b = box.getBoundingClientRect(); box.scrollBy({ left: a.left + a.width / 2 - b.left - b.width / 2, behavior: still.matches ? 'auto' : 'smooth' }); }
   const next = () => { hydrate(k + 1); hydrate(k - 1); }; 'requestIdleCallback' in window ? requestIdleCallback(next, { timeout: 500 }) : setTimeout(next, 200); };
 
-// ---------- how it is made: small upright pictures; press one and that one moves, once ----------
+// ---------- how it is made: small upright films that run by themselves, in order, while they stand in the middle of the screen; a press jumps to a step or stops the running one ----------
 const frames = (m, title, cls = '') => `<section class="made ${cls}"><h2>${title}</h2><div class="strip">${m.steps.map((s) => `<button class="fr" data-film="${film(s.film)}" aria-label="${T('شغّل', 'Play')}: ${shop.t(s)}"><span class="fp"><img data-near="${poster(s.poster)}" alt=""><i class="pl">${I.play}</i></span><span class="cap">${shop.t(s)}</span></button>`).join('')}</div></section>`;
-const stopFilms = (but) => $$('.fr video').forEach((v) => { if (v.closest('.fr') !== but) { v.pause(); v.remove(); } });
-const playFilm = (b) => { const old = $('video', b); if (old) { old.paused ? old.play() : old.pause(); return; } stopFilms(b); const v = document.createElement('video'); Object.assign(v, { muted: true, playsInline: true, src: b.dataset.film }); v.setAttribute('playsinline', ''); $('img', b).after(v); v.play().catch(() => {}); v.onended = () => v.remove(); };
-const eyes = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) $$('video', e.target).forEach((v) => v.pause()); }));
-const watchFilms = () => $$('.made').forEach((m) => eyes.observe(m));
-const made = (id, title, cls, ok = () => true) => makingOf(id).then((m) => { const h = $('#mk'); if (m && h && ok()) { h.outerHTML = frames(m, title, cls); watchFilms(); later(); } });
+const along = (box, el) => { if (box.scrollWidth < box.clientWidth + 5) return; const a = box.getBoundingClientRect(), b = el.getBoundingClientRect(); box.scrollBy({ left: b.left + b.width / 2 - a.left - a.width / 2, behavior: still.matches ? 'auto' : 'smooth' }); }; // the strip moves with the running step, never the page
+let row = null; const endFilms = () => { row?.end(); row = null; };
+const runFilms = () => { endFilms(); const box = $('.made .strip'), el = $$('.fr', box); row = new Row(box, el.map((b) => ({ el: $('.fp', b), src: b.dataset.film })), { change: (k) => along(box, el[k]) }); };
+const pressFilm = (b) => row?.toggle($$('.fr', row.box).indexOf(b));
+const made = (id, title, cls, ok = () => true) => makingOf(id).then((m) => { const h = $('#mk'); if (m && h && ok()) { h.outerHTML = frames(m, title, cls); runFilms(); later(); } });
 
 // ---------- a drink in the menu: its own fruit out of focus, one cup, one price, one + ----------
 const cell = (i) => { const g = groundOf(i); return `<article class="cell" style="${skin(g)}"><div class="ph"><img class="mir" src="${gimg(g, wide.matches ? 'ws' : 'ps')}" alt="" loading="lazy"></div><div class="face"></div><div class="two">${cup(i, { w: wide.matches ? 340 : 170, lazy: true, hand: `data-hand-id="${i.id}"` })}</div><div class="inf"><h3><a class="nm" href="#/drink/${i.id}">${name(i)}</a></h3>${buy(i)}</div></article>`; };
@@ -181,7 +181,7 @@ document.addEventListener('click', (e) => { const t = e.target, h = (q) => t.clo
   if (h('[data-burger]')) return openBurger(); if (h('[data-x]') || t === burger) return shut(); if (h('#burger a')) shut();
   if ((b = h('[data-tab]'))) { st.tab[b.dataset.s] = b.dataset.tab; const s = list.find((x) => x.id === b.dataset.s), el = h('.slab'), x = $('.tabs', el).scrollLeft; el.innerHTML = pageBody(s, 1); wake(el); $('.tabs', el).scrollLeft = x; $('.tabs [aria-current]', el).focus({ preventScroll: true }); fit(el); return; }
   if ((b = h('button[data-page]'))) { const k = Number(b.dataset.page), d = k - pager.i; if (Math.abs(d) > 1) { hydrate(k); pager.p = k - Math.sign(d) * .3; } return pager.go(k); } if ((b = h('[data-to]'))) return toGroup(b.dataset.to); if (h('[data-back]')) return route.back('');
-  if ((b = h('.fr'))) return playFilm(b);
+  if ((b = h('.fr'))) return pressFilm(b);
   if ((b = h('.fan .slab:not(.on)'))) return openFan(Number(b.parentElement.dataset.row), Number(b.dataset.k)); if ((b = h('[data-open]'))) return;
   if ((b = h('.drink'))) { if (matchMedia('(hover:none)').matches && h('.ph,.cup')) b.dataset.f = b.dataset.f === 'fruit' || h('.cup') ? 'cup' : 'fruit'; if (h('.cup')) return; }
   if ((b = h('.cup[data-go]')) && !h('.order,.status')) return route.go('drink/' + b.dataset.go, $('.pics', b)); });
@@ -197,6 +197,6 @@ document.addEventListener('submit', async (e) => { if (e.target.id !== 'fm') ret
 addEventListener('scroll', () => { const s = scrollY > 40; if (top.classList.contains('sld') !== s) top.classList.toggle('sld', s); if (scrollY > 0) moved(); st.y = scrollY; }, { passive: true }); addEventListener('wheel', () => moved(), { passive: true });
 
 const moved = () => { second(); if (!st.moved) { st.moved = 1; near(); } };
-let was = null; const draw = (r) => { if (was) st.scroll[was] = st.y ?? scrollY; pager = null; stopFilms(); shut(); const p = page[r.page] ? r.page : 'home'; document.body.dataset.p = p; page[p](r); drawTop(); drawDock(); was = location.hash; if (!r.id || r.page === 'drink') scrollTo(0, ['drink', 'order', 'status'].includes(r.page) ? 0 : st.scroll[was] || 0); later(); if (scrollY > 0) moved(); document.title = r.page === 'drink' && shop.item(r.id) ? `${name(shop.item(r.id))}, Martin Juice` : 'Martin Juice'; fit(); };
+let was = null; const draw = (r) => { if (was) st.scroll[was] = st.y ?? scrollY; pager = null; endFilms(); shut(); const p = page[r.page] ? r.page : 'home'; document.body.dataset.p = p; page[p](r); drawTop(); drawDock(); was = location.hash; if (!r.id || r.page === 'drink') scrollTo(0, ['drink', 'order', 'status'].includes(r.page) ? 0 : st.scroll[was] || 0); later(); if (scrollY > 0) moved(); document.title = r.page === 'drink' && shop.item(r.id) ? `${name(shop.item(r.id))}, Martin Juice` : 'Martin Juice'; fit(); };
 history.scrollRestoration = 'manual';
 await shop.ready; clean(); route.on(draw); shop.on('change', patch); shop.on('lang', () => { st.scroll = {}; draw(route.now); }); shop.on('status', () => { if (route.now.page === 'status') drawStatus(); else drawTop(); }); wide.addEventListener('change', () => draw(route.now)); route.start(); intro();

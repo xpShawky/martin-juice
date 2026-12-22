@@ -1,4 +1,4 @@
-import { shop } from '../../shared/shop.js'; import { route } from '../../shared/ui/route.js'; import { opening } from '../../shared/ui/opening.js'; import { warm } from '../../shared/ui/swap.js'; import { Frames } from '../../shared/ui/frames.js';
+import { shop } from '../../shared/shop.js'; import { route } from '../../shared/ui/route.js'; import { opening } from '../../shared/ui/opening.js'; import { warm } from '../../shared/ui/swap.js'; import { Frames } from '../../shared/ui/frames.js'; import { Row } from '../../shared/ui/reels.js';
 import { $, $$, esc, w, name, film, groups, inGroup, wallList, feedList, notes, choice, one, round, shelf, thumb, wake, sync, minis, url, cut, scaleOf } from './parts.js';
 import { Wall } from './wall.js'; import { Feed } from './feed.js'; import { Pool, lean } from './player.js';
 await shop.ready;
@@ -76,14 +76,20 @@ const P = {
       <section class="with"><h2>${own ? esc({ ar: `كمان من ${shop.t(g?.name)}`, en: `More ${shop.t(g?.name).toLowerCase()}` }[shop.lang]) : w('moreAll')}</h2>${shelf(near, s ? 5 : 2)}</section>${foot()}</article>`;
     scrollTo(0, 0); if (i.sizes.length > 1) i.sizes.forEach((z) => warm(cut(i, z, 900)));
     const inp = $('.note input', page); inp?.addEventListener('input', () => { const old = notes[i.id] || '', v = inp.value.trim().slice(0, 60); notes[i.id] = v; shop.cart.filter((l) => l.item === i.id && ((l.note || '') === old || !l.note)).forEach((l) => shop.edit(l.key, { note: v })); }); inp?.addEventListener('keydown', (e) => e.key === 'Enter' && inp.blur());
-    if (f) this.scrub(f); if (steps.length > 2) this.making();
+    const side = f && this.scrub(f); if (steps.length > 2) this.making(side);
   },
-  /** the steps stand still; pressing one shows that step once */
-  making() { const v = document.createElement('video'); v.muted = v.playsInline = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.tabIndex = -1; const off = () => { v.pause(); v.classList.remove('on'); }; v.addEventListener('ended', off); v.addEventListener('timeupdate', () => v.currentTime > .04 && !v.ended && v.classList.add('on')); $('.made', page).addEventListener('click', (e) => { const b = e.target.closest('[data-src]'); if (!b) return; const bx = $('.film', b); v.classList.remove('on'); if (v.parentElement !== bx) { bx.append(v); v.src = b.dataset.src; } else v.currentTime = 0; v.play().catch(() => {}); }); clean.push(() => { v.pause(); v.removeAttribute('src'); v.load(); }); },
-  /** the film at the side of the drink: it runs by itself, and the line under it can be held */
+  /** the steps run by themselves, in order, while they stand in the middle of the screen; a press jumps to a step or stops the running one. The film beside the cup rests meanwhile */
+  making(side) {
+    const ol = $('.made ol', page), el = $$('[data-src]', ol), calm = matchMedia('(prefers-reduced-motion: reduce)');
+    const along = (k) => { if (ol.scrollWidth < ol.clientWidth + 5) return; const a = ol.getBoundingClientRect(), b = el[k].getBoundingClientRect(); ol.scrollBy({ left: b.left + b.width / 2 - a.left - a.width / 2, behavior: calm.matches ? 'auto' : 'smooth' }); }; // the strip moves with the running step, never the page
+    const row = new Row(ol, el.map((b) => ({ el: $('.film', b), src: b.dataset.src })), { change: along }), eye = new MutationObserver(() => side?.(!!ol.dataset.run));
+    eye.observe(ol, { attributes: true, attributeFilter: ['data-run'] }); ol.addEventListener('click', (e) => { const k = el.indexOf(e.target.closest('[data-src]')); if (k >= 0) row.toggle(k); }); clean.push(() => { eye.disconnect(); row.end(); });
+  },
+  /** the film at the side of the drink: it runs by itself, and the line under it can be held. What it gives back rests it while other films run */
   scrub(f) {
-    const box = $('.reelside .film', page), cv = $('canvas', box), sc = $('.scrub', page); if (!sc) { const pool = new Pool(1), io = new IntersectionObserver((l) => pool.want(l.at(-1).isIntersecting ? [{ box, film: f }] : [])); io.observe(box); clean.push(() => { io.disconnect(); pool.stop(); }); return; }
-    const knob = $('.knob', sc), lab = $('b', sc), us = $$('u', sc), sg = shop.dir === 'rtl' ? -1 : 1, pool = new Pool(1), fr = new Frames(cv, f.pack); let p = f.k, held = false, dead = false, last = -1, raf = 0;
+    const box = $('.reelside .film', page), cv = $('canvas', box), sc = $('.scrub', page), pool = new Pool(1); let seen = false, rest = false; const go = () => pool.want(seen ? [{ box, film: f, play: !rest }] : []), side = (b) => { if (b !== rest) { rest = b; go(); } }, io = new IntersectionObserver((l) => { seen = l.at(-1).isIntersecting; go(); });
+    if (!sc) { io.observe(box); clean.push(() => { io.disconnect(); pool.stop(); }); return side; }
+    const knob = $('.knob', sc), lab = $('b', sc), us = $$('u', sc), sg = shop.dir === 'rtl' ? -1 : 1, fr = new Frames(cv, f.pack); let p = f.k, held = false, dead = false, last = -1, raf = 0;
     const show = (q) => { p = q; let k = 0; f.steps.forEach((s, n) => { if (s.p <= q + .002) k = n; }); knob.style.transform = `translate3d(${(sg * q * 100).toFixed(2)}%,0,0)`; if (k !== last) { last = k; lab.textContent = f.steps[k][shop.lang]; us.forEach((u, n) => { u.classList.toggle('on', n === k); }); sc.setAttribute('aria-valuetext', f.steps[k][shop.lang]); } sc.setAttribute('aria-valuenow', Math.round(q * 100)); };
     const loop = () => { if (dead) return; const v = pool.of(box); if (v && !held && !cv.classList.contains('on') && v.readyState > 1) show((v.currentTime / f.sec + f.k) % 1); raf = requestAnimationFrame(loop); };
     const hold = async (q) => { held = true; q = Math.max(0, Math.min(1, q)); show(q); fr.stop(); pool.of(box)?.pause(); await fr.load().catch(() => {}); if (!fr.b) return; fr.at(p); cv.classList.add('on'); };
@@ -91,7 +97,7 @@ const P = {
     const pos = (e) => { const r = $('.track', sc).getBoundingClientRect(); return sg > 0 ? (e.clientX - r.left) / r.width : (r.right - e.clientX) / r.width; }; let id = null;
     sc.addEventListener('pointerdown', (e) => { if (e.button) return; id = e.pointerId; try { sc.setPointerCapture(id); } catch {} hold(pos(e)); }); sc.addEventListener('pointermove', (e) => { if (e.pointerId === id) hold(pos(e)); }); for (const n of ['pointerup', 'pointercancel']) sc.addEventListener(n, (e) => { if (e.pointerId === id) { id = null; free(); } }); sc.addEventListener('pointerenter', () => !lean() && fr.load().catch(() => {}), { once: true });
     sc.addEventListener('keydown', (e) => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!d) return; e.preventDefault(); hold(p + d * sg * .04); clearTimeout(sc._t); sc._t = setTimeout(free, 900); });
-    const io = new IntersectionObserver((l) => { const x = l.at(-1); x.isIntersecting ? pool.want([{ box, film: f }]) : pool.stop(); }); io.observe(box); show(p); raf = requestAnimationFrame(loop); clean.push(() => { dead = true; cancelAnimationFrame(raf); io.disconnect(); pool.stop(); fr.stop(); });
+    io.observe(box); show(p); raf = requestAnimationFrame(loop); clean.push(() => { dead = true; cancelAnimationFrame(raf); io.disconnect(); pool.stop(); fr.stop(); }); return side;
   },
   order() {
     const me = shop.me, s = wide.matches; P.form ??= { name: me.name, phone: me.phone, address: me.address, type: me.type || 'pickup', branch: shop.branches.some((b) => b.id === me.branch) ? me.branch : shop.branches[0]?.id, notes: '' }; const F = P.form;

@@ -1,7 +1,7 @@
-import { shop } from '../../shared/shop.js'; import { route } from '../../shared/ui/route.js'; import { t, MAKING } from './words.js';
+import { shop } from '../../shared/shop.js'; import { route } from '../../shared/ui/route.js'; import { Row } from '../../shared/ui/reels.js'; import { t, MAKING } from './words.js';
 import { wall, oneShelf, stations, count, near, crate, take, putBack, putBackAny, row, ctl, shot, choose, sizeOf, near1, stepUp, esc, full, zone, grow, wide } from './wall.js'; import { mist } from './mist.js';
 const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)], root = document.documentElement;
-const till = matchMedia('(min-width:1000px)'), still = matchMedia('(prefers-reduced-motion: reduce)'), home = $('#home'), page = $('#page');
+const till = matchMedia('(min-width:1000px)'), still = matchMedia('(prefers-reduced-motion: reduce)'), home = $('#home'), page = $('#page'); let rows = [];
 const say = (s) => { $('#say').textContent = s; }, price = (n) => `<b>${n}</b> ${shop.w('egp')}`, dirSign = () => (shop.dir === 'rtl' ? -1 : 1);
 const I = { crate: '<svg viewBox="0 0 26 22" aria-hidden="true"><path d="M5.2 9 6 2.4h5.2L11.900 9M14 9l.6-4.200h4.700L20 9"/><path d="M1.500 9h23v11h-23zM1.500 14.500h23M7.300 9v11M13 9v11M18.700 9v11"/></svg>', find: '<svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="9.500" cy="9.500" r="6.500"/><path d="m14.500 14.500 5.500 5.500"/></svg>', burger: '<svg viewBox="0 0 26 18" aria-hidden="true"><path d="M1 2h24M1 9h24M1 16h15"/></svg>', x: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 3 14 14M17 3 3 17"/></svg>', go: '<svg class="dir" viewBox="0 0 12 20" aria-hidden="true"><path d="m2 2 8 8-8 8"/></svg>', play: '<svg viewBox="0 0 20 22" aria-hidden="true"><path d="M3 2v18l15-9z" fill="currentColor" stroke="none"/></svg>', phone: '<svg viewBox="0 0 22 22" aria-hidden="true"><path d="M6.500 2H3.200C2 10.500 11.500 20 20 18.800v-3.300l-4.600-1.900-2 2C10.700 14.400 7.600 11.300 6.400 8.600l2-2z"/></svg>' };
 
@@ -22,7 +22,7 @@ const plain = (s) => String(s).toLowerCase().replace(/[أإآ]/g, 'ا').replace(
 const match = (i) => { const g = shop.groups.find((g) => g.id === i.group); return plain(q).trim().split(/\s+/).every((w) => plain(`${i.name.ar} ${i.name.en} ${g?.name.ar} ${g?.name.en}`).includes(w)); };
 function build() {
   home.innerHTML = `<h1 class="sr">${t('h1').join(' ')}. ${t('all')}</h1><div class="hello"><p>${t('h1').join(' ')}</p><div id="usual-here"></div></div><div class="walk"><div class="aisle" id="aisle" tabindex="0" role="region" aria-label="${t('coolers')}"></div><nav class="map" id="map" aria-label="${t('groups')}"></nav></div>${street()}`;
-  fill(); near(home);
+  films(home); fill(); near(home);
 }
 function fill() {
   const a = $('#aisle'); S = stations(q ? match : undefined, q.trim().slice(0, 18)); wall(a, q && S.length && across() ? [...S, ...stations().slice(0, 3).map((s) => ({ ...s, id: 'off-' + s.id, off: true, warm: false }))] : S);
@@ -75,6 +75,7 @@ function drink(id) {
     <div class="stand"><div class="cup"><i class="rf">${shot(i, { px: 640, hand: '', z: sizeOf(i), cls: 'as' })}</i><i class="sh"></i>${shot(i, { px: 640, hand: 'data-hand', z: sizeOf(i), cls: 'as', sizes: '(min-width:700px) 34vw, 56vw', alt: shop.t(i.name) })}</div></div>
     <div class="what"><a class="back" href="#/" data-do="back">${I.go}<span>${shop.w('back')}</span></a><div class="title"><h1>${esc(shop.t(i.name))}</h1>${shop.lang === 'ar' && i.name.en ? `<span class="brush" lang="en" dir="ltr">${esc(i.name.en)}</span>` : ''}</div>${ctl(i)}${i.sizes.length ? `<input class="note" type="text" id="note" maxlength="60" value="${esc(note)}" placeholder="${t('cupNote')}" aria-label="${t('cupNote')}" autocomplete="off" enterkeyhint="done">` : ''}</div></section>
     <div class="below${F.length ? ' two-up' : ''}">${F.length ? `<section class="made"><h2>${t('how')}</h2>${making(id)}</section>` : ''}<section class="next"><h2>${t('next')}</h2><div class="shelves"></div></section></div>${foot()}`;
+  films(page);
   oneShelf($('.shelves', page), others.slice(0, F.length && F.length < 4 && wide.matches ? 2 : wide.matches && innerWidth > 1500 && !F.length ? 6 : 4));
 }
 
@@ -160,7 +161,7 @@ document.addEventListener('click', (e) => {
   if (d.size) { const i = shop.item(x.closest('.ctl').dataset.i); choose(i.id, d.size, page); say(full(i, sizeOf(i))); return; }
   if (d.to) return resize(+x.closest('[data-key]').dataset.key, d.to);
   if (d.by) return changed(+x.closest('[data-key]').dataset.key, +d.by); if (d.do) return acts[d.do]?.(e, x); if (d.walk) return walkBy(+d.walk);
-  if (d.film) return play(x); if (d.branch) { shop.me = { branch: d.branch }; return branches(); }
+  if (d.film) return press(x); if (d.branch) { shop.me = { branch: d.branch }; return branches(); }
   if (x.getAttribute('aria-disabled') === 'true') return e.preventDefault();
   const h = x.getAttribute('href') || ''; if (h.startsWith('#/drink/')) { e.preventDefault(); acts.in = true; const li = x.closest('li'); route.go(h.slice(2), li && $('.shot[data-hand-id]', li)); } else if (h.startsWith('#/at/') && route.now.page === 'home') { e.preventDefault(); goTo(h.slice(5)); } else if (h === '#/' && route.now.page === 'home') { e.preventDefault(); $('#burger').open && $('#burger').close(); across() ? slide($('#aisle'), 0) : scrollTo({ top: 0, behavior: 'smooth' }); }
 });
@@ -172,8 +173,10 @@ document.addEventListener('submit', async (e) => { e.preventDefault(); const f =
 $('#burger').addEventListener('click', (e) => { if (e.target.closest('a')) $('#burger').close(); });
 let hush = false, qt = 0;
 function search(v) { q = v; $$('.find .wipe').forEach((b) => (b.hidden = !v)); cancelAnimationFrame(qt); qt = requestAnimationFrame(() => { if (route.now.page === 'menu') { list(); count(page); } else { if (!['home', 'at'].includes(route.now.page)) route.go(''); fill(); if (!across()) scrollTo({ top: 0, behavior: 'instant' }); } }); }
-function play(b) { let v = $('video', b); $$('video').forEach((o) => o !== v && o.pause()); if (!v) { v = Object.assign(document.createElement('video'), { src: `../shared/making/${b.dataset.film}.mp4`, muted: true, playsInline: true }); v.setAttribute('playsinline', ''); v.onplay = () => b.classList.add('run'); v.onpause = v.onended = () => b.classList.remove('run'); b.append(v); watch.observe(b); } v.paused ? (v.ended && (v.currentTime = 0), v.play().catch(() => {})) : v.pause(); }
-const watch = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) $('video', e.target)?.pause(); }));
+// the films of the making run by themselves, in order, while they stand in the middle of the screen; a press jumps to a step or stops the running one
+function along(box, el) { if (box.scrollWidth < box.clientWidth + 5) return; const a = box.getBoundingClientRect(), b = el.getBoundingClientRect(); box.scrollBy({ left: b.left + b.width / 2 - a.left - a.width / 2, behavior: still.matches ? 'auto' : 'smooth' }); } // the strip moves with the running step, never the page
+function films(root) { rows = rows.filter((x) => x.box.isConnected || x.end()); const ol = $('.made .steps', root); if (!ol) return; const el = $$('[data-film]', ol); rows.push(ol._row = new Row(ol, el.map((b) => ({ el: b, src: `../shared/making/${b.dataset.film}.mp4` })), { change: (k) => along(ol, el[k]) })); }
+function press(b) { const ol = b.closest('.steps'); ol._row.toggle($$('[data-film]', ol).indexOf(b)); }
 
 /* ---------- the lights: once, on the first visit. Taps work from the start ---------- */
 async function lights() {

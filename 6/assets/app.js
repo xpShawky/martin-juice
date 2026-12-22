@@ -4,6 +4,7 @@ import { route } from '../../shared/ui/route.js';
 import { opening } from '../../shared/ui/opening.js';
 import { Slider } from '../../shared/ui/slider.js';
 import { swap } from '../../shared/ui/swap.js';
+import { Row } from '../../shared/ui/reels.js';
 import { load, light, shapeOf, tintOf, picOf, has, imgOf } from './light.js';
 import { Scene, mix, soft, still } from './scene.js';
 import { W, LINE } from './words.js';
@@ -176,12 +177,13 @@ document.addEventListener('click', (e) => { const a = e.target.closest('.cell a[
   addEventListener('pointermove', (e) => { if (e.pointerType === 'touch' || !RW.size) return; mx = e.clientX; my = e.clientY; off = false; raf ||= requestAnimationFrame(go); }, { passive: true }); document.documentElement.addEventListener('pointerleave', () => { off = true; raf ||= requestAnimationFrame(go); });
   let was = 0; addEventListener('resize', () => { const m = [wide.matches, innerWidth >= 620, innerWidth >= 1180].join(); if (was && was !== m && ['menu', 'drink'].includes(page?.k)) { was = m; return draw(); } was = m; for (const r of RW.values()) if (r.ready) drawRow(r); }); was = [wide.matches, innerWidth >= 620, innerWidth >= 1180].join(); addEventListener('relight', () => { for (const r of RW.values()) if (r.ready) drawRow(r); }); }
 
-/* ------------------------------------------------------------------ how it is made: Martin's own films, small, in the same dark. Press one and it moves */
-const films = (id) => `<ul class="films f${MADE[id].length}">${MADE[id].map(([ar, en, f]) => `<li><button type="button" class="film" data-f="${f}" aria-pressed="false" aria-label="${w('watch')}: ${esc(rtl() ? ar : en)}"><img src="./assets/making/${f}.webp" alt="" width="360" height="640" loading="lazy">${I.play}</button><span>${esc(rtl() ? ar : en)}</span></li>`).join('')}</ul>`;
+/* ------------------------------------------------------------------ how it is made: Martin's own films, small, in the same dark. They run by themselves, in order, while they stand in the middle of the screen; a press jumps to a step or stops the running one */
+const films = (id) => `<ul class="films f${MADE[id].length}">${MADE[id].map(([ar, en, f]) => `<li><button type="button" class="film" data-f="${f}" aria-label="${w('watch')}: ${esc(rtl() ? ar : en)}"><img src="./assets/making/${f}.webp" alt="" width="360" height="640" loading="lazy">${I.play}</button><span>${esc(rtl() ? ar : en)}</span></li>`).join('')}</ul>`;
+let row = null; const endFilms = () => { row?.end(); row = null; };
 function wireFilms(root) {
-  const all = $$('.film', root); if (!all.length) return; const stop = (b) => { $('video', b)?.pause(); b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); };
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting && e.target.classList.contains('on')) stop(e.target); }));
-  for (const b of all) { io.observe(b); b.onclick = () => { if (b.classList.contains('on')) return stop(b); all.forEach((x) => x !== b && stop(x)); let v = $('video', b); if (!v) { v = document.createElement('video'); v.muted = v.loop = v.playsInline = true; v.setAttribute('playsinline', ''); v.src = `./assets/making/${b.dataset.f}.mp4`; $('img', b).after(v); } b.classList.add('on'); b.setAttribute('aria-pressed', 'true'); v.play().catch(() => stop(b)); }; }
+  endFilms(); const box = $('.films', root); if (!box) return; const all = $$('.film', box);
+  const along = (k) => { if (box.scrollWidth < box.clientWidth + 5) return; const a = box.getBoundingClientRect(), b = all[k].getBoundingClientRect(); box.scrollBy({ left: b.left + b.width / 2 - a.left - a.width / 2, behavior: still.matches ? 'auto' : 'smooth' }); }; // the strip moves with the running step, never the page
+  const mine = row = new Row(box, all.map((b) => ({ el: b, src: `./assets/making/${b.dataset.f}.mp4` })), { change: along }); all.forEach((b, k) => { b.onclick = () => mine.toggle(k); });
 }
 
 /* ------------------------------------------------------------------ the rest of the home page */
@@ -300,7 +302,7 @@ const solid = () => $('#top').classList.toggle('solid', scrollY > 24); addEventL
 const pos = new Map(); let lastHash = null; history.scrollRestoration = 'manual'; addEventListener('scroll', () => lastHash !== null && pos.set(lastHash, scrollY), { passive: true }); let popped = false; addEventListener('popstate', () => { popped = true; });
 const TITLE = { home: () => 'Martin Juice', menu: () => w('menu'), drink: (r) => shop.t(shop.item(r.id)?.name), order: () => w('order'), status: () => w('status'), branches: () => w('branches') };
 function draw() {
-  const r = route.now, p = TITLE[r.page] ? r.page : 'home'; shut(); leave(); document.body.dataset.page = p; ({ home, menu: () => menu(r.id), drink: () => drink(r.id), order: orderPage, status, branches })[p](); syncSteppers(); top(); bar(); const t = TITLE[p](r); document.title = p === 'home' ? 'Martin Juice' : `${t} · Martin Juice`;
+  const r = route.now, p = TITLE[r.page] ? r.page : 'home'; endFilms(); shut(); leave(); document.body.dataset.page = p; ({ home, menu: () => menu(r.id), drink: () => drink(r.id), order: orderPage, status, branches })[p](); syncSteppers(); top(); bar(); const t = TITLE[p](r); document.title = p === 'home' ? 'Martin Juice' : `${t} · Martin Juice`;
   const h = location.hash; const back = popped && h !== lastHash && pos.has(h) && r.from && !clicked; lastHash = null; scrollTo(0, back ? pos.get(h) : 0); if (!back) page?.start?.(); lastHash = h; popped = false; clicked = false;
 }
 let clicked = false; document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"],button')) clicked = true; }, true); addEventListener('pageshow', (e) => e.persisted && draw());

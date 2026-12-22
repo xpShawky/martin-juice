@@ -2,7 +2,7 @@
 import { shop } from '../../shared/shop.js';
 const W = {
   ar: {
-    how: 'بتتعمل كده', hold: 'اضغط على خطوة وشوفها', page: 'الحجم والملاحظات', extra: 'زوّد ملاحظة', all: 'المنيو كله', macro: 'شوكولاتة سايحة على رمان', replay: 'شوفها تاني', play: 'شوفها',
+    how: 'بتتعمل كده', page: 'الحجم والملاحظات', extra: 'زوّد ملاحظة', all: 'المنيو كله', macro: 'شوكولاتة سايحة على رمان', play: 'شوفها',
     shake: 'شيك الموكا، من الجيلاتو لحد الرشة', where: 'طنطا وبنها', call: 'كلّمنا على 16507', less: 'سكر أقل', noice: 'من غير تلج', nocream: 'من غير كريمة',
     write: 'اكتب ملاحظة', noteph: 'ملاحظة للمشروب ده', whoph: 'لمين؟', another: 'ضيف واحدة تانية مختلفة', beside: 'معاها', count: (a, b) => `${a} / ${b}`,
     undo: 'رجّعها', gone: (n) => `${n} اتشالت`, details: 'بياناتك', how2: 'هتستلم إزاي؟', emptyTitle: 'طلبك لسه فاضي', toMenu: 'افتح المنيو', code: 'كود طلبك', yours: 'طلبك', fix: 'كمّل البيانات الأول',
@@ -10,7 +10,7 @@ const W = {
     title: { menu: 'المنيو', order: 'طلبك', status: 'متابعة الطلب', branches: 'الفروع' },
   },
   en: {
-    how: 'How it’s made', hold: 'Hold a step to watch it', page: 'Size and notes', extra: 'Add a note', all: 'Full menu', macro: 'Melted chocolate over pomegranate', replay: 'Watch again', play: 'Watch it',
+    how: 'How it’s made', page: 'Size and notes', extra: 'Add a note', all: 'Full menu', macro: 'Melted chocolate over pomegranate', play: 'Watch it',
     shake: 'The mocha shake, gelato to shavings', where: 'Tanta and Banha', call: 'Call 16507', less: 'Less sugar', noice: 'No ice', nocream: 'No cream',
     write: 'Add a note', noteph: 'Note for this drink', whoph: 'Who is it for?', another: 'Add another, made differently', beside: 'Goes with it', count: (a, b) => `${a} / ${b}`,
     undo: 'Undo', gone: (n) => `${n} removed`, details: 'Your details', how2: 'Pick up or delivery?', emptyTitle: 'Your order is empty', toMenu: 'Open the menu', code: 'Your order code', yours: 'Your order', fix: 'A few details first',

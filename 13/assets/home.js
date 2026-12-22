@@ -1,5 +1,5 @@
 import { shop } from '../../shared/shop.js'; import { T } from './words.js';
-import { $, $$, ask, cup, esc, films, from, money, shine, st } from './parts.js';
+import { $, $$, ask, cup, esc, films, from, money, room, shine, st } from './parts.js';
 /* The cup never leaves the middle and the wall stays white. Each world is an ordinary stretch of page that clips one fixed picture, so at
    the edge between two worlds the drink, its light on the wall and its name change exactly as fast as the scroll. Nothing plays. */
 const FIRST = 'fresh-juices-mango', ACTS = [['fresh-juices-strawberry', 'strawberry'], ['iced-coffee-iced-caramel-macchiato', 'macchiato'], ['s-hot-chocolate', 'choco']];
@@ -22,7 +22,7 @@ export const home = (v) => { const last = shop.last, m = shop.item(FIRST) || sho
   <section class="store"><div class="wrap"><h2>${esc(T('pick'))}</h2></div><div class="grid" data-n="${shop.groups.length}">${shop.groups.map(group).join('')}</div></section>
   ${story()}
   ${places()}`; };
-export const places = (h = 2) => `<section class="where wrap"><div class="room">${films('place')}</div><div class="w-in"><h${h}>${esc(T('where'))}</h${h}><a class="num" href="tel:${shop.hotline}" aria-label="${esc(T('call'))}">${shop.hotline}</a><ul>${shop.branches.map((b) => { const on = shop.me.branch === b.id; return `<li><h3>${esc(shop.t(b.name))}</h3><p>${shop.t(b.address) ? esc(shop.t(b.address)) : `<a href="tel:${shop.hotline}">${esc(T('bAsk'))}</a>`}</p><button type="button" class="word" data-branch="${b.id}" aria-pressed="${on}">${esc(T(on ? 'chosen' : 'pickHere'))}</button></li>`; }).join('')}</ul></div></section>`;
+export const places = (h = 2) => `<section class="where wrap"><div class="room">${room()}</div><div class="w-in"><h${h}>${esc(T('where'))}</h${h}><a class="num" href="tel:${shop.hotline}" aria-label="${esc(T('call'))}">${shop.hotline}</a><ul>${shop.branches.map((b) => { const on = shop.me.branch === b.id; return `<li><h3>${esc(shop.t(b.name))}</h3><p>${shop.t(b.address) ? esc(shop.t(b.address)) : `<a href="tel:${shop.hotline}">${esc(T('bAsk'))}</a>`}</p><button type="button" class="word" data-branch="${b.id}" aria-pressed="${on}">${esc(T(on ? 'chosen' : 'pickHere'))}</button></li>`; }).join('')}</ul></div></section>`;
 
 /* the one moment: on the first visit the cup stands in half light, a softbox passes over the plastic once, and the juice lights the floor */
 const still = matchMedia('(prefers-reduced-motion: reduce)');

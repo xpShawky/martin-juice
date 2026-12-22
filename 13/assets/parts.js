@@ -1,4 +1,4 @@
-import { shop } from '../../shared/shop.js'; import { T } from './words.js';
+import { shop } from '../../shared/shop.js'; import { Row } from '../../shared/ui/reels.js'; import { T } from './words.js';
 export const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
 export const nav = { pushed: false };
 export const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -50,7 +50,8 @@ export const card = (it) => { const n = esc(shop.t(it.name)), url = `#/drink/${i
 /** a row of plain juices has nothing on top: its cups stand larger */
 export const low = (l) => (l.every((i) => /^r_/.test(i.sizes[0]?.pic || i.pic) && clear(i.sizes[0]?.pic || i.pic)) ? 'data-low' : '');
 
-/* ---- how it is made: Martin's own films in the true order. A drink without a film shows none. Press one and it moves ---- */
+/* ---- how it is made: Martin's own films in the true order. A drink without a film shows none.
+   They run by themselves, in order, while they stand in the middle of the screen; a press jumps to a step or stops the running one ---- */
 const M = {
   latte: [['latte-1', 'البن', 'Beans'], ['latte-2', 'الطحن', 'Ground'], ['latte-3', 'الإسبريسو', 'Espresso'], ['latte-4', 'اللبن', 'Steamed milk'], ['latte-5', 'الرسمة', 'The pour'], ['latte-6', 'جاهز', 'Ready']],
   iced: [['iced-latte-1', 'الإسبريسو', 'Espresso'], ['iced-latte-2', 'التلج', 'Ice'], ['iced-latte-3', 'اللبن', 'Milk'], ['iced-latte-4', 'على اللبن', 'Over the milk'], ['iced-latte-5', 'نازل بالراحة', 'Marbling'], ['iced-latte-6', 'جاهز', 'Ready']],
@@ -59,7 +60,6 @@ const M = {
   mango: [['mango-1', 'مانجو', 'Mango'], ['mango-2', 'الخلاط', 'Blended'], ['mango-3', 'في الكوباية', 'Into the cup']],
 };
 const FILMS = {
-  place: [['place-2', 'الكاونتر', 'The counter']],
   'coffee-latte': M.latte, 'iced-coffee-iced-caramel-macchiato': M.iced, 'boba-coffee-iced-latte': M.iced.slice(0, 5), 'iced-coffee-mocha-coconut-shake': M.shake, 'milk-shake-banana-salted-caramel': M.shake.slice(0, 4),
   's-hot-chocolate': [...M.hot, ['hot-chocolate-3', 'الكريمة', 'Cream'], ['hot-chocolate-4', 'رشة شوكولاتة', 'Chocolate flakes']], 's-marshmallow': [...M.hot, ['marshmallow-3', 'المارشميلو', 'Marshmallow'], ['marshmallow-4', 'بيتحمّص', 'Toasted']],
   's-choco-pom': [['choco-pomegranate-1', 'الرمان', 'Pomegranate'], ['choco-pomegranate-2', 'الشوكولاتة', 'Chocolate'], ['choco-pomegranate-3', 'رمان تاني', 'More of it'], ['choco-pomegranate-4', 'آخر طبقة', 'Last layer'], ['choco-pomegranate-5', 'أول معلقة', 'First spoon']],
@@ -72,6 +72,9 @@ const FILMS = {
 const at = (p) => new URL(p, import.meta.url).href;
 export const films = (id, max = 6) => { const l = FILMS[id]; return !l ? '' : `<ol class="films" style="--c:${Math.min(l.length, max)}">${l.slice(0, max).map(([f, ar, en]) => { const n = shop.lang === 'ar' ? ar : en; return `<li><button type="button" class="film" data-film="${f}" aria-label="${esc(T('play'))}: ${esc(n)}"><img src="${at(`making/${f}.webp`)}" width="360" height="640" alt="" loading="lazy" decoding="async"><span class="tri">${I.play}</span></button><p>${esc(n)}</p></li>`; }).join('')}</ol>`; };
 export const making = (it) => (FILMS[it?.id] ? `<section class="made wrap" ${FILMS[it.id].length < 4 ? 'data-few' : ''}><h2>${esc(T('made'))}</h2>${films(it.id)}</section>` : '');
-export function playFilm(b) { $$('.film video').forEach((v) => v.parentElement !== b && v.pause()); let v = $('video', b);
-  if (!v) { v = document.createElement('video'); Object.assign(v, { muted: true, playsInline: true, preload: 'auto', src: at(`../../shared/making/${b.dataset.film}.mp4`) }); v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.onplaying = () => v.classList.add('on'); v.onpause = () => b.classList.remove('on'); v.onplay = () => b.classList.add('on'); b.append(v); new IntersectionObserver(([e]) => { if (!e.isIntersecting) v.pause(); }).observe(v); }
-  if (!v.paused) return v.pause(); if (v.ended) v.currentTime = 0; v.play().catch(() => {}); }
+/** the place in one frame: the counter, the gelato, the front of the house, one shot after the other */
+export const room = () => `<button type="button" class="film" data-room aria-label="${esc(T('place'))}"><img src="${at('making/place-2.webp')}" width="360" height="640" alt="" loading="lazy" decoding="async">${['place-2', 'place-3', 'place-7'].map((f) => `<i data-film="${f}"></i>`).join('')}<span class="tri">${I.play}</span></button>`;
+let rows = []; const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const along = (box, el) => { if (box.scrollWidth < box.clientWidth + 5) return; const a = box.getBoundingClientRect(), b = el.getBoundingClientRect(); box.scrollBy({ left: b.left + b.width / 2 - a.left - a.width / 2, behavior: calm.matches ? 'auto' : 'smooth' }); }; // the strip moves with the running step, never the page
+export const runFilms = (root) => { rows.forEach((r) => r.end()); rows = $$('.films,[data-room]', root).map((box) => { const el = $$('[data-film]', box); return new Row(box, el.map((x) => ({ el: x, src: at(`../../shared/making/${x.dataset.film}.mp4`) })), { change: (k) => along(box, el[k]) }); }); };
+export const pressFilm = (b) => { const r = rows.find((x) => x.box.contains(b)); r?.toggle(r.box === b ? r.k : r.films.findIndex((f) => f.el === b)); };

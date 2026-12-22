@@ -1,4 +1,4 @@
-import { shop } from '../../shared/shop.js'; import { route } from '../../shared/ui/route.js'; import { opening } from '../../shared/ui/opening.js'; import { warm } from '../../shared/ui/swap.js'; import { W } from './words.js';
+import { shop } from '../../shared/shop.js'; import { route } from '../../shared/ui/route.js'; import { opening } from '../../shared/ui/opening.js'; import { warm } from '../../shared/ui/swap.js'; import { Row } from '../../shared/ui/reels.js'; import { W } from './words.js';
 const $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)], page = $('#page'), head = $('#head'), bar = $('#bar'), nav = $('#nav'), foot = $('#foot'), toast = $('#toast');
 const w = (k) => W[shop.lang][k] ?? shop.w(k), t = shop.t, esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const I = (n) => new URL(`./img/${n}.webp`, import.meta.url).href, L = (n) => new URL(`./${n}`, import.meta.url).href, sh = (k, pic) => L(`shadow/${k}_${pic}.webp`), money = (n) => shop.money(n), wide = matchMedia('(min-width:900px)'), still = matchMedia('(prefers-reduced-motion:reduce)');
@@ -24,12 +24,12 @@ const high = {'b_blend':0.92,'b_carob':0.92,'b_dates':0.92,'b_hibiscus':0.92,'b_
 const pic = (name, small, alt, { lazy = true, sizes = 'max(100vw,150vh)', big = 1960 } = {}) => `<picture>${small}<img src="${I(name + '-1440')}" srcset="${I(name + '-1440')} 1440w, ${I(`${name}-${big}`)} ${big}w" sizes="${sizes}" alt="${esc(alt)}" ${lazy ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async"></picture>`;
 const P = {
   home() {
-    const l = shop.lang, live = liveOrder(), order = shop.groups.flatMap((g) => shop.in(g.id));
+    const l = shop.lang, live = liveOrder(), order = shop.groups.flatMap((g) => shop.in(g.id)), pom = shop.item('s-choco-pom');
     return `<section class="hero full"><div class="shot">${pic('winter-' + l, `<source media="(max-width:760px)" srcset="${I('winter-p-760')} 760w, ${I('winter-p-1024')} 1024w" sizes="70vh">`, w('heroAlt'), { lazy: false, big: 2000 })}</div>
       <div class="words"><h1><a href="#/drink/s-hot-chocolate" data-open="s-hot-chocolate">${w('heroT')}</a></h1><p>${w('heroP')}</p></div><div class="act"><button class="btn" data-go="pick">${w('start')}</button>${live ? `<a class="link" href="#/status">${shop.w(live.status)}</a>` : usual()}</div></section>
     <section class="pick" id="pick" aria-labelledby="pickT"><div class="wrap row"><h2 id="pickT">${w('pickT')}</h2><span class="tools"><span class="nth" aria-hidden="true"></span><button class="round" data-rail="-1" aria-label="${w('prev')}">${ico.arrow.replace('turn', 'turn bk')}</button><button class="round" data-rail="1" aria-label="${w('next')}">${ico.arrow}</button><a class="link" href="#/menu">${w('menuAll')}</a></span></div>
       ${tabs('rail')}<div class="rail" tabindex="0" role="group" aria-label="${w('pickT')}">${order.map((i, k) => card(i, { lazy: k > (wide.matches ? 6 : 2), sizes: '(min-width:900px) 260px, 160px' })).join('')}</div></section>
-    <section class="half dark"><div class="film"><video data-poster="${I('coffee-film')}" muted loop playsinline preload="none" aria-label="${w('cofAlt')}" data-src="${L('coffee.mp4')}"></video><button class="round" data-film aria-label="${w('pause')}">${ico.pause}</button></div><div class="words"><h2>${w('cofT')}</h2><p>${w('cofP')}</p><a class="btn" href="#/menu/coffee">${w('cofB')}</a></div></section>
+    ${pom ? `<section class="half dark"><div class="film" id="pour"><span class="reel"><picture><source media="(max-width:760px)" srcset="${I('pom-tall-860')}"><img src="${I('pom-wide-1600')}" alt="${w('pomAlt')}" loading="lazy"></picture></span><button class="round" data-film><span class="a">${ico.play}</span><span class="b">${ico.pause}</span></button></div><div class="words"><h2>${esc(t(pom.name))}</h2><p>${w('pomP')}</p><a class="btn" href="#/drink/${pom.id}">${w('pomB')}</a></div></section>` : ''}
     <section class="full juice"><div class="shot">${pic('juice-' + l, `<source media="(max-width:760px)" srcset="${I('juice-p-860')}">`, w('juiAlt'))}</div><div class="words"><h2>${w('juiT')}</h2><p>${w('juiP')}</p><a class="btn" href="#/menu/fresh">${w('juiB')}</a></div></section>
     <section class="full family"><div class="shot">${pic('family', `<source media="(max-width:760px)" srcset="${I('family-p-860')}">`, w('famAlt'), { big: 2400 })}</div><div class="words"><h2>${w('famT')}</h2><p>${w('famP')}</p><a class="btn" href="#/menu/family">${w('famB')}</a></div></section>
     <section class="half branch"><div class="film"><img src="${I('front-1276')}" alt="${w('braAlt')}" loading="lazy"></div><div class="words"><h2>${w('braT')}</h2><ul class="plain">${shop.branches.map((b) => `<li>${esc(t(b.name))}</li>`).join('')}</ul><a class="btn" href="#/branches">${w('braB')}</a></div></section>`;
@@ -132,20 +132,27 @@ function draw(stay) {
   const r = route.now, key = location.hash || '#/', name = !P[r.page] ? 'home' : r.page === 'drink' && !shop.item(r.id) ? 'menu' : r.page; if (nav.open) nav.close();
   if (stay !== true && name === 'menu' && shown === 'menu' && $('.menu')) { jump(r.id || shop.groups[0].id); stack.push(key); return; }
   const back = stay !== true && stack.length > 1 && stack.at(-2) === key; if (back) stack.pop(); else if (stay !== true && stack.at(-1) !== key) stack.push(key);
+  rows.forEach((x) => x.end()); rows = [];
   shown = name; document.body.dataset.page = name; page.innerHTML = P[name](r.id); foot.hidden = name === 'order' && shop.count > 0; counts();
   $$('[data-l]', head).forEach((a) => a.toggleAttribute('aria-current', a.dataset.l === name)); const h = $('h1', page); document.title = name === 'home' ? w('site') : `${h?.textContent || ''} | ${w('site')}`;
-  if (name === 'home') home(); if (name === 'menu') menu(r.id, back); if (name === 'drink') drinkDraw(true); if (name === 'order') linesDraw(); if (name === 'status') statusDraw();
+  if (name === 'home') home(); if (name === 'menu') menu(r.id, back); if (name === 'drink') { drinkDraw(true); reel($('.steps'), $$('[data-step]'), (el) => '../shared/making/' + el.dataset.step); } if (name === 'order') linesDraw(); if (name === 'status') statusDraw();
   if (stay === true) return; if (back) scrollTo(0, at.get(key) || 0); else if (!(name === 'menu' && r.id)) scrollTo(0, 0); over(); if (stack.length > 1) h?.focus({ preventScroll: true });
 }
 addEventListener('scroll', () => { at.set(location.hash || '#/', scrollY); over(); }, { passive: true });
 const over = () => head.classList.toggle('over', (shown === 'home' || shown === 'about') && scrollY < 40);
-let seen = null;
+/* films run by themselves, one after the other, while they stand in the middle of the screen; a press jumps to a step or stops the running one.
+   On the phone the strip moves along with the running step, never the page. */
+let rows = [];
+function reel(box, els, src) {
+  if (!box) return; const along = (k) => { if (box.scrollWidth < box.clientWidth + 5) return; const a = box.getBoundingClientRect(), b = els[k].getBoundingClientRect(); box.scrollBy({ left: b.left + b.width / 2 - a.left - a.width / 2, behavior: still.matches ? 'auto' : 'smooth' }); };
+  const row = new Row(box, els.map((el) => ({ el, src: src(el) })), { change: along }); rows.push(row); return row;
+}
+const filmName = (row) => $('[data-film]').setAttribute('aria-label', w(row.held ? 'play' : 'pause'));
 function home() {
-  const rail = $('.rail'), box = $('[data-tabs=rail]'), cards = $$('.card', rail), nth = $('.nth'); let q = 0; seen?.disconnect();
+  const rail = $('.rail'), box = $('[data-tabs=rail]'), cards = $$('.card', rail), nth = $('.nth'); let q = 0;
   const near = () => { q = 0; const b = rail.getBoundingClientRect(), rtl = shop.dir === 'rtl', pad = parseFloat(getComputedStyle(rail).scrollPaddingInlineStart) || 0, end = Math.abs(rail.scrollLeft) + rail.clientWidth >= rail.scrollWidth - 4; let k = cards.findIndex((c) => { const r = c.getBoundingClientRect(); return rtl ? r.right <= b.right - pad + r.width / 2 : r.left >= b.left + pad - r.width / 2; }); const last = cards.findLastIndex((c) => { const r = c.getBoundingClientRect(); return r.left < b.right - r.width / 2 && r.right > b.left + r.width / 2; }); if (k < 0) k = 0; mark(box, (end ? cards.at(-1) : cards[k]).dataset.g); nth.textContent = `${(end ? cards.length : last + 1)} / ${cards.length}`; };
   rail.addEventListener('scroll', () => { q ||= requestAnimationFrame(near); }, { passive: true }); near(); hold(rail);
-  const v = $('video'); seen = new IntersectionObserver(([e]) => { if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; if (!still.matches && !v.dataset.off) v.play().catch(() => {}); } else v.pause(); }, { threshold: .25 }); seen.observe(v); const soon = new IntersectionObserver(([e]) => { if (e.isIntersecting) { v.poster = v.dataset.poster; soon.disconnect(); } }, { rootMargin: '500px' }); soon.observe(v);
-  const sync = () => { const b = $('[data-film]'); if (b) { b.innerHTML = v.paused ? ico.play : ico.pause; b.setAttribute('aria-label', v.paused ? w('play') : w('pause')); } }; v.onplay = v.onpause = sync; sync();
+  const film = reel($('#pour'), $$('#pour .reel'), () => L(matchMedia('(max-width:760px)').matches ? 'pom-tall.mp4' : 'pom-wide.mp4')); if (film) filmName(film);
 }
 // the shelf scrolls as the phone itself scrolls (1:1, thrown, caught); a mouse can hold and throw it too
 function hold(el) { let x = 0, s = 0, id = null, moved = 0, v = 0, lt = 0, lx = 0; el.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || e.button || e.target.closest('button')) return; id = e.pointerId; x = lx = e.clientX; s = el.scrollLeft; moved = 0; v = 0; lt = e.timeStamp; }); el.addEventListener('pointermove', (e) => { if (e.pointerId !== id) return; moved = Math.max(moved, Math.abs(e.clientX - x)); if (moved < 5) return; if (!el.hasPointerCapture(id)) { el.setPointerCapture(id); el.classList.add('held'); } const dt = e.timeStamp - lt; if (dt > 0) v = .6 * v + .4 * ((e.clientX - lx) / dt); lt = e.timeStamp; lx = e.clientX; el.scrollLeft = s - (e.clientX - x); }); const up = (e) => { if (e.pointerId !== id) return; id = null; if (el.classList.contains('held')) { el.classList.remove('held'); if (e.timeStamp - lt < 60) el.scrollBy({ left: Math.max(-1, Math.min(1, (-v * 320) / (el.clientWidth * .8))) * el.clientWidth * .8, behavior: 'smooth' }); } }; el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); el.addEventListener('click', (e) => { if (moved > 5) { e.preventDefault(); e.stopPropagation(); moved = 0; } }, true); el.addEventListener('dragstart', (e) => e.preventDefault());
@@ -173,8 +180,8 @@ addEventListener('click', (e) => {
   if ((b = q('[data-ex]'))) { opened.add(b.dataset.ex); const k = b.dataset.f.slice(1); linesDraw(); return $(`[data-f="w${k}"]`)?.focus(); }
   if (q('[data-undo]') && undo) { const l = undo; undo = null; toast.hidden = true; shop.add(l.item, l.size, l.qty, l.note || ''); if (l.who) shop.edit(shop.cart.length - 1, { who: l.who }); if (route.now.page === 'order' && !$('#lines')) draw(true); return; }
   if ((b = q('[data-branch]'))) { shop.me = { branch: b.dataset.branch }; return route.go(shop.count ? 'order' : 'menu'); }
-  if ((b = q('[data-film]'))) { const v = $('video'); if (v.paused) { delete v.dataset.off; v.play(); } else { v.dataset.off = 1; v.pause(); } return; }
-  if ((b = q('[data-step]'))) { let v = $('video', b); if (!v) { v = document.createElement('video'); v.muted = v.playsInline = true; v.src = '../shared/making/' + b.dataset.step; v.onended = () => { b.classList.remove('run'); }; b.append(v); } $$('.run video').forEach((x) => { if (x !== v) { x.pause(); x.parentElement.classList.remove('run'); } }); b.classList.add('run'); v.currentTime = 0; return void v.play().catch(() => {}); }
+  if (q('[data-film]')) { rows[0].toggle(0); return filmName(rows[0]); }
+  if ((b = q('[data-step]'))) return rows[0].toggle($$('[data-step]').indexOf(b));
 });
 addEventListener('change', (e) => { const x = e.target; if (x.name === 'size') { const i = shop.item($('[data-drink]').dataset.drink); chosen.set(i.id, x.value); return drinkDraw(); }
   if (x.id === 'note') { const i = shop.item($('[data-drink]').dataset.drink), l = lineOf(i, sizeOf(i)); if (l) shop.edit(l.key, { note: x.value }); return; }

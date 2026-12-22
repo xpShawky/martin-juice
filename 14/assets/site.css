@@ -195,7 +195,7 @@ html[lang=en] .over h2{font-size:38px;line-height:1.04;margin-bottom:4px}
 .note{display:flex;align-items:center;gap:14px;border-bottom:1px solid rgba(255,255,255,.36)}.note span{white-space:nowrap;color:var(--soft)}.note input{flex:1;min-width:0;height:48px;background:none;border:0;outline:0;font-weight:500}.note:focus-within{border-color:#fff}
 .made h2,.with h2{font-size:clamp(30px,3vw,48px)}
 .made ol{display:flex;gap:16px}.made li{flex:none;width:176px}.made button{display:block;position:relative;width:100%;aspect-ratio:9/16;overflow:hidden}.made b{display:block;padding-top:10px;font-weight:500;line-height:1.4}
-.made button::after{content:"";position:absolute;inset-inline-end:12px;bottom:12px;border:solid transparent;border-width:8px 0 8px 13px;border-left-color:#fff}.made button:has(video.on)::after{opacity:0}
+.made button::after{content:"";position:absolute;inset-inline-end:12px;bottom:12px;border:solid transparent;border-width:8px 0 8px 13px;border-left-color:#fff}.made [data-run] button::after{opacity:0}.made .film video{opacity:0;transition:opacity .2s}.made .film video.up{opacity:1}.made .film::after{content:"";position:absolute;inset:0;background:#0b0708;opacity:0;transition:opacity .25s;pointer-events:none}.made [data-run] .film:not(.on)::after{opacity:.55}.made b{transition:opacity .25s}.made [data-run] li:not(:has(.on)) b{opacity:.62}
 .wide .now{display:grid;grid-template-columns:min(calc(100svh*9/16),42vw) minmax(0,1fr);height:100svh;min-height:600px;gap:2px}
 .wide .nofilm .now{grid-template-columns:minmax(0,1fr)}
 .wide .reelside{grid-area:1/1}.wide .cupside,.wide .info{grid-area:1/2;position:relative}.wide .nofilm :is(.cupside,.info){grid-column:1}

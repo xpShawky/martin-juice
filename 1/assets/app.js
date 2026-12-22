@@ -1,5 +1,5 @@
 // Daylight: one sheet of satin glass, one cup in front of it. The catalogue, the order and the status live in ../shared/shop.js.
-import { shop } from '../../shared/shop.js'; import { Slider } from '../../shared/ui/slider.js'; import { route } from '../../shared/ui/route.js'; import { warm, swap } from '../../shared/ui/swap.js'; import { opening } from '../../shared/ui/opening.js'; import { t } from './words.js';
+import { shop } from '../../shared/shop.js'; import { Slider } from '../../shared/ui/slider.js'; import { route } from '../../shared/ui/route.js'; import { warm, swap } from '../../shared/ui/swap.js'; import { opening } from '../../shared/ui/opening.js'; import { Row } from '../../shared/ui/reels.js'; import { t } from './words.js';
 const $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)], esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const big = () => innerWidth >= 900, dirn = () => (shop.dir === 'rtl' ? -1 : 1), clamp = (a, x, b) => Math.max(a, Math.min(b, x)), sm = (a, b, x) => { const k = clamp(0, (x - a) / (b - a), 1); return k * k * (3 - 2 * k); }, still = matchMedia('(prefers-reduced-motion: reduce)');
 await shop.ready; const A = (f) => new URL(f, import.meta.url).href, sep = () => (shop.lang === 'ar' ? '، ' : ', '), rgb = (c) => `rgb(${c.map((v) => Math.round(v * 255)).join(' ')})`;
@@ -117,14 +117,14 @@ function home() {
   S.draw(); paint();
 }
 
-/* ---------- how it is made: Martin's own films, still until somebody presses one ---------- */
+/* ---------- how it is made: Martin's own films. They run by themselves, in order, while they stand in the middle of the screen; a press jumps to a step or stops the running one ---------- */
+let rows = []; const along = (box, el) => { if (box.scrollWidth < box.clientWidth + 5) return; const a = box.getBoundingClientRect(), b = el.getBoundingClientRect(); box.scrollBy({ left: b.left + b.width / 2 - a.left - a.width / 2, behavior: still.matches ? 'auto' : 'smooth' }); }; // the strip moves with the running step, never the page
 let films = null; const making = () => (films ??= fetch(new URL('../../shared/making/making.json', import.meta.url)).then((r) => r.json()).catch(() => ({})));
 async function make(box, id, title) {
   const m = await making(), k = Object.keys(m).find((x) => m[x].items?.includes(id)); if (!box?.isConnected) return; if (!k) return box.remove(); let s = m[k].steps; if (k === 'shake' && id !== 'iced-coffee-mocha-coconut-shake') s = s.slice(0, 4); // the film of the cream is the chocolate one
   box.classList.toggle('few', s.length < 4); box.innerHTML = `<h2>${title}</h2><ol class="steps n${s.length}">${s.map((x) => `<li><button class="film" data-film="../shared/making/${x.film}" aria-label="${t('play')}: ${esc(x[shop.lang])}"><img src="${A('step/' + x.film.replace('.mp4', '.webp'))}" alt="" loading="lazy" width="320" height="569"><span>${I.play}</span></button><p>${x[shop.lang]}</p></li>`).join('')}</ol>`;
+  const ol = $('.steps', box), el = $$('.film', ol); rows = rows.filter((x) => x.box.isConnected || x.end()); rows.push(ol._row = new Row(ol, el.map((b) => ({ el: b, src: b.dataset.film })), { change: (n) => along(ol, el[n]) }));
 }
-function playFilm(b) { let v = $('video', b); if (!v) { v = document.createElement('video'); Object.assign(v, { muted: true, playsInline: true, src: b.dataset.film }); v.setAttribute('playsinline', ''); v.addEventListener('playing', () => b.setAttribute('data-on', '')); v.addEventListener('ended', () => b.removeAttribute('data-on')); b.append(v); eye.observe(v); } if (!v.paused) { v.pause(); b.removeAttribute('data-on'); } else { $$('.film video').forEach((o) => { if (o !== v) { o.pause(); o.parentElement.removeAttribute('data-on'); } }); v.play().catch(() => {}); } }
-const eye = new IntersectionObserver((l) => l.forEach((x) => { if (!x.isIntersecting && !x.target.paused) playFilm(x.target.parentElement); }));
 
 /* ---------- plain pages ---------- */
 const cellPx = () => (big() && devicePixelRatio > 1.4 ? 640 : 320);
@@ -208,7 +208,7 @@ const DO = {
 };
 document.addEventListener('click', (e) => {
   const q = (s) => e.target.closest(s); let b;
-  if ((b = q('[data-do]'))) return DO[b.dataset.do]?.(e); if ((b = q('[data-size]'))) return choose(b.closest('[data-i]').dataset.i, b.dataset.size); if ((b = q('[data-re]'))) return resize(+q('[data-key]').dataset.key, b.dataset.re); if ((b = q('[data-by]'))) { const e = b.closest('[data-i]'); return step(e.dataset.i, +b.dataset.by, e.classList.contains('own')); } if ((b = q('[data-turn]'))) return S?.[+b.dataset.turn > 0 ? 'next' : 'prev'](); if ((b = q('[data-film]'))) return playFilm(b);
+  if ((b = q('[data-do]'))) return DO[b.dataset.do]?.(e); if ((b = q('[data-size]'))) return choose(b.closest('[data-i]').dataset.i, b.dataset.size); if ((b = q('[data-re]'))) return resize(+q('[data-key]').dataset.key, b.dataset.re); if ((b = q('[data-by]'))) { const e = b.closest('[data-i]'); return step(e.dataset.i, +b.dataset.by, e.classList.contains('own')); } if ((b = q('[data-turn]'))) return S?.[+b.dataset.turn > 0 ? 'next' : 'prev'](); if ((b = q('[data-film]'))) { const ol = q('.steps'); return ol._row.toggle($$('.film', ol).indexOf(b)); }
   const k = +q('[data-key]')?.dataset.key; if ((b = q('[data-q]'))) { const l = shop.cart[k], n = l ? l.qty + +b.dataset.q : 0; return l && (n < 1 ? remove(k) : shop.qty(k, Math.min(30, n))); } if (q('[data-mo]')) { openLines.add(k); q('li').outerHTML = line(shop.cart[k]); $(`#lines [data-key="${k}"] input`)?.focus(); }
 });
 document.addEventListener('input', (e) => { const x = e.target; if (x.id === 'dnote') { const id = route.now.id, was = noteOf[id] || '', now = x.value.trim().slice(0, 60); hold = true; shop.cart.filter((l) => l.item === id && (l.note || '') === was && !l.who).forEach((l) => shop.edit(l.key, { note: now })); hold = false; noteOf[id] = now; } if (x.dataset.e) { hold = true; shop.edit(+x.closest('[data-key]').dataset.key, { [x.dataset.e]: x.value }); hold = false; if (x.dataset.e === 'who') row(); } if (form && x.form?.id === 'of') { form[x.name] = x.value; const er = $(`[data-er="${x.name}"]`); if (er) er.textContent = ''; if (x.name === 'type') how(); } });

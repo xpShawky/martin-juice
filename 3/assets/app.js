@@ -1,6 +1,7 @@
 import { shop } from '../../shared/shop.js';
 import { route } from '../../shared/ui/route.js';
 import { opening } from '../../shared/ui/opening.js';
+import { Row } from '../../shared/ui/reels.js';
 import { warm } from '../../shared/ui/swap.js';
 import { Scene, RATIO } from './scene.js';
 import { Rail } from './rail.js';
@@ -99,6 +100,7 @@ function home() {
   p.innerHTML = roomHTML(`<h1>${L('h1')}</h1>`, `<div class="rounds"></div>${end()}`) +
     `<section class="row" aria-label="${w('menu')}"><div class="rail" id="rail">${shelf.map((i) => card(i, 320, { held: true })).join('')}</div><button type="button" class="ar pre" data-go="-1" aria-label="${L('prev')}">${ic('go', 'fl')}</button><button type="button" class="ar nxt" data-go="1" aria-label="${L('next')}">${ic('go')}</button><p class="cnt"><span class="at" dir="ltr"></span><a class="tx" href="#/menu">${L('all')}</a></p></section>` +
     (m ? `<section class="made solo"><div class="hd"><h2>${star.id === 'fresh-juices-orange' ? L('howOrange') : esc(nm(star))}</h2><div class="rw">${egp(main(star).price)}${stepper(star)}</div></div>${steps(m)}</section>` : '') + branchHTML('h2');
+  runSteps(p);
   rail = new Rail($('#rail'), { label: w('menu'), start: railAt, onChange: railMoved, paint: (s) => { const near = $$('.card', $('#rail')); if (!s.length) return; for (let k = Math.max(0, s[0].k - 1); k <= Math.min(near.length - 1, s.at(-1).k + 1); k++) if ('held' in near[k].dataset) { delete near[k].dataset.held; $('.cup', near[k]).innerHTML = pic(shelf[k], main(shelf[k]), wide() ? fit(geo.fw) : 320, `data-hand-id="${shelf[k].id}"`); } } });
   line = new Line($('.line', p), lineOpts); kept = { lang: shop.lang, rail, line }; sizeHome(true);
 }
@@ -123,12 +125,13 @@ function menu(at) {
 }
 const toGroup = (g, now) => { const s = $(`#g-${g}`); if (!s) return; menu.want = g; menu.till = performance.now() + 900; scrollTo({ top: Math.max(0, s.getBoundingClientRect().top + scrollY - (wide() ? 60 : 52)), behavior: now ? 'instant' : 'smooth' }); menu.mark(); };
 
-/* ---------- how it is really made: Martin's own films, one step after the other; each moves when it is pressed ---------- */
+/* ---------- how it is really made: Martin's own films, one step after the other. They run by themselves, in order, while they stand in the middle of the screen; a press jumps to a step or stops the running one ---------- */
 let making = {}; const madeReady = fetch(new URL('../../shared/making/making.json', import.meta.url)).then((r) => r.json()).then((j) => { for (const [k, v] of Object.entries(j)) for (const i of v.items || []) making[i] = { ...v, k, steps: k === 'shake' && /caramel/.test(i) ? v.steps.slice(0, 4) : v.steps }; }, () => {});
 const madeOf = (id) => making[id], STILL = { 'mango-1.webp': 'assets/mango-in.webp', 'mango-blast-1.webp': 'assets/mango-in.webp' }; // that film opens on an empty jar: its still is a moment later, when the fruit is in
 const steps = (m) => `<ol class="steps3" style="--n:${m.steps.length}">${m.steps.map((s) => `<li><button type="button" data-film="../shared/making/${s.film}" aria-label="${L('play')}: ${esc(shop.t(s))}"><img src="${STILL[s.poster] || '../shared/making/' + s.poster}" alt="" width="720" height="1280" loading="lazy" decoding="async"><i>${ic('play')}</i></button><span>${esc(shop.t(s))}</span></li>`).join('')}</ol>`;
-function film(b) { const on = $('video', b); $$('.steps3 video').forEach((v) => { v.closest('button').classList.remove('on'); v.pause(); v.remove(); }); if (on) return; const v = document.createElement('video'); Object.assign(v, { muted: true, loop: true, playsInline: true, src: b.dataset.film }); v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); b.append(v); b.classList.add('on'); v.play().catch(() => {}); see.observe(v); }
-const see = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause())), { threshold: .1 });
+const along = (box, el) => { if (box.scrollWidth < box.clientWidth + 5) return; const a = box.getBoundingClientRect(), b = el.getBoundingClientRect(); box.scrollBy({ left: b.left + b.width / 2 - a.left - a.width / 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }; // the strip moves with the running step, never the page
+let rows = []; const runSteps = (p) => { rows = rows.filter((x) => x.box.isConnected || x.end()); const ol = $('.steps3', p); if (!ol) return; const el = $$('[data-film]', ol); rows.push(ol._row = new Row(ol, el.map((b) => ({ el: b, src: b.dataset.film })), { change: (k) => along(ol, el[k]) })); };
+const film = (b) => { const ol = b.closest('.steps3'); ol._row.toggle($$('[data-film]', ol).indexOf(b)); };
 
 /* ---------- one drink: one cup, the size, whose it is ---------- */
 let dr = null; // the drink being looked at: { it, z, last: the cup on the counter that the two fields describe }
@@ -141,6 +144,7 @@ function drink(id) {
   p.innerHTML = roomHTML(`<a class="bk" href="#/menu/${it.group}" aria-label="${w('back')}: ${esc(shop.t(g?.name))}">${ic('go', 'fl')}</a><div class="title"><h1 class="${nm(it).length > 14 ? 'long' : nm(it).length > 7 ? 'mid' : ''}">${esc(nm(it))}</h1>${rtl() ? `<p class="brush" lang="en" dir="ltr">${esc(it.name.en)}</p>` : ''}</div><div class="one"><span class="cup"></span></div>`,
     it.sizes.length ? `<div class="buy">${it.sizes.length > 1 ? `<div class="seg sz" role="radiogroup" aria-label="${w('size')}"></div>` : `<p class="tot">${egp(z.price)}</p>`}<label class="fld"><span>${w('who')}</span><input id="dwho" class="hand" maxlength="18" autocomplete="off" enterkeyhint="done" placeholder="${wide() ? L('whoPh') : w('who')}"></label><label class="fld"><span>${L('note')}</span><input id="dnote" maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="${wide() ? L('notePh') : L('note')}"></label><div class="add"></div></div>` : `<div class="buy ask"><a class="key" href="${tel()}">${ic('tel')}${w('ask')}</a></div>`) +
     (m ? `<section class="made"><h2>${L('how')}</h2>${steps(m)}</section>` : '') + `<section class="shelf near" style="--n:${next.length}"><h2>${L('with')}</h2>${next.map((x) => card(x, fit(wide() ? 220 : 165), { lazy: true })).join('')}</section>`;
+  runSteps(p);
   sizeDrink(); drawBuy(); for (const q of it.sizes) { warm(url(it, q, fit(geo.fw))); scene.pic(url(it, q)); }
 }
 function sizeDrink() {

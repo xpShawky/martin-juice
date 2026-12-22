@@ -1,8 +1,8 @@
-// The studio: a cup that stands in it, the drink that is made inside its cup, and the steps you hold to see them.
-import { shop } from '../../shared/shop.js'; import { warm } from '../../shared/ui/swap.js'; import { t } from './words.js';
+// The studio: a cup that stands in it, the drink that is made inside its cup, and the films of the steps.
+import { shop } from '../../shared/shop.js'; import { warm } from '../../shared/ui/swap.js'; import { Row } from '../../shared/ui/reels.js'; import { t } from './words.js';
 export const still = matchMedia('(prefers-reduced-motion: reduce)');
 export const small = matchMedia('(max-width: 899px)');
-const here = new URL('.', import.meta.url), made = new URL('../made/', here), films = new URL('../../shared/making/', here);
+const here = new URL('.', import.meta.url), made = new URL('../made/', here), footage = new URL('../../shared/making/', here);
 const ease = 'cubic-bezier(.2,.8,.2,1)';
 
 /** drinks that are made inside their own photographed cup. A second one is one more entry here. */
@@ -16,11 +16,10 @@ export const MADE = {
 // the soft serve on film is mango, so the lotus one shows none.
 const SKIP = { 's-soft-lotus': 0, 'milk-shake-banana-salted-caramel': 4 };
 let making = null;
-export const loadMaking = async () => (making ??= await fetch(new URL('making.json', films)).then((r) => r.json()).catch(() => ({})));
+export const loadMaking = async () => (making ??= await fetch(new URL('making.json', footage)).then((r) => r.json()).catch(() => ({})));
 export const stepsOf = (id) => {
-  if (MADE[id]) return MADE[id].steps;
   const e = Object.values(making || {}).find((v) => v.items?.includes(id)); if (!e) return [];
-  return e.steps.slice(0, SKIP[id] ?? 9).map((s) => ({ ...s, pic: s.film.replace('.mp4', ''), film: new URL(s.film, films).href }));
+  return e.steps.slice(0, SKIP[id] ?? 9).map((s) => ({ ...s, pic: s.film.replace('.mp4', ''), film: new URL(s.film, footage).href }));
 };
 
 // true sizes: where one picture serves two sizes the smaller stands smaller (bottles by volume), and tall things keep inside the frame
@@ -65,7 +64,7 @@ class Film {
   /** plays from one place to another (0..1). True when it reached the end, false when something newer took over */
   play(a, b) {
     const id = (this.run = Symbol()); this.want = -1; const A = Math.round(a * (this.n - 1)), B = Math.round(b * (this.n - 1)); let q = A, t0 = performance.now();
-    return new Promise((ok) => { const f = (n) => { if (this.run !== id) return ok(false); for (let j = 0; j < 9; j++) this.pic(Math.min(B, Math.floor(q) + j)); const w = Math.min(B, q + (Math.min(60, n - t0) / 1000) * this.h.fps); t0 = n; if (this.draw(Math.floor(w))) q = w; if (q >= B && this.k === B) return ok(true); requestAnimationFrame(f); }; requestAnimationFrame(f); });
+    return new Promise((ok) => { const f = (n) => { if (this.run !== id) return ok(false); for (let j = 0; j < 9; j++) this.pic(Math.min(B, Math.floor(q) + j)); const w = Math.min(B, q + (Math.min(60, n - t0) / 1000) * this.h.fps); t0 = n; if (this.draw(Math.floor(w))) { q = w; this.tick?.(q / (this.n - 1)); } if (q >= B && this.k === B) return ok(true); requestAnimationFrame(f); }; requestAnimationFrame(f); });
   }
 }
 
@@ -76,38 +75,38 @@ export class Maker {
     const w = document.createElement('div'); w.className = 'inside'; w.innerHTML = `<canvas></canvas><img src="${u}" alt="" draggable="false">`; me.before(w);
     const r = document.createElement('div'); r.className = 'inside'; r.innerHTML = `<canvas></canvas><img src="${u}" alt="" draggable="false">`; rf.prepend(r);
     this.film = new Film(w.firstChild, r.firstChild, new URL(m.pack[small.matches ? 's' : 'l'], here).href);
+    this.film.tick = (p) => this.mark?.(this.ends.findLastIndex((e, k) => k < this.ends.length - 1 && p >= e - .001));
   }
   get ends() { return this.film.h?.steps || [0, .244, .542, .756, 1]; }
-  /** the whole of it, once */
-  async once() { this.box.classList.add('empty'); this.film.load().catch(() => this.finish()); try { await Promise.race([this.first(), new Promise((_, no) => setTimeout(no, 6000))]); } catch { return this.finish(); } if (this.ended) return; const done = await this.film.play(0, 1); if (done || !this.held) this.finish(); }
-  async first() { await this.film.open; if (!this.film.h) throw 0; }
-  finish() { this.ended = true; this.film.stop(); this.box.classList.remove('empty'); }
-  async step(k) { this.ended = true; this.held = true; const id = (this.id = Symbol()); this.box.classList.add('empty'); this.film.load().catch(() => {}); try { await this.first(); } catch { return this.leave(); } if (this.id !== id) return; const e = this.ends; if (still.matches) return this.film.show(Math.round(e[k + 1] * (this.film.n - 1))); await this.film.play(e[k], e[k + 1]); }
-  leave() { this.held = false; this.id = null; this.finish(); }
+  /** runs from a place (0..1) to the end as one film; then the finished cup stands there. Whatever is newer takes over */
+  async play(from = 0) {
+    const id = (this.id = Symbol()); this.running = true; this.box.classList.add('empty'); this.film.load().catch(() => this.id === id && this.finish());
+    try { await Promise.race([this.film.open, new Promise((_, no) => setTimeout(no, 6000))]); if (!this.film.h) throw 0; } catch { if (this.id === id) this.finish(); return; }
+    if (this.id === id && await this.film.play(from, 1) && this.id === id) this.finish();
+  }
+  /** rests where it is; play(at) goes on from there */
+  pause() { if (!this.running) return; this.id = null; this.running = false; this.film.stop(); this.at = this.film.k / ((this.film.n || 2) - 1); this.mark?.(-1); }
+  finish() { this.id = null; this.running = false; this.at = 0; this.film.stop(); this.box.classList.remove('empty'); this.mark?.(-1); }
 }
-/** the steps under a drink. Hold one, or slide along them, and the stage shows it; let go and the finished drink is back.
- *  stage: the element with the cup in it; maker(): the Maker of the cup on it, when it has one */
-export function steps(el, id, stage, maker) {
-  const list = stepsOf(id); el.hidden = !list.length; el._stop?.(); el.innerHTML = ''; if (!list.length) return;
-  el.className = `steps n${list.length}`; el.innerHTML = `<p class="cap"><b>${t('how')}</b><span>${t('hold')}</span></p><div class="row" role="group" aria-label="${t('how')}">${list.map((s, k) => `<button type="button" data-k="${k}"><img src="${new URL(`img/steps/${s.pic}.webp`, here).href}" alt="" width="240" height="320" loading="lazy" draggable="false"><em>${shop.t(s)}</em></button>`).join('')}</div>`;
-  const row = el.querySelector('.row'), cap = el.querySelector('.cap b'), hint = el.querySelector('.cap span'), bs = [...row.children]; let on = -1, down = null, timer = 0, reel = null, t0 = 0;
-  const film = () => { if (reel || !list[0].film) return reel; reel = document.createElement('div'); reel.className = 'reel'; reel.innerHTML = list.map((s) => `<video muted playsinline preload="none" poster="${s.film.replace('.mp4', '.webp')}" src="${s.film}"></video>`).join(''); stage.append(reel); reel.getBoundingClientRect(); [...reel.children].forEach((v) => (v.muted = true)); return reel; };
-  const show = (k) => { clearTimeout(timer); if (k === on) return; on = k; bs.forEach((b, j) => b.toggleAttribute('data-on', j === k)); cap.textContent = k < 0 ? t('how') : shop.t(list[k]); hint.hidden = k >= 0;
-    if (k < 0) { stage.classList.remove('showing'); reel?.querySelectorAll('video').forEach((v) => v.pause()); maker()?.leave?.(); return; }
-    if (list[k].film) { film(); stage.classList.add('showing'); [...reel.children].forEach((v, j) => { v.classList.toggle('on', j === k); if (Math.abs(j - k) < 2) v.preload = 'auto'; if (j === k) { try { v.currentTime = 0; } catch {} v.play().catch(() => {}); } else v.pause(); }); } else maker()?.step(k); };
-  const at = (e) => { const b = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('button'); if (b && row.contains(b)) return bs.indexOf(b); const r = row.getBoundingClientRect(); if (e.clientY < r.top - 60 || e.clientY > r.bottom + 60) return -1; let best = 0, d = 1e9; bs.forEach((x, j) => { const q = x.getBoundingClientRect(), m = Math.hypot(q.left + q.width / 2 - e.clientX, q.top + q.height / 2 - e.clientY); if (m < d) { d = m; best = j; } }); return best; };
-  const len = (k) => (list[k].film ? Math.min(2600, (list[k].seconds || 1.4) * 1000) : 1500);
-  row.addEventListener('pointerdown', (e) => { if (e.button) return; down = e.pointerId; t0 = e.timeStamp; if (e.pointerType !== 'mouse') try { row.setPointerCapture(down); } catch {} show(at(e)); });
-  row.addEventListener('pointermove', (e) => { if (e.pointerId === down) show(at(e)); else if (e.pointerType === 'mouse' && !e.buttons) { const k = at(e); if (k !== on) { clearTimeout(timer); timer = setTimeout(() => show(k), 90); } } });
-  // a short tap is a wish to see the step to its end; a hold ends with the finger
-  const up = (e) => { if (e.pointerId !== down) return; down = null; if (e.pointerType === 'mouse') return; if (e.type === 'pointerup' && e.timeStamp - t0 < 280 && on >= 0) timer = setTimeout(() => show(-1), len(on)); else show(-1); };
-  row.addEventListener('pointerup', up); row.addEventListener('pointercancel', up); row.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { clearTimeout(timer); show(-1); } }); row.addEventListener('contextmenu', (e) => e.preventDefault());
-  row.addEventListener('click', (e) => { if (e.detail) return; const k = bs.indexOf(e.target.closest('button')); if (k < 0) return; show(-1); show(k); timer = setTimeout(() => show(-1), len(k) + 400); });
-  el._stop = () => { clearTimeout(timer); show(-1); reel?.remove(); reel = null; };
+export const PLAY = '<i class="go1" aria-hidden="true"></i>';
+const rows = new Set();
+/** films that run by themselves, one after the other, while their box stands in the middle of the screen; a press jumps to one or stops the running one.
+ *  The strip moves along with the running one, never the page */
+export function films(box, el, src) {
+  for (const r of rows) if (!r.box.isConnected) { r.end(); rows.delete(r); }
+  const along = (k) => { if (box.scrollWidth < box.clientWidth + 5) return; const a = box.getBoundingClientRect(), b = el[k].getBoundingClientRect(); box.scrollBy({ left: b.left + b.width / 2 - a.left - a.width / 2, behavior: still.matches ? 'auto' : 'smooth' }); };
+  const row = new Row(box, el.map((e, k) => ({ el: e, src: src[k] })), { change: along }), held = () => box.classList.toggle('held', row.held); held(); rows.add(row);
+  return { row, press: (k) => { row.toggle(k); held(); } };
 }
-
-/** a film that waits in a picture: plays when asked, stops on its last frame, and gives the picture back */
-export function clip(box, url, { hold = false } = {}) {
-  let v = box.querySelector('video'); if (!v) { v = document.createElement('video'); v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.src = url; box.append(v); v.addEventListener('playing', () => box.classList.add('on')); v.addEventListener('ended', () => { if (!hold) box.classList.remove('on'); box.dispatchEvent(new Event('filmend')); }); }
-  try { v.currentTime = 0; } catch {} return v.play().catch(() => {});
+/** the steps under a drink: Martin's own films, running in their pictures. Where the cup itself is made in front of you (maker) the steps follow it,
+ *  and a press lets the making go on from that step to the end. wait: a drink that is only passed by fetches nothing */
+export function steps(el, id, { maker = null, wait = 0, big = false } = {}) {
+  el._stop?.(); el._stop = null; const list = maker ? maker.m.steps : stepsOf(id); el.hidden = !list.length; el.innerHTML = ''; if (!list.length) return;
+  el.className = `steps n${list.length}`; el.innerHTML = `<p class="cap"><b>${t('how')}</b><span></span></p><div class="row" role="group" aria-label="${t('how')}">${list.map((s) => `<button type="button" aria-label="${shop.t(s)}"><span class="pic"><img src="${big ? s.film.replace('.mp4', '.webp') : new URL(`img/steps/${s.pic}.webp`, here).href}" alt="" width="240" height="320" loading="lazy" draggable="false">${PLAY}</span><em>${shop.t(s)}</em></button>`).join('')}</div>`;
+  const row = el.querySelector('.row'), bs = [...row.children], pics = bs.map((b) => b.firstElementChild), says = el.querySelector('.cap span'), at = (e) => bs.indexOf(e.target.closest('button'));
+  new MutationObserver(() => { const k = row.dataset.run ? pics.findIndex((p) => p.classList.contains('on')) : -1; says.textContent = k < 0 ? '' : shop.t(list[k]); }).observe(row, { attributes: true, subtree: true, attributeFilter: ['class', 'data-run'] });
+  if (maker) { let on = -1; maker.mark = (k) => { if (k === on) return; on = k; if (k < 0) delete row.dataset.run; else row.dataset.run = 1; pics.forEach((p, j) => p.classList.toggle('on', j === k)); };
+    row.onclick = (e) => { const k = at(e); if (k >= 0) maker.running && k === on ? maker.finish() : maker.play(maker.ends[k]); }; el._stop = () => { maker.finish(); maker.mark = null; }; return; }
+  let f = null; const start = () => { clearTimeout(timer); f ??= films(row, pics, list.map((s) => s.film)); }, timer = setTimeout(start, wait);
+  row.onclick = (e) => { const k = at(e); if (k >= 0) { start(); f.press(k); } }; el._stop = () => { clearTimeout(timer); f?.row.end(); };
 }
