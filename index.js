@@ -17,7 +17,7 @@ const ALL = [
   ['Global', 'مارتن براند عالمي: هادي، مرتب، وسريع.', 'Martin as a global brand: calm, ordered, quick.'],
 ];
 let en = false; try { en = JSON.parse(localStorage.getItem('mj.lang') || '"ar"') === 'en'; } catch {}
-const have = ALL.map((x, k) => [1, 2, 3, 4, 6, 7, 8, 9, 13, 14, 16].includes(k + 1));
+const have = ALL.map((x, k) => [4, 6, 7, 9, 13, 16].includes(k + 1));
 const OUT = [], has = ALL.map((x, k) => ({ x, n: k + 1 })).filter((d, k) => have[k]), stay = has.filter((d) => !OUT.includes(d.n)), gone = has.filter((d) => OUT.includes(d.n));
 const $ = (s) => document.querySelector(s), nums = (l) => l.map((d) => d.n).join(' · ');
 const card = ({ x: [name, ar, e], n }, k) => `<a href="${n}/"><span class="pics"><img class="desk" src="${n}/desk.webp" alt="" width="1440" height="900" loading="${k < 2 ? 'eager' : 'lazy'}"><img class="phone" src="${n}/phone.webp" alt="" width="390" height="844" loading="${k < 2 ? 'eager' : 'lazy'}"></span><h2 lang="en" dir="ltr"><i>${n}</i>${name}</h2><p>${en ? e : ar}</p></a>`;
