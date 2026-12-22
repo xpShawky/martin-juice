@@ -23,7 +23,7 @@ addEventListener('click', (e) => { const T = e.target; const sz = T.closest?.('[
   if (T.id === 'skip') { e.preventDefault(); $('#main').focus(); return; }
   if (T.closest?.('[data-x]') || T.id === 'burger') return $('#burger').close();
   if (T.closest?.('#burger a')) $('#burger').close();
-  if (T.closest?.('[data-lang]')) { shop.setLang(shop.lang === 'ar' ? 'en' : 'ar'); return; }
+  if (T.closest?.('[data-lang]')) { if ($('#burger').open) $('#burger').close(); shop.setLang(shop.lang === 'ar' ? 'en' : 'ar'); return; }
   if (T.closest?.('[data-usual]')) { $('#burger').open && $('#burger').close(); if (shop.repeat()) route.go('order'); return; }
   const br = T.closest?.('[data-branch]'); if (br) { shop.me = { branch: br.dataset.branch }; $$('[data-branch]').forEach((b) => { const on = b.dataset.branch === br.dataset.branch; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.textContent = t(on ? 'here' : 'from'); }); return; }
   const bk = T.closest?.('[data-back]'); if (bk && was?.from) { e.preventDefault(); return history.back(); }
@@ -33,7 +33,7 @@ $('#burger').addEventListener('click', (e) => { if (e.target === e.currentTarget
 const at = new Map(); let was = null; history.scrollRestoration = 'manual'; addEventListener('scroll', () => { if (was) at.set(was.page, scrollY); document.body.classList.toggle('sc', scrollY > 24); }, { passive: true });
 const NAMES = { home, menu: 1, drink: 1, order: 1, status: 1, branches: 1 };
 function show(r) { const p = NAMES[r.page] ? r.page : 'home', same = was?.page === p, y = at.get(p) || 0, backward = was?.from?.page === p; for (const k in NAMES) $('#p-' + k).hidden = k !== p; document.body.dataset.page = p; was = { ...r, page: p }; $$('.lk [data-p]').forEach((a) => a.toggleAttribute('data-on', a.dataset.p === p));
-  if (p === 'home') home.show(); else pages[p](r); if (!(p === 'menu' && r.id)) scrollTo(0, (p === 'home' || p === 'menu') && !same && backward ? y : 0); bar(); const i = p === 'drink' && shop.item(r.id); document.title = i ? `${shop.t(i.name)} | ${shop.lang === 'ar' ? 'مارتن جوس' : 'Martin Juice'}` : shop.lang === 'ar' ? 'مارتن جوس | Martin Juice' : 'Martin Juice | Tanta and Banha'; }
+  if (p === 'home') home.show(); const kept = p !== 'home' && pages[p](r, backward && !same); if (p !== 'menu') scrollTo(0, p === 'home' && !same && backward ? y : 0); else if (kept) scrollTo(0, y); /* the menu finds its own place */ bar(); const i = p === 'drink' && shop.item(r.id); document.title = i ? `${shop.t(i.name)} | ${shop.lang === 'ar' ? 'مارتن جوس' : 'Martin Juice'}` : shop.lang === 'ar' ? 'مارتن جوس | Martin Juice' : 'Martin Juice | Tanta and Banha'; }
 await shop.ready; top(); route.on(show);
 shop.on('change', () => { const p = document.body.dataset.page; bar(); if (p === 'home') home.change(); else if (p === 'order') pages.order(); else { sync($('#p-' + p)); if (p === 'drink') pages.counts(); } });
 shop.on('lang', () => { top(); pages.forget(); bk = ''; show(route.now); });

@@ -12,7 +12,8 @@ export const clear = (pic) => /^[rL]_/.test(pic) && !/choco|empty|shake|coco|mac
 /** the light a drink lets through on the white wall: juice glows in its own colour, milk and paper only give a soft warm shade */
 export const shine = (it, id) => { const z = it.sizes.find((q) => q.id === id) || it.sizes[0], pic = z?.pic || it.pic, c = z?.color || it.color, m = Math.max(...c, .01); if (clear(pic)) return css(c.map((v) => Math.pow(v / m, 1.12) * 255 * Math.max(.94, m))); return /^[hg]_/.test(pic) ? 'rgb(206 197 199)' : css(mix([190, 177, 176], c.map((v) => v * 255), .08)); };
 /* the one light passes through the cup and lands on the wall behind it: rendered once per shape, coloured by the drink */
-const OWN = ['r_shake', 'r_mochacoconut', 'r_blast', 'r_chocoberry', 'r_chocopom', 'h_latte', 'h_choco', 'h_marsh', 'g_affogato', 'g_softlotus'], shape = (p) => (OWN.includes(p) ? p : /^L_/.test(p) ? 'L' : /^b_/.test(p) ? 'b_blend' : 'r');
+const OWN = ['r_shake', 'r_mochacoconut', 'r_blast', 'r_chocoberry', 'r_chocopom', 'h_latte', 'h_choco', 'h_marsh', 'g_affogato', 'g_softlotus'];
+export const shape = (p) => (OWN.includes(p) ? p : /^L_/.test(p) ? 'L' : /^b_/.test(p) ? 'b_blend' : 'r');
 /* the lamp stands on the side where reading starts, so in Arabic it stands on the right. The clear cups carry letters and have a render for each side; the rest can be turned over */
 const wall = (pic, col) => { const s = shape(pic), own = s === 'r' || s === 'L', ar = shop.dir === 'rtl', x = own && ar ? '-rtl' : '', u = (n) => `url(${new URL(`img/${n}.webp`, import.meta.url).href})`; return `<i class="wall ${ar ? (own ? 'own' : 'over') : ''}" style="--near:${u('wall-' + s + x)};${s === 'r' || s === 'h_choco' ? `--far:${u('far-' + s + x)};` : ''}--shine:${col}"></i>`; };
 const kind = (pic) => (/^[Lb]_/.test(pic) ? 'tall' : /^g_/.test(pic) ? 'low' : 'round');
@@ -46,9 +47,6 @@ export const ask = (cls = 'btn') => `<a class="ask ${cls}" href="tel:${shop.hotl
 /* ---- one drink in a list: one cup, its name, one price, one + ---- */
 export const card = (it) => { const n = esc(shop.t(it.name)), url = `#/drink/${it.id}`, z = it.sizes[0];
   return `<article class="card"><a class="card-pic" href="${url}" data-go="${it.id}" aria-label="${n}" tabindex="-1">${cup(it, z?.id, { px: 640, sizes: '(min-width:900px) 260px, 46vw', handId: it.id, full: true })}</a><h3><a href="${url}" data-go="${it.id}">${n}</a></h3><div class="buy">${z ? money(z.price) + st(it, z) : ask('word')}</div></article>`; };
-
-/** a row of plain juices has nothing on top: its cups stand larger */
-export const low = (l) => (l.every((i) => /^r_/.test(i.sizes[0]?.pic || i.pic) && clear(i.sizes[0]?.pic || i.pic)) ? 'data-low' : '');
 
 /* ---- how it is made: Martin's own films in the true order. A drink without a film shows none.
    They run by themselves, in order, while they stand in the middle of the screen; a press jumps to a step or stops the running one ---- */

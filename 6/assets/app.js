@@ -7,6 +7,7 @@ import { swap } from '../../shared/ui/swap.js';
 import { Row } from '../../shared/ui/reels.js';
 import { load, light, shapeOf, tintOf, picOf, has, imgOf } from './light.js';
 import { Scene, mix, soft, still } from './scene.js';
+import { Shelf } from './shelf.js';
 import { W, LINE } from './words.js';
 import { MADE } from './making.js';
 
@@ -83,7 +84,7 @@ let toastT; function toast(msg, undo) { const t = $('#toast'); t.innerHTML = `<s
 /* ------------------------------------------------------------------ pages */
 let page = null, at = 0; // at: the drink that stands in the light at home
 const main = $('#main'); const scenes = new Set(); const addScene = (h, o) => { const s = new Scene(h, o); scenes.add(s); return s; };
-const leave = () => { scenes.forEach((s) => s.gone()); scenes.clear(); page?.off?.(); page = null; rowIO?.disconnect(); rowIO = null; RW.clear(); reading = null; };
+const leave = () => { scenes.forEach((s) => s.gone()); scenes.clear(); page?.off?.(); page = null; rowIO?.disconnect(); rowIO = null; RW.clear(); };
 
 /* one frame height for a thing standing alone: every cup fills the stage, a tall one still stands higher than a round one */
 const alone = (pic, H) => { const cup = 1 - (shapeOf(pic)?.top ?? .336); return (H / .664) * Math.pow(.664 / cup, .84); };
@@ -149,7 +150,7 @@ async function firstLight(p) {
 
 /* ------------------------------------------------------------------ rows: drinks standing side by side on one wet floor, under one lamp
    One canvas for the whole row, so the floor, the light and the reflections are the same for all of them. */
-const RW = new Map(); let rowIO = null, reading = null;
+const RW = new Map(); let rowIO = null;
 /** how many stand in each row: as equal as can be, so that no cup is left over alone */
 const share = (n, max) => { const k = Math.ceil(n / max), out = []; for (let i = 0, left = n; i < k; i++) { const t = Math.ceil(left / (k - i)); out.push(t); left -= t; } return out; };
 const most = (n, g) => (wide.matches ? (g === 'family' && innerWidth >= 1180 ? 6 : n === 4 ? 4 : n === 6 && !g ? 6 : 3) : innerWidth >= 620 ? 3 : 2);
@@ -168,14 +169,12 @@ function wireRows(root) {
   rowIO ??= new IntersectionObserver((es) => es.forEach((e) => { const r = RW.get(e.target); if (!r) return; r.seen = e.isIntersecting; if (r.seen && !r.asked) { r.asked = true; const px = rowBox(r).F * Math.min(2, devicePixelRatio) > 400 ? 640 : 320; Promise.all(r.pics.map((p) => load(p, px))).then(() => { r.ready = true; drawRow(r); }); } else if (r.seen && r.ready) drawRow(r); }), { rootMargin: '260px 0px' });
   for (const el of $$('.rw', root)) { if (RW.has(el)) continue; const cs = $$('.cell', el); RW.set(el, { el, g: el.dataset.g, cv: $('canvas', el), cells: cs, pics: cs.map((c) => picOf(c.dataset.id)), lv: 1 }); rowIO.observe(el); }
 }
-/** the lamp stays with the group that is being read; the others stand a little further in the dark */
-let readRaf = 0; function read(g) { if (reading === g) return; reading = g; const step = () => { readRaf = 0; let more = false; for (const r of RW.values()) { const to = !r.g || r.g === reading ? 1 : .5; if (r.lv === to) continue; r.lv = still.matches || !r.seen || Math.abs(to - r.lv) < .02 ? to : r.lv + (to - r.lv) * .22; if (r.lv !== to) more = true; if (r.ready && r.seen) drawRow(r); } if (more) readRaf = requestAnimationFrame(step); }; readRaf ||= requestAnimationFrame(step); }
 /* the cup itself goes from the list to its page: its bright picture is put in its place for the moment of the change */
 document.addEventListener('click', (e) => { const a = e.target.closest('.cell a[href^="#/drink/"]'); if (!a || e.ctrlKey || e.metaKey) return; const c = a.closest('.cell'), r = RW.get(c.parentElement), i = r?.ready && imgOf(picOf(c.dataset.id)); if (!i) return; const { F, fl } = rowBox(r), p = $('.pic', c); i.className = 'fly'; i.alt = ''; i.dataset.hand = ''; i.style.cssText = `height:${F}px;width:${F * 11 / 15}px;margin-inline-start:${-F * 11 / 30}px;top:${fl - F}px`; $$('.fly', p).forEach((x) => x.remove()); p.append(i); setTimeout(() => i.remove(), 700); });
 { // on a computer the hand carries the lamp over the row, and it passes from drink to drink
   let raf = 0, mx = 0, my = 0, off = true; const go = () => { raf = 0; for (const r of RW.values()) { if (!r.ready || !r.seen) continue; const b = r.cv.getBoundingClientRect(); if (!off && mx > b.left && mx < b.right && my > b.top - 20 && my < b.bottom + 20) drawRow(r, mx - b.left, my - b.top); else if (r.warm) drawRow(r); } };
   addEventListener('pointermove', (e) => { if (e.pointerType === 'touch' || !RW.size) return; mx = e.clientX; my = e.clientY; off = false; raf ||= requestAnimationFrame(go); }, { passive: true }); document.documentElement.addEventListener('pointerleave', () => { off = true; raf ||= requestAnimationFrame(go); });
-  let was = 0; addEventListener('resize', () => { const m = [wide.matches, innerWidth >= 620, innerWidth >= 1180].join(); if (was && was !== m && ['menu', 'drink'].includes(page?.k)) { was = m; return draw(); } was = m; for (const r of RW.values()) if (r.ready) drawRow(r); }); was = [wide.matches, innerWidth >= 620, innerWidth >= 1180].join(); addEventListener('relight', () => { for (const r of RW.values()) if (r.ready) drawRow(r); }); }
+  let was = 0; addEventListener('resize', () => { const m = [wide.matches, innerWidth >= 620, innerWidth >= 1180].join(); if (was && was !== m && page?.k === 'drink') { was = m; return draw(); } was = m; for (const r of RW.values()) if (r.ready) drawRow(r); }); was = [wide.matches, innerWidth >= 620, innerWidth >= 1180].join(); addEventListener('relight', () => { for (const r of RW.values()) if (r.ready) drawRow(r); }); }
 
 /* ------------------------------------------------------------------ how it is made: Martin's own films, small, in the same dark. They run by themselves, in order, while they stand in the middle of the screen; a press jumps to a step or stops the running one */
 const films = (id) => `<ul class="films f${MADE[id].length}">${MADE[id].map(([ar, en, f]) => `<li><button type="button" class="film" data-f="${f}" aria-label="${w('watch')}: ${esc(rtl() ? ar : en)}"><img src="./assets/making/${f}.webp" alt="" width="360" height="640" loading="lazy">${I.play}</button><span>${esc(rtl() ? ar : en)}</span></li>`).join('')}</ul>`;
@@ -194,15 +193,20 @@ const maps = (b) => 'https://www.google.com/maps/search/?api=1&query=' + encodeU
 const where = (full) => `<section class="where"><img src="./assets/night.webp" alt="" width="720" height="1280" loading="lazy"><div>${full ? `<h1>${w('branchN', shop.branches.length)}</h1>` : `<h2>${w('branchN', shop.branches.length)}</h2>`}<ul>${shop.branches.map((b) => `<li><b>${T(b.name)}</b>${shop.t(b.address) ? `<span>${T(b.address)}</span>` : ''}<a href="${esc(maps(b))}" target="_blank" rel="noopener">${w('map')}</a></li>`).join('')}</ul><a class="hot" href="tel:${shop.hotline}"><small>${w('hot')}</small><bdi>${shop.hotline}</bdi></a></div></section>`;
 const foot = () => `<footer><img src="./assets/logo.svg" alt="Martin Juice" width="771" height="275" loading="lazy"><nav><a href="#/menu">${w('menu')}</a><a href="#/branches">${w('branches')}</a><a href="tel:${shop.hotline}"><bdi>${shop.hotline}</bdi></a></nav><button type="button" class="lang" lang="${rtl() ? 'en' : 'ar'}" data-lang>${w('other')}</button></footer>`;
 
-/* ------------------------------------------------------------------ the menu */
+/* ------------------------------------------------------------------ the menu: one long shelf (shelf.js), and the same drinks as a plain list for whoever wants only that */
+let menuAt = (() => { try { return sessionStorage.getItem('mj6.menu'); } catch { return null; } })(); const keepAt = (id) => { menuAt = id; try { sessionStorage.setItem('mj6.menu', id); } catch {} };
 function menu(g) {
-  main.innerHTML = `<div class="list"><div class="lh"><h1>${w('menu')}</h1><nav class="tabs" aria-label="${w('groups')}">${groupsOn.map((x) => `<a href="#/menu/${x.id}" data-g="${x.id}">${T(x.name)}</a>`).join('')}</nav></div>${groupsOn.map((x) => `<section class="shelf" id="g-${x.id}" data-g="${x.id}"><h2>${T(x.name)}</h2>${rowsOf(of(x.id), x.id)}</section>`).join('')}</div>${foot()}`;
-  const tabs = $('.tabs', main), mark = (id) => { read(id); $$('a', tabs).forEach((a) => { const on = a.dataset.g === id; if (on !== a.classList.contains('on')) { a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); if (on) tabs.scrollTo({ left: a.offsetLeft - (tabs.clientWidth - a.offsetWidth) / 2 }); } }); };
-  const to = (id, sm) => { const s = $('#g-' + CSS.escape(id)); if (s) scrollTo({ top: s.getBoundingClientRect().top + scrollY - $('.lh', main).offsetHeight - (parseFloat(getComputedStyle($('.lh', main)).top) || 0) + 1, behavior: sm && !still.matches ? 'smooth' : 'auto' }); mark(id); };
-  tabs.onclick = (e) => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); history.replaceState(null, '', a.getAttribute('href')); to(a.dataset.g); };
-  const spy = () => { const y = $('.lh', main).getBoundingClientRect().bottom + innerHeight * .34; let id = groupsOn[0].id; for (const s of $$('.shelf', main)) if (s.getBoundingClientRect().top < y) id = s.dataset.g; mark(id); }; addEventListener('scroll', spy, { passive: true });
-  reading = null; wireRows(main); page = { k: 'menu', off: () => removeEventListener('scroll', spy), start: () => { g && $('#g-' + CSS.escape(g)) ? to(g) : mark(groupsOn[0].id); } };
+  if (g === 'all') return list();
+  main.innerHTML = `<h1 class="sr">${w('menu')}</h1><section class="sh" aria-label="${w('menu')}"></section>${foot()}`; const host = $('.sh', main); let shelf = null;
+  const say = (i, s) => { keepAt(i.id); if (s.say) { s.say.innerHTML = `<h2><a href="#/drink/${i.id}" draggable="false">${T(i.name)}</a></h2><div class="pay">${buy(i, true)}</div>`; const h = s.say.firstChild, f = Math.min(1, (s.say.clientWidth) / h.firstChild.offsetWidth); if (f < 1) h.style.fontSize = `calc(${f.toFixed(3)}*var(--nm))`; syncSteppers(s.say); }
+    const h = '#/menu/' + i.group; if (location.hash !== h) { history.replaceState(history.state, '', h); if (lastHash !== null) lastHash = h; } };
+  const make = (k) => { shelf?.gone(); shelf = new Shelf(host, { items: ITEMS, groups: groupsOn, w, T, esc, buy, arr: I.arr, wide, onSel: say, onOpen: (i, from) => route.go('drink/' + i.id, from) }); shelf.start(k); syncSteppers(host); };
+  const was = ITEMS.findIndex((i) => i.id === menuAt); if (was >= 0 && (!g || ITEMS[was].group === g)) make(was); else { make(0); shelf.told = false; shelf.start(shelf.door(Math.max(0, groupsOn.findIndex((x) => x.id === g)))); }
+  const rs = () => { if (wide.matches !== shelf.big) make(shelf.sel); }; addEventListener('resize', rs);
+  page = { k: 'menu', off: () => { removeEventListener('resize', rs); shelf.gone(); }, get shelf() { return shelf; } };
 }
+function list() { const row = (i) => `<li><a href="#/drink/${i.id}" class="mini" tabindex="-1" aria-hidden="true"><img src="${shop.img(i, null, 320)}" alt="" width="48" height="66" loading="lazy" style="--k:${scaleOf(i, i.sizes[0])}"></a><a class="t" href="#/drink/${i.id}">${T(i.name)}</a>${buy(i)}</li>`;
+  main.innerHTML = `<section class="plain"><div class="ph"><h1>${w('menu')}</h1><a class="back" href="#/menu">${w('shelf')}</a></div><div class="pc">${groupsOn.map((g) => `<div><h2>${T(g.name)}</h2><ul>${of(g.id).map(row).join('')}</ul></div>`).join('')}</div></section>${foot()}`; page = { k: 'list' }; }
 const lineStepper = (l) => `<div class="st on" role="group" aria-label="${esc(name(l.it, l.sz))}"><button type="button" class="less" data-line="-1" aria-label="${esc(shop.w('less') + ': ' + name(l.it, l.sz))}">${I.minus}</button><b class="n" aria-live="polite">${l.qty}</b><button type="button" class="more" data-line="1" aria-label="${esc(shop.w('more') + ': ' + name(l.it, l.sz))}">${I.plus}</button></div>`;
 function lineStep(b) { const l = shop.cart.find((x) => x.key === +b.closest('[data-key]').dataset.key); if (!l) return; const n = l.qty + +b.dataset.line; if (n > 30) return; if (n) return shop.qty(l.key, n);
   shop.qty(l.key, 0); toast(w('removed', name(l.it, l.sz)), () => { shop.add(l.item, l.size, l.qty, l.note || ''); if (l.who) { const k = shop.cart.findLast((x) => x.item === l.item && x.size === l.size && (x.note || '') === (l.note || '') && !x.who); if (k) shop.edit(k.key, { who: l.who }); } }); }
@@ -211,7 +215,7 @@ const empty = (cv, pic) => load(pic, 640).then(() => { if (!cv.isConnected) retu
 
 /* ------------------------------------------------------------------ a drink: one large cup, and here the size is asked */
 function drink(id) {
-  const i = shop.item(id); if (!i) return route.go('menu'); const k = ITEMS.indexOf(i); at = k; const list = (i.sizes.length ? i.sizes : [null]).map((z) => ({ z, pic: picOf(i, z?.id), k: z ? scaleOf(i, z) : 1 })), two = list.length > 1;
+  const i = shop.item(id); if (!i) return route.go('menu'); keepAt(id); const k = ITEMS.indexOf(i); at = k; const list = (i.sizes.length ? i.sizes : [null]).map((z) => ({ z, pic: picOf(i, z?.id), k: z ? scaleOf(i, z) : 1 })), two = list.length > 1;
   const g = of(i.group), me = g.indexOf(i), nx = ITEMS[wrap(k + 1)], pv = ITEMS[wrap(k - 1)], pair = shop.suggest(), near = [...new Set([pair?.item, ...[1, 2, 3, 4].map((d) => g[(me + d) % g.length]), ...ITEMS.filter((x) => x.group !== i.group && x.sizes.length)])].filter((x) => x && x !== i).slice(0, 4);
   const noted = shop.cart.find((l) => l.item === id && l.note && !l.who), t = shop.t(i.name); draft[id] ??= noted?.note || '';
   let sel = Math.max(0, list.findIndex((x) => x.z && shop.of(id, x.z.id))), sw = null; // the size already in the order, else the first

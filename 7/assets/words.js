@@ -7,6 +7,7 @@ const W = {
     write: 'اكتب ملاحظة', noteph: 'ملاحظة للمشروب ده', whoph: 'لمين؟', another: 'ضيف واحدة تانية مختلفة', beside: 'معاها', count: (a, b) => `${a} / ${b}`,
     undo: 'رجّعها', gone: (n) => `${n} اتشالت`, details: 'بياناتك', how2: 'هتستلم إزاي؟', emptyTitle: 'طلبك لسه فاضي', toMenu: 'افتح المنيو', code: 'كود طلبك', yours: 'طلبك', fix: 'كمّل البيانات الأول',
     lang: 'English', open: 'افتح القايمة', bagEmpty: 'طلبك', next: 'اللي بعده', prev: 'اللي قبله', usual: 'اطلبه تاني', track: 'تابع طلبك', noDrink: 'المشروب ده مش في المنيو', season: 'موسم الشتا', step: (n) => `خطوة ${n}`, lineNote: 'ملاحظة', and: ' و', delivered: 'كاش عند التوصيل',
+    sort: 'اختار إزاي', byTaste: 'بالطعم', bySection: 'بالقسم', seeAll: 'الكل',
     title: { menu: 'المنيو', order: 'طلبك', status: 'متابعة الطلب', branches: 'الفروع' },
   },
   en: {
@@ -15,6 +16,7 @@ const W = {
     write: 'Add a note', noteph: 'Note for this drink', whoph: 'Who is it for?', another: 'Add another, made differently', beside: 'Goes with it', count: (a, b) => `${a} / ${b}`,
     undo: 'Undo', gone: (n) => `${n} removed`, details: 'Your details', how2: 'Pick up or delivery?', emptyTitle: 'Your order is empty', toMenu: 'Open the menu', code: 'Your order code', yours: 'Your order', fix: 'A few details first',
     lang: 'العربية', open: 'Open the menu list', bagEmpty: 'Order', next: 'Next', prev: 'Previous', usual: 'Order it again', track: 'Track your order', noDrink: 'That drink is not on the menu', season: 'Winter season', step: (n) => `Step ${n}`, lineNote: 'Note', and: ' and ', delivered: 'Cash on delivery',
+    sort: 'Sort the menu', byTaste: 'By taste', bySection: 'By section', seeAll: 'See all',
     title: { menu: 'Menu', order: 'Your order', status: 'Order status', branches: 'Branches' },
   },
 };

@@ -1,12 +1,5 @@
 import { shop } from '../../shared/shop.js'; import { swap, warm } from '../../shared/ui/swap.js'; import { T } from './words.js'; import { places } from './home.js';
-import { $, $$, I, ask, card, cup, draft, esc, full, lines, low, making, money, shine, sizeName, sizeOf, st, sync } from './parts.js';
-/* ---- the menu ---- */
-export const menu = (v, id) => { v.innerHTML = `<div class="menu"><h1 class="vh">${esc(shop.w('menu'))}</h1><nav class="groups" aria-label="${esc(T('group'))}"><div class="wrap">${shop.groups.map((g) => `<a href="#/menu/${g.id}" data-group="${g.id}">${esc(shop.t(g.name))}</a>`).join('')}</div></nav>
-  ${shop.groups.map((g) => { const l = shop.in(g.id); return l.length ? `<section class="group" id="g-${g.id}"><div class="wrap"><h2>${esc(shop.t(g.name))}</h2></div><div class="grid" data-n="${l.length}" ${low(l)}>${l.map((i) => card(i)).join('')}</div></section>` : ''; }).join('')}</div>`; spy(); };
-let eye = null; const mark = (id) => $$('[data-group]').forEach((a) => { const on = a.dataset.group === id; if (on === (a.getAttribute('aria-current') === 'true')) return; a.setAttribute('aria-current', on); if (on) { const b = a.parentElement; b.scrollTo({ left: a.offsetLeft - (b.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' }); } });
-let hold = 0; const spy = () => { const s = $$('.group'); eye?.(); const f = () => { if (performance.now() < hold) return; const y = innerHeight * .34; let on = s[0]; for (const g of s) if (g.getBoundingClientRect().top < y) on = g; if (innerHeight + scrollY > document.documentElement.scrollHeight - 4) on = s.at(-1); if (on) mark(on.id.slice(2)); }; addEventListener('scroll', f, { passive: true }); eye = () => removeEventListener('scroll', f); f(); };
-export const toGroup = (id, smooth) => { const g = document.getElementById('g-' + id); if (!g) return false; hold = performance.now() + (smooth ? 700 : 60); mark(id); g.scrollIntoView({ block: 'start', behavior: smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'instant' }); return true; };
-
+import { $, $$, I, ask, card, cup, draft, esc, full, lines, making, money, shine, sizeName, sizeOf, st, sync } from './parts.js';
 /* ---- one drink: one cup on the white wall, its size, one button ---- */
 let now = null, size = '';
 const faqs = (it) => [!it.sizes.length ? 'ask' : it.group === 'fresh' ? 'fresh' : /affogato/.test(it.id) ? 'affo' : 'pay', 'del', 'allergy'];

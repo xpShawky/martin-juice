@@ -1,0 +1,2 @@
+// which place each product has in sil.webp (made by make/sil.py)
+export const SIL = ["L_apple", "L_carrot", "L_kiwi", "L_mango", "L_mangoboba", "L_orange", "L_pink", "L_strawberry", "b_blend", "b_carob", "b_dates", "b_hibiscus", "b_sobia", "b_sobiaberry", "g_affogato", "g_cone", "g_softlotus", "h_choco", "h_latte", "h_marsh", "r_apple", "r_blast", "r_bobacoffee", "r_carrot", "r_chocoberry", "r_chocopom", "r_kiwi2", "r_macchiato", "r_mango", "r_mochacoconut", "r_orange", "r_shake", "r_strawberry"];

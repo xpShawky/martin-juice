@@ -1,7 +1,7 @@
 // Words of this site. Arabic is written in Egyptian, English on its own; neither is a translation of the other.
 export const W = {
   ar: {
-    site: 'مارتن جوس', skip: 'روح للمحتوى', start: 'ابدأ طلبك', menuAll: 'المنيو كله', seeOrder: 'شوف طلبك', order: 'طلبك', call: 'كلّم 16507', other: 'English', about: 'عن مارتن', help: 'مساعدة', open: 'افتح القايمة', home: 'الرئيسية', next: 'اللي بعده', prev: 'اللي قبله',
+    site: 'مارتن جوس', skip: 'روح للمحتوى', start: 'ابدأ طلبك', menuAll: 'المنيو كله', secAll: 'شوف الكل', ofSec: (n) => `كل ${n}`, seeOrder: 'شوف طلبك', order: 'طلبك', call: 'كلّم 16507', other: 'English', about: 'عن مارتن', help: 'مساعدة', open: 'افتح القايمة', home: 'الرئيسية', next: 'اللي بعده', prev: 'اللي قبله',
     heroT: 'هوت شوكليت الشتا', heroP: 'بالكريمة وبسكوتة الزنجبيل، أو بالمارشميلو المحمّص.', heroAlt: 'كوبايتين هوت شوكليت من مارتن، واحدة بالكريمة وبسكوتة الزنجبيل وواحدة بالمارشميلو المحمّص',
     pickT: 'اطلب واستلم من الفرع',
     pomP: 'رمان، وعليه شوكولاتة سايحة، وبعدهم طبقة تانية.', pomB: 'شوف الكوباية', pomAlt: 'شوكولاتة سايحة بتنزل على حبّ الرمان', pause: 'وقّف الفيلم', play: 'شغّل الفيلم',
@@ -24,7 +24,7 @@ export const W = {
       ['بطلب نفس الحاجة كل مرة', 'آخر طلب محفوظ على جهازك. هتلاقي "نفس طلبك" في أول صفحة.'] ],
     foot: 'عصير وقهوة وجيلاتو. طنطا وبنها.' },
   en: {
-    site: 'Martin Juice', skip: 'Skip to content', start: 'Start an order', menuAll: 'Full menu', seeOrder: 'View order', order: 'Your order', call: 'Call 16507', other: 'العربية', about: 'About', help: 'Help', open: 'Open the menu', home: 'Home', next: 'Next', prev: 'Previous',
+    site: 'Martin Juice', skip: 'Skip to content', start: 'Start an order', menuAll: 'Full menu', secAll: 'See all', ofSec: (n) => `All ${n}`, seeOrder: 'View order', order: 'Your order', call: 'Call 16507', other: 'العربية', about: 'About', help: 'Help', open: 'Open the menu', home: 'Home', next: 'Next', prev: 'Previous',
     heroT: 'Winter hot chocolate', heroP: 'With a gingerbread man, or toasted marshmallows.', heroAlt: 'Two Martin hot chocolates, one with whipped cream and a gingerbread man, one with toasted marshmallows',
     pickT: 'Order for pick-up',
     pomP: 'Pomegranate seeds, then melted chocolate. Then both again.', pomB: 'See the cup', pomAlt: 'Melted chocolate running down over pomegranate seeds', pause: 'Pause the film', play: 'Play the film',

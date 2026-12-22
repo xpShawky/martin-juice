@@ -34,3 +34,5 @@ export function reel() {
 }
 /** the canvas takes the place a <video> would have in this box: the site's own rules for its films are read from one and kept */
 export function seat(c, box) { const v = document.createElement('video'); box.append(v); const s = getComputedStyle(v), W = box.clientWidth, H = box.clientHeight, a = v.offsetWidth, b = v.offsetHeight, x = v.offsetLeft, y = v.offsetTop, pc = (n, k) => (n / k * 100).toFixed(2) + '%'; Object.assign(c.style, { objectFit: s.objectFit, objectPosition: s.objectPosition, borderRadius: s.borderRadius, ...(W && H && a && b ? { left: pc(x, W), top: pc(y, H), width: pc(a, W), height: pc(b, H) } : { inset: '0', width: '100%', height: '100%' }) }); v.remove(); box.append(c); }
+/** the pictures of an mp4 one by one, for whoever wants to turn them by hand */
+export { open as readFilm };

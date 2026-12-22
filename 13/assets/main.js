@@ -1,6 +1,6 @@
 import { shop } from '../../shared/shop.js'; import { route } from '../../shared/ui/route.js'; import { opening } from '../../shared/ui/opening.js'; import { T } from './words.js';
 import { $, $$, I, bump, cup, draft, esc, money, nav, pressFilm, runFilms, sync } from './parts.js';
-import { home, ink, light } from './home.js'; import { branches, drink, drinkSync, lost, menu, pick, setDraft, toGroup } from './pages.js';
+import { home, ink, light } from './home.js'; import { branches, drink, drinkSync, lost, pick, setDraft } from './pages.js'; import { menu, toGroup } from './menu.js';
 import { leave, order, orderClick, orderInput, orderSync, setBranch, status, statusSync, submit } from './order.js';
 const v = $('#view'), head = $('#head'), bar = $('#bar'), sheet = $('#sheet'); let page = '', at = {}, key = ''; history.scrollRestoration = 'manual';
 const parts = (r) => { const [id = '', sub = ''] = r.id ? decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('/').slice(1) : []; return { id, sub }; };
@@ -27,9 +27,10 @@ const closeSheet = () => { if (sheet.open) sheet.close(); };
 
 const foot = () => `<footer class="foot"><div class="wrap"><div class="f-a">${logo()}<p>${esc(T('foot'))}</p></div><nav aria-label="${esc(shop.w('menu'))}">${shop.groups.map((g) => `<a href="#/menu/${g.id}">${esc(shop.t(g.name))}</a>`).join('')}</nav><nav aria-label="Martin"><a href="#/branches">${esc(shop.w('branches'))}</a><a href="#/order">${esc(T('order'))}</a><a href="tel:${shop.hotline}">${esc(T('call'))}</a><button type="button" class="lang" data-lang lang="${shop.lang === 'ar' ? 'en' : 'ar'}">${T('lang')}</button></nav></div></footer>`;
 const paint = (r) => { const { id, sub } = parts(r); document.title = T('title'); $('#skip').textContent = T('skip'); page = ['home', 'menu', 'drink', 'order', 'status', 'branches'].includes(r.page) ? r.page : 'home'; document.body.dataset.page = page; if (page !== 'order') leave();
-  if (page === 'menu') menu(v, id); else if (page === 'drink') { if (!drink(v, id, sub)) lost(v); else document.title = `${shop.t(shop.item(id).name)} · ${T('title')}`; } else if (page === 'order') order(v); else if (page === 'status') status(v); else if (page === 'branches') branches(v); else home(v);
-  v.insertAdjacentHTML('beforeend', foot()); sync(v); runFilms(v); drawHead(); drawBar(); return { id }; };
-const draw = (r) => { closeSheet(); const same = r.page === 'menu' && page === 'menu' && $('.menu'); const { id } = parts(r); if (same) { key = location.hash; return toGroup(id || shop.groups[0].id, true); } key = location.hash; paint(r); const y = popped && !nav.pushed ? at[key] : 0; popped = nav.pushed = false; if (y != null && y > 0) scrollTo({ top: y, behavior: 'instant' }); else if (!(page === 'menu' && id && toGroup(id))) scrollTo({ top: 0, behavior: 'instant' }); headInk(); if (r.from) v.focus({ preventScroll: true }); };
+  if (page === 'menu') menu(v, id, r.from, popped && !nav.pushed); else if (page === 'drink') { if (!drink(v, id, sub)) lost(v); else document.title = `${shop.t(shop.item(id).name)} · ${T('title')}`; } else if (page === 'order') order(v); else if (page === 'status') status(v); else if (page === 'branches') branches(v); else home(v);
+  if (page !== 'menu') v.insertAdjacentHTML('beforeend', foot()); // the wheel of the menu is one screen: nothing lies under it
+  sync(v); runFilms(v); drawHead(); drawBar(); };
+const draw = (r) => { closeSheet(); const same = r.page === 'menu' && page === 'menu' && $('.menu'); if (same) { key = location.hash; return toGroup(parts(r).id || shop.groups[0].id, true); } key = location.hash; paint(r); const y = popped && !nav.pushed ? at[key] : 0; popped = nav.pushed = false; scrollTo({ top: page !== 'menu' && y > 0 ? y : 0, behavior: 'instant' }); headInk(); if (r.from) v.focus({ preventScroll: true }); };
 let popped = false; addEventListener('popstate', () => { popped = true; }); const go = (p, el) => { nav.pushed = true; route.go(p, el); };
 const headInk = () => { if (page === 'home') ink(); else head.dataset.on = page === 'drink' && scrollY < 12 ? 'clear' : 'solid'; };
 let tick = 0; addEventListener('scroll', () => { at[key] = scrollY; if (!tick) tick = requestAnimationFrame(() => { tick = 0; headInk(); }); }, { passive: true });

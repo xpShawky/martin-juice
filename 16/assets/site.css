@@ -63,10 +63,31 @@ body[data-page=order] .ord.on .only-d{background:none;padding-inline:0}
 @media(hover:hover){.st:not(.on) button:hover{background:var(--act)}}
 
 /* menu */
-body[data-page=menu]{background:var(--ground)}body[data-page=menu] #head{background:#fff}.menu{padding:0 var(--g) 60px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:30px 20px}.menu h2{margin-bottom:22px}.menu section{padding-top:30px}.menu .side h1{display:none}
+body:is([data-page=menu],[data-page=all]){background:var(--ground)}.menu{padding:0 var(--g) 60px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:30px 20px}.menu h2{margin-bottom:22px}.menu section{padding-top:30px}.menu .row{flex-wrap:nowrap;margin-bottom:18px}.menu h1{font-size:var(--t2);letter-spacing:0;line-height:1.3}
 .menu .side{position:sticky;top:var(--hh);z-index:10;margin-inline:calc(var(--g)*-1);background:var(--ground);box-shadow:0 1px var(--line)}
-@media(min-width:900px){.menu{display:grid;grid-template-columns:clamp(170px,17vw,270px) 1fr;gap:clamp(24px,4vw,72px);padding-block:0 100px}.menu .side{top:calc(var(--hh) + 34px);align-self:start;margin:34px 0 0;box-shadow:none}.menu .side h1{display:block;font-size:clamp(40px,3.6vw,56px);margin-bottom:18px}.menu .tabs{flex-direction:column;gap:0;padding:0}.menu .tabs a{justify-content:start;min-height:46px;box-shadow:none;padding-inline-start:16px;border-inline-start:3px solid transparent}.menu .tabs a[aria-current]{box-shadow:none;border-color:var(--ink)}.grid{grid-template-columns:repeat(3,1fr);gap:30px clamp(36px,6vw,100px)}.grid.five{grid-template-columns:repeat(5,1fr)}.menu section{padding-top:34px}.menu section+section{margin-top:52px}.menu h2{margin-bottom:4px}}
+@media(min-width:900px){.menu{display:grid;grid-template-columns:clamp(170px,17vw,270px) 1fr;gap:clamp(24px,4vw,72px);padding-block:0 100px}.menu .side{top:calc(var(--hh) + 34px);align-self:start;margin:34px 0 0;box-shadow:none}.menu h1{font-size:clamp(40px,3.6vw,56px)}.menu .tabs{flex-direction:column;gap:0;padding:0}.menu .tabs a{justify-content:start;min-height:46px;box-shadow:none;padding-inline-start:16px;border-inline-start:3px solid transparent}.menu .tabs a[aria-current]{box-shadow:none;border-color:var(--ink)}.grid{grid-template-columns:repeat(3,1fr);gap:30px clamp(36px,6vw,100px)}.grid.five{grid-template-columns:repeat(5,1fr)}.menu section{padding-top:34px}.menu section+section{margin-top:52px}.menu h2{margin-bottom:4px}}
 @media(min-width:900px){.grid.five{column-gap:clamp(28px,4vw,72px)}}@media(min-width:1700px){.menu .grid{grid-template-columns:repeat(4,1fr);column-gap:80px}}
+
+/* the menu as rails: one drink large in Martin's room, the others beside it at one scale, all standing on one line. --u one card, --z the height of the large picture */
+.price i{font-style:normal}
+.rails{--u:calc((100vw - var(--g)*3)/2.3);--gap:var(--g);--lead:66vw;--z:70vw;padding-bottom:44px}
+.rails .side{position:sticky;top:var(--hh);z-index:10;background:var(--ground);box-shadow:0 1px var(--line)}.rails h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.rails section{padding-top:20px}.rails .row{padding-inline:var(--g);flex-wrap:nowrap;min-height:48px}.rails .nth{display:none}
+.rails .rail{gap:var(--gap);align-items:stretch;padding-block:6px 14px;scroll-snap-type:x mandatory}.rails .rail.held{scroll-snap-type:none}
+.rails .card{container-type:inline-size;width:auto;flex:0 0 var(--u);display:grid;grid-template-rows:var(--z) auto 1fr;align-content:start}
+.rails .pic{align-self:end;aspect-ratio:auto;height:calc(var(--u)*1.773)}.rails .pic .cup{width:130%;max-width:none;left:-15%;right:auto}.rails .pic .sh{width:224.5%;left:-62.3%;height:21.1%;bottom:-7.9%}
+.rails .card:last-child .pic{overflow-x:clip}.rails .card:last-child .sh{-webkit-mask-image:linear-gradient(90deg,transparent 27.8%,#000 37%,#000 62%,transparent 72%);mask-image:linear-gradient(90deg,transparent 27.8%,#000 37%,#000 62%,transparent 72%)}/* its shadow must not make the rail longer than its cards */
+.rails .card h3{margin-top:12px}.rails .card .buy{margin-top:auto}
+.rails .best{flex:1 0 var(--lead)}.rails .best .pic{height:100%;--f:.9;border-radius:16px}.rails .best .cup{width:100%;left:0}.rails .best .day{max-width:none}
+.rails .lilac{background:#c6b6d3}.rails .taupe{background:#91867a}.rails .night{background:#32192f}.lilac .room{background-image:url(img/room-lilac-1400.webp)}.taupe .room{background-image:url(img/room-taupe-1400.webp)}.night .room{background-image:url(img/room-night-1400.webp)}.best .room{outline:0}
+.rails .round:disabled{opacity:.4;cursor:default;background:#fff;color:var(--ink)}
+@container (max-width:176px){.buy:has(.st.on) .price i{display:none}}
+@media(max-width:899px){.rails .best .buy .price{font-size:inherit!important}.menu .row .link{white-space:nowrap}.menu h1{font-size:clamp(22px,6.4vw,28px)}.rails .tools .round{display:none}.rails .tools .link{display:inline-flex;margin:0;white-space:nowrap}.rails h2{font-size:clamp(22px,6.4vw,28px)}}
+@media(min-width:600px) and (max-width:899px){.rails{--u:21vw;--gap:20px;--lead:46vw;--z:40vw}}
+@media(min-width:900px){.rails{--u:clamp(140px,13vw,262px);--gap:clamp(14px,1.7vw,32px);--lead:calc(var(--u)*2 + var(--gap));--z:calc(var(--u)*1.84);padding-bottom:90px}
+.rails .side{display:flex;align-items:center;gap:clamp(24px,4vw,64px);min-height:76px;padding-inline-start:var(--g)}.rails h1{position:static;width:auto;height:auto;overflow:visible;clip-path:none;font-size:clamp(34px,2.7vw,46px);line-height:1.2;flex:none}.rails .tabs{padding-inline:0 var(--g)}.rails .tabs a{min-height:76px}
+.rails section{padding-top:38px}.rails .row{min-height:54px;margin-bottom:8px}.rails section[data-more] .nth{display:block}.rails section:not([data-more]) .round{display:none}.rails .round{width:44px;height:44px}
+.rails .card h3{margin-top:16px}.rails .best .buy{justify-content:start;gap:clamp(20px,2.4vw,44px)}.rails .best h3{font-size:clamp(21px,1.75vw,27px)}.rails .best .pic{border-radius:20px}}
 
 /* one drink: Martin's own counter, the cup at its size */
 .drink{display:grid}.stage{position:relative;overflow:hidden;container-type:size;--k:1.18;--f:.915;background:#4d464a;height:clamp(268px,calc(100svh - 384px),470px)}.room{--r:max(var(--k)*100cqh,41.7cqw);position:absolute;left:50%;transform:translateX(-50%);height:var(--r);aspect-ratio:2400/998;top:calc(var(--f)*100cqh - .9012*var(--r));outline:1px solid #d8d3d0;background:url(img/room-1400.webp) 50% 0/cover}

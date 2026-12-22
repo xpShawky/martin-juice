@@ -1,8 +1,8 @@
 import { shop } from '../../shared/shop.js'; import { route } from '../../shared/ui/route.js'; import { opening } from '../../shared/ui/opening.js'; import { warm } from '../../shared/ui/swap.js';
 import { Arc, K, view, lit, shape, picOf, scaleOf, lightOf, cup, room, place, tipOf, light, spot, stand, esc } from './arc.js';
-import { Row } from '../../shared/ui/reels.js'; import { w } from './words.js'; import { MADE } from './made.js';
+import { Wheel } from './wheel.js'; import { Row } from '../../shared/ui/reels.js'; import { w } from './words.js'; import { MADE } from './made.js';
 const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)], still = matchMedia('(prefers-reduced-motion: reduce)');
-const html = document.documentElement, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t, soft = (t) => t * t * (3 - 2 * t), dir = () => (shop.dir === 'rtl' ? -1 : 1), idle = window.requestIdleCallback || ((f) => setTimeout(f, 300));
+const html = document.documentElement,  clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t, soft = (t) => t * t * (3 - 2 * t), dir = () => (shop.dir === 'rtl' ? -1 : 1), idle = window.requestIdleCallback || ((f) => setTimeout(f, 300));
 const mem = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
 const pages = ['home', 'drink', 'menu', 'order', 'status', 'branches'], els = Object.fromEntries(pages.map((p) => [p, $('#' + p)]));
 const scene = $('#scene'), cupsEl = $('#cups'), under = $('#under'), dialEl = $('#dial');
@@ -36,8 +36,10 @@ const pile = (max) => { const c = shop.cups, s = c.slice(-max); return `<span cl
 const langBtn = (cls = '') => `<button type="button" class="${cls}" data-lang="${shop.lang === 'ar' ? 'en' : 'ar'}" lang="${shop.lang === 'ar' ? 'en' : 'ar'}">${w('lang')}</button>`;
 function drawTop() {
   $('#top').innerHTML = `<button type="button" id="burger" aria-label="${w('nav')}" aria-expanded="false"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 11.5Q14 6.5 25 11.5M3 19.5Q14 14.5 25 19.5"/></svg></button><a class="logo" href="#/" aria-label="${w('home')}"><img src="assets/img/logo.webp" width="101" height="36" alt="Martin Juice"></a>
-  <nav class="links"><a href="#/menu">${shop.w('menu')}</a><a href="#/branches">${shop.w('branches')}</a><a href="tel:${shop.hotline}" class="num">${shop.hotline}</a>${langBtn()}</nav><a id="mine" href="#/order"></a>`; drawMine();
+  <nav class="links"><a href="#/menu">${shop.w('menu')}</a><a href="#/branches">${shop.w('branches')}</a><a href="tel:${shop.hotline}" class="num">${shop.hotline}</a>${langBtn()}</nav><a id="mine" href="#/order"></a>`; dressTop(); drawMine();
 }
+/* the menu stands on a light ground: there the logo comes in Martin's plum */
+const dressTop = () => { const m = page === 'menu', i = $('#top .logo img'), u = `assets/img/${m ? 'lockup.svg' : 'logo.webp'}`; if (i && i.getAttribute('src') !== u) i.src = u; $('meta[name=theme-color]').content = m ? '#f1e9ee' : '#130710'; };
 function drawMine() { const n = shop.count, m = $('#mine'); m.classList.toggle('full', !!n); m.setAttribute('aria-label', n ? `${w('basket')}: ${shop.drinks(n)}، ${shop.money(shop.total)}` : w('basket')); m.innerHTML = `<span class="sm">${CUP}<b>${n || ''}</b></span><span class="lg">${n ? `${pile(6)}<span>${shop.drinks(n)}</span><b>${shop.money(shop.total)}</b><em>${w('go')}</em>` : `${CUP}${w('basket')}`}</span>`; paintMini(m); }
 const lastOrder = () => { const o = shop.last; if (!o?.cart?.length) return null; const l = o.cart.filter((x) => shop.item(x.item)?.sizes.some((z) => z.id === x.size)); return l.length ? { ...o, l, n: l.reduce((t, x) => t + x.qty, 0), sum: l.reduce((t, x) => t + x.qty * shop.item(x.item).sizes.find((z) => z.id === x.size).price, 0) } : null; };
 const usual = (cls = '') => { const o = lastOrder(); return o ? `<button type="button" class="usual ${cls}" data-usual><span class="pile">${o.l.slice(0, 4).map((x) => mini(picOf(shop.item(x.item), shop.item(x.item).sizes.find((z) => z.id === x.size)))).join('')}</span><span><b>${w('usual')}</b><i>${shop.drinks(o.n)}، ${shop.money(o.sum)}</i></span></button>` : ''; };
@@ -116,14 +118,19 @@ function setRing(el) {
 const shelf = (items) => { const { w: W, small } = view(), max = small ? 2 : Math.max(2, Math.floor((W - 120) / 210)), out = [], per = small ? 2 : Math.ceil(items.length / Math.ceil(items.length / max)); for (let i = 0; i < items.length; i += per) out.push(ring(items.slice(i, i + per), small)); return out.join(''); };
 const dress = (el) => { paintCup(el); paintMini(el); $$('.ring', el).forEach(setRing); };
 
-/* ---------- menu ---------- */
+/* ---------- the menu: one wheel (wheel.js), and the same drinks as a plain list for whoever wants only that ---------- */
+let disc = null, menuAt = (() => { try { return sessionStorage.getItem('mj4.menu'); } catch { return null; } })(), rolled = false;
+const keepAt = (id) => { menuAt = id; try { sessionStorage.setItem('mj4.menu', id); } catch {} };
 function drawMenu(id) {
-  const gs = groups(); els.menu.innerHTML = `<h1 class="sr">${shop.w('menu')}</h1><nav class="chips" aria-label="${w('gl')}">${gs.map((g) => `<a href="#/menu/${g.id}" data-chip="${g.id}">${esc(shop.t(g.name))}</a>`).join('')}</nav>${gs.map((g) => `<section class="grp" id="g-${g.id}" data-g="${g.id}"><h2>${esc(shop.t(g.name))}</h2>${shelf(shop.in(g.id))}</section>`).join('')}`; dress(els.menu);
-  const see = () => { if (page !== 'menu') return; const y = 170; let k = gs[0].id; $$('.grp', els.menu).forEach((s) => { if (s.getBoundingClientRect().top < y) k = s.dataset.g; }); if (innerHeight + scrollY > document.documentElement.scrollHeight - 4) k = gs.at(-1).id; if (els.menu.dataset.k !== k) { els.menu.dataset.k = k; $$('.chips a', els.menu).forEach((c) => { const on = c.dataset.chip === k; on ? c.setAttribute('aria-current', 'true') : c.removeAttribute('aria-current'); if (on) { const r = c.parentElement; r.scrollTo({ left: c.offsetLeft - (r.clientWidth - c.offsetWidth) / 2, behavior: still.matches ? 'auto' : 'smooth' }); } }); } };
-  els.menu.dataset.k = ''; drawMenu.see = see; see(); if (id) jump(id, true);
+  const gs = groups(), all = id === 'all', box = els.menu; let el = $('#wheel', box); box.dataset.v = all ? 'all' : 'wheel';
+  if (!el || disc?.lang !== shop.lang) { disc?.stop(); disc = null; box.innerHTML = `<h1 class="sr">${shop.w('menu')}</h1><div id="wheel" class="scene"></div><div id="list" hidden></div>`; el = $('#wheel', box); }
+  const list = $('#list', box); el.hidden = all; list.hidden = !all; if (all) return drawList(list, gs);
+  const fresh = !disc; if (fresh) disc = new Wheel(el, { groups: gs, buy, arrow, onOpen: (it, from) => route.go('drink/' + it.id, from), onTurn: (it, nm) => { keepAt(it.id); $('#live').textContent = nm; const h = '#/menu/' + it.group; if (page === 'menu' && location.hash !== h) { history.replaceState(history.state, '', h); href = h; } } });
+  const g = Math.max(0, gs.findIndex((x) => x.id === id)), was = disc.items.findIndex((it) => it.id === menuAt), k = was >= 0 && (!id || disc.gi[was] === g) ? was : disc.door(g); disc.i = k; disc.fit(); disc.arrive(k, fresh && !rolled && was < 0); rolled = true; disc.items.forEach((_, q) => disc.pic[q] && disc.count(q)); disc.warm();
 }
-const jump = (id, now) => { const s = $('#g-' + CSS.escape(id)); if (s) scrollTo({ top: s.getBoundingClientRect().top + scrollY - (view().small ? 100 : 124), behavior: now || still.matches ? 'auto' : 'smooth' }); };
-addEventListener('scroll', () => { drawMenu.see?.(); html.classList.toggle('low', scrollY > 24); }, { passive: true });
+/* the plain list */
+function drawList(el, gs) { const row = (it) => `<li><a class="pic" href="#/drink/${it.id}" tabindex="-1" aria-hidden="true">${mini(mainPic(it), scaleOf(it, 0))}</a><a class="t" href="#/drink/${it.id}">${esc(shop.t(it.name))}</a>${buy(it)}</li>`; el.innerHTML = `<div class="lh"><h2>${w('all')}</h2><a class="txt" href="#/menu">${w('wheel')}</a></div><div class="lcols">${gs.map((g) => `<section><h3>${esc(shop.t(g.name))}</h3><ul>${shop.in(g.id).map(row).join('')}</ul></section>`).join('')}</div>`; paintMini(el); }
+addEventListener('scroll', () => { html.classList.toggle('low', scrollY > 24); }, { passive: true });
 
 /* ---------- how it is made: Martin's own films, in the true order. They run by themselves, in order ---------- */
 const stepsOf = (id) => { const f = Object.values(MADE).find((x) => x.items.includes(id)); return f ? f.steps.slice(0, f.only?.[id] || 99) : []; };
@@ -242,9 +249,8 @@ addEventListener('click', (e) => {
   if ((b = t.closest('.step'))) { const s = b.closest('.steps'); s._row?.toggle($$('.step', s).indexOf(b)); return; }
   if ((b = t.closest('[data-ex]'))) { const x = $('.ex', b.closest('li')), on = x.classList.toggle('open'); b.setAttribute('aria-expanded', on); if (on) $('input', x).focus({ preventScroll: true }); return; }
   if (t.closest('#burger')) return openNav(); if (t.closest('.x')) return closeNav();
-  if ((b = t.closest('[data-chip]'))) { e.preventDefault(); jump(b.dataset.chip); return; }
   if ((b = t.closest('#nav a[href^="#"]'))) closeNav();
-  if ((b = t.closest('a[href^="#/drink/"]')) && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); const id = decodeURIComponent(b.getAttribute('href').slice(8)); route.go('drink/' + id, b.closest('li,.ring,.sug')?.querySelector(`[data-hand-id="${id}"]`)); }
+  if ((b = t.closest('a[href^="#/drink/"]')) && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); const id = decodeURIComponent(b.getAttribute('href').slice(8)); route.go('drink/' + id, b.closest('.ring,.sug')?.querySelector(`[data-hand-id="${id}"]`)); }
 });
 addEventListener('change', (e) => { const i = e.target; if (i.dataset?.ed) { const k = +i.closest('[data-line]').dataset.line; shop.edit(k, { [i.dataset.ed]: i.value }); const l = shop.cart.find((x) => x.key === k), a = $('.add', i.closest('li')); if (a && l) a.textContent = said(l) || w('whoNote'); setTook(); } });
 els.drink.addEventListener('keydown', (e) => { const b = e.target.closest('[data-size]'), k = { ArrowLeft: -dir(), ArrowRight: dir(), ArrowUp: -1, ArrowDown: 1 }[e.key]; if (!b || !k) return; e.preventDefault(); const n = b.parentElement.children.length; resize1((size + k + n) % n); });
@@ -254,22 +260,22 @@ addEventListener('keydown', (e) => { const n = $('#nav'); if (n.hidden) return; 
 function sync() {
   $$('.st[data-i]').forEach((s) => { const n = shop.of(s.dataset.i, s.dataset.z), b = s.children[1], v = String(n || w('add')); if (b.textContent !== v) b.textContent = v; s.toggleAttribute('data-0', !n); });
   if (page === 'drink' && $('.sizes', els.drink)) { const it = shop.item(route.now.id), f = document.activeElement?.dataset?.size; $('.sizes', els.drink).outerHTML = choice(it); if (f) $(`[data-size="${size}"]`, els.drink)?.focus({ preventScroll: true }); }
-  slides.forEach((s, k) => s._pic && tag(k)); drawMine(); drawBar(); if (page === 'order') { if (!shop.count || !$('.lines', els.order)) drawOrder(); else { if (sig !== lineSig()) drawLines(); sums(); setTook(); } }
+  slides.forEach((s, k) => s._pic && tag(k)); disc?.items.forEach((_, k) => disc.pic[k] && disc.count(k)); drawMine(); drawBar(); if (page === 'order') { if (!shop.count || !$('.lines', els.order)) drawOrder(); else { if (sig !== lineSig()) drawLines(); sums(); setTook(); } }
 }
 const title = (r) => { const m = shop.lang === 'ar' ? 'مارتن جوس' : 'Martin Juice', t = r.page === 'drink' ? shop.t(shop.item(r.id)?.name) : { menu: shop.w('menu'), order: w('basket'), status: w('track'), branches: shop.w('branches') }[r.page]; document.title = t ? `${t} | ${m}` : m; };
 const spots = {}; let href = location.hash;
 function show(r) {
-  const was = page; if (was) spots[href] = scrollY; const back = show.pop; show.pop = false; href = location.hash; page = pages.includes(r.page) ? r.page : 'home'; html.dataset.page = page; closeNav();
+  const was = page; if (was) spots[href] = scrollY; const back = show.pop; show.pop = false; href = location.hash; page = pages.includes(r.page) ? r.page : 'home'; html.dataset.page = page; dressTop(); closeNav();
   pages.forEach((p) => { els[p].hidden = p !== page; }); if (page !== 'order') $('#toast').hidden = true;
-  if (page === 'drink') drawDrink(r.id); else if (scene.parentElement !== els.home) els.home.prepend(scene);
+  if (page === 'drink') { drawDrink(r.id); if (shop.item(r.id)) keepAt(r.id); } else if (scene.parentElement !== els.home) els.home.prepend(scene);
   if (page !== 'drink') noteNow = '';
-  if (page === 'home') { measure(); if (arc) { arc.fit().draw(); dialFit(); dial.fit().draw(); setAt(at); bead(); } } if (page === 'menu') drawMenu(back ? '' : r.id); if (page === 'order') drawOrder(); if (page === 'status') drawStatus(); if (page === 'branches') drawBranches();
-  drawBar(); title(r); halt(); if (page === 'home') { reel?.fit().draw(); $$('#more .steps').forEach(setSteps); } if (page !== 'menu' || back || !r.id) scrollTo(0, back ? spots[href] || 0 : 0);
+  if (page === 'home') { measure(); if (arc) { arc.fit().draw(); dialFit(); dial.fit().draw(); setAt(at); bead(); } } if (page === 'menu') drawMenu(r.id); if (page === 'order') drawOrder(); if (page === 'status') drawStatus(); if (page === 'branches') drawBranches();
+  drawBar(); title(r); halt(); if (page === 'home') { reel?.fit().draw(); $$('#more .steps').forEach(setSteps); } scrollTo(0, back ? spots[href] || 0 : 0);
 }
 addEventListener('popstate', () => { show.pop = show.user !== location.hash; }); const go0 = route.go; route.go = (p, f) => { show.user = '#/' + p; go0(p, f); }; addEventListener('click', (e) => { const a = e.target.closest?.('a[href^="#"]'); if (a) show.user = a.getAttribute('href'); }, true);
 history.scrollRestoration = 'manual';
 function relang() { drawTop(); drawFoot(); measure(); buildDial(); drawUnder(); drawMore(); cupsEl.setAttribute('aria-label', w('arc')); if (page) { const y = scrollY; show(route.now); scrollTo(0, y); } arc.fit().draw(); }
-let W0 = 0, H0 = 0; const resize = () => { const v = view(); if (v.w === W0 && Math.abs(v.h - H0) < 2) return; const cross = W0 && (W0 < 700) !== (v.w < 700); W0 = v.w; H0 = v.h; measure(); arc.fit().draw(); dialFit(); dial.fit().draw(); bead(); if (page === 'drink') { cross ? drawDrink(route.now.id) : (setBig(shop.item(route.now.id)), $$('.ring', els.drink).forEach(setRing), $$('.steps', els.drink).forEach(setSteps)); } if (page === 'home') $$('#more .steps').forEach(setSteps); if (page === 'branches') $$('.steps', els.branches).forEach(setSteps); if (page === 'menu') { const y = scrollY; drawMenu(); scrollTo(0, y); } if (page === 'order') setTook(); if (page === 'status') setRide(true); };
+let W0 = 0, H0 = 0; const resize = () => { const v = view(); if (v.w === W0 && Math.abs(v.h - H0) < 2) return; const cross = W0 && (W0 < 700) !== (v.w < 700); W0 = v.w; H0 = v.h; measure(); arc.fit().draw(); dialFit(); dial.fit().draw(); bead(); if (page === 'drink') { cross ? drawDrink(route.now.id) : (setBig(shop.item(route.now.id)), $$('.ring', els.drink).forEach(setRing), $$('.steps', els.drink).forEach(setSteps)); } if (page === 'home') $$('#more .steps').forEach(setSteps); if (page === 'branches') $$('.steps', els.branches).forEach(setSteps); if (page === 'menu' && !$('#wheel').hidden) disc.fit(); if (page === 'order') setTook(); if (page === 'status') setRide(true); };
 
 /* ---------- the one moment: a dark room, a line of light, the cups come round to their places ---------- */
 function curtain(drawn) {
@@ -286,4 +292,4 @@ const need = start === 'home' ? [new URL(`img/room-${geo.k}.webp`, import.meta.u
 let slow = false; let op = $('#open'); if (start !== 'home') { op.remove(); op = null; }   // the opening belongs to the first screen; a link to a drink opens at once
 if (op) new MutationObserver(() => { if (op.classList.contains('in')) slow = true; }).observe(op, { attributes: true }); const opened = opening(op, { need }); if (first) opened.then(() => (page === 'home' ? curtain(slow) : (scene.classList.remove('night'), (arrive = 1), $('.thread')?.remove())));
 shop.on('change', sync); shop.on('lang', relang); opened.then(drawMore); shop.on('status', () => { if (page === 'status') { const o = shop.last, h = $('.now', els.status); if (h) h.textContent = shop.w(o.status); setRide(); } });
-addEventListener('resize', resize); new ResizeObserver(resize).observe(html); document.fonts.ready.then(() => { if (dial && page === 'home') { dialFit(); dial.fit().draw(); } });   // the words of the arc keep their distance once their own letters are here
+addEventListener('resize', resize); new ResizeObserver(resize).observe(html); document.fonts.ready.then(() => { if (dial && page === 'home') { dialFit(); dial.fit().draw(); } if (page === 'menu' && disc && !disc.el.hidden) disc.fit(); });   // the words of the arc keep their distance once their own letters are here
