@@ -4,7 +4,9 @@
 // box carries data-run="1" while a film moves; el carries class "on" and its video class "up" (opacity) while it is the one shown.
 // Nothing is fetched before the box is near the middle of the screen, then only this film and the next.
 // One row at a time on a page: the one reached last runs and the one before rests; when that one leaves, the other goes on.
-const calm = matchMedia('(prefers-reduced-motion: reduce)'), quiet = () => calm.matches || !!navigator.connection?.saveData;
+// A phone that refuses to start a film by itself (data saver, low battery) gets the same film drawn on a canvas: reel-canvas.js.
+import { canReel, reel, seat } from './reel-canvas.js';
+const calm = matchMedia('(prefers-reduced-motion: reduce)'), quiet = () => calm.matches; let locked = false;
 let near = [];   // the rows in the middle of the screen, the one that may run last
 const lead = (row) => { near = [...near.filter((r) => r !== row && r.box.isConnected), row]; near.slice(0, -1).forEach((r) => r.rest()); };
 const far = ({ box }) => { const b = box.getBoundingClientRect(); return Math.abs(b.top + b.height / 2 - innerHeight / 2); };
@@ -31,12 +33,12 @@ export class Row {
   film(k) {
     const f = this.films[k];
     if (f.v) return f.v;
-    const v = (f.v = document.createElement('video'));
+    const v = (f.v = locked ? reel() : document.createElement('video'));
     v.muted = v.defaultMuted = v.playsInline = true;
     v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
     v.tabIndex = -1; v.preload = 'auto'; v.loop = this.films.length < 2;
     v.onended = () => { if (this.k === k && this.box.dataset.run) this.go((k + 1) % this.films.length, true); };
-    v.src = f.src; f.el.append(v);
+    v.src = f.src; locked ? seat(v, f.el) : f.el.append(v);
     return v;
   }
   // a film that is neither shown nor next gives its memory back; phones keep only a few videos alive
@@ -57,7 +59,13 @@ export class Row {
         if (i !== k && i !== n && f.v) this.drop(f);
       });
       if (n !== k) this.film(n);
-    }).catch(() => { if (this.k === k && v.paused && this.seen) this.rest(); });
+    }).catch((e) => { if (!locked && /NotAllowed|NotSupported/.test(e.name)) return this.lock(); if (this.k === k && v.paused && this.seen) this.rest(); });
+    if (!locked) { clearTimeout(this.dog); this.dog = setTimeout(() => { if (this.films[k].v === v && this.k === k && !v.paused && !v.currentTime && (v.error || v.readyState > 2)) this.lock(); }, 3000); }   // loaded, told to run, and still standing
+  }
+  /** the browser said no: from here on the films are drawn, or, where that is not possible, they start with the first touch anywhere */
+  lock() {
+    if (canReel) { locked = true; near.forEach((r) => r.films.forEach((f) => { if (f.v) r.drop(f); })); return this.run(); }
+    const go = () => { ['touchend', 'pointerup', 'click', 'keydown'].forEach((n) => removeEventListener(n, go, true)); near.at(-1)?.run(); }; ['touchend', 'pointerup', 'click', 'keydown'].forEach((n) => addEventListener(n, go, true));
   }
   rest() { delete this.box.dataset.run; this.films.forEach((f) => f.v?.pause()); }
   go(k, self) {

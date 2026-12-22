@@ -25,7 +25,7 @@ export const W = {
     foot: 'عصير وقهوة وجيلاتو. طنطا وبنها.' },
   en: {
     site: 'Martin Juice', skip: 'Skip to content', start: 'Start an order', menuAll: 'Full menu', seeOrder: 'View order', order: 'Your order', call: 'Call 16507', other: 'العربية', about: 'About', help: 'Help', open: 'Open the menu', home: 'Home', next: 'Next', prev: 'Previous',
-    heroT: 'Winter hot chocolate', heroP: 'Whipped cream and a gingerbread man, or toasted marshmallows.', heroAlt: 'Two Martin hot chocolates, one with whipped cream and a gingerbread man, one with toasted marshmallows',
+    heroT: 'Winter hot chocolate', heroP: 'With a gingerbread man, or toasted marshmallows.', heroAlt: 'Two Martin hot chocolates, one with whipped cream and a gingerbread man, one with toasted marshmallows',
     pickT: 'Order for pick-up',
     pomP: 'Pomegranate seeds, then melted chocolate. Then both again.', pomB: 'See the cup', pomAlt: 'Melted chocolate running down over pomegranate seeds', pause: 'Pause the film', play: 'Play the film',
     juiT: 'Juice, made when you order', juiP: 'Mango, strawberry, orange, kiwi. Fresh fruit every time.', juiB: 'See the juices', juiAlt: 'A large mango juice and a large strawberry juice from Martin',

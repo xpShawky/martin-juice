@@ -183,3 +183,5 @@ footer{display:flex;align-items:center;gap:20px;padding:26px var(--pad)}footer n
 #burger{display:none}}
 .close-up{height:100svh}.close-up,.hush{background:#a86a06 url(data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAABQBACdASoYABAAPtFWo0uoJKMhsAgBABoJagCdMoR4GBQ5fDhFyGT1TdAAAP61l8sWC7tEw0nYWYr1nH1CDPGxC6WfNAU/8MU71nz0zUPxQPKORV5fcaxEY8V4fdKNMCmCU/VYuMjHDvCGe7RBFliHpC11mB/VZYASFmZPJZp6RAjsj1/dPqFq+AiZFpRr26sCoAAA) 60% 40%/900% 900%!important}.hush{min-height:calc(100svh - var(--bar))}.hush>*{visibility:hidden}
 @media(prefers-reduced-motion:reduce){*,::before,::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+/* phones from 360 px wide: nothing leaves the screen, no words on top of a cup or of other words (22 Dec, evening) */
+.pager{isolation:isolate}

@@ -1,4 +1,4 @@
-const V = 'mj-202612221928', keep = /\.(webp|woff2|svg|png|jpg|pack)$/;
+const V = 'mj-202612222314', keep = /\.(webp|woff2|svg|png|jpg|pack)$/;
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x.startsWith('mj-') && x !== V).map((x) => caches.delete(x))))));
 self.addEventListener('fetch', (e) => {

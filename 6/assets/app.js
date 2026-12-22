@@ -135,9 +135,9 @@ function home() {
     lamp(id) { if (id !== ITEMS[at].id) return; const r = scene.c.getBoundingClientRect(), f = big ? file(r.width, r.height, 0, picOf(ITEMS[at])) : { x: r.width / 2, y: r.height * .86, h: r.height * .8 }; scene.answer(f.x, f.y - f.h * .3); } }; page.box = { file, get big() { return big; } };
   wireRows(main); wireFilms(main); return page;
 }
-/* the first visit: a match is struck at the far end of the row, the light runs along it and stops behind the first drink */
+/* every load of the first screen: a match is struck at the far end of the row, the light runs along it and stops behind the first drink */
 async function firstLight(p) {
-  const key = 'mj.lamp.' + location.pathname; let first = true; try { first = !sessionStorage.getItem(key); sessionStorage.setItem(key, '1'); } catch {} if (!first || still.matches) return; const { hero, scene } = p; hero.classList.add('dark');
+  if (still.matches) return; const { hero, scene } = p; hero.classList.add('dark');
   const end = () => { if (scene.travel) scene.finish(); hero.classList.remove('dark'); }; const any = () => end(); const ev = ['pointerdown', 'keydown', 'wheel']; ev.forEach((e) => addEventListener(e, any, { once: true, passive: true }));
   const far = (W0, H) => { const x = p.box.big ? p.box.file(W0, H, 5.6, 'r_mango') : { x: rtl() ? -W0 * .1 : W0 * 1.1, y: H * .8, h: H * .4 }; return { x: x.x, y: x.y - x.h * .45 }; };
   // the match waits, burning low, for as long as the pictures need; then it runs

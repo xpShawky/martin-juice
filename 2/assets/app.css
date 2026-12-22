@@ -205,3 +205,6 @@ body:is([data-page=home],[data-page=drink]) .till{pointer-events:none;background
 @media(min-width:1000px){.top{padding:0 24px 0 24px;gap:26px;justify-content:flex-start}.logo{padding:0}.logo img{height:44px}.top .find{max-width:360px;flex:1 1 300px}.links{display:flex;gap:6px;margin-inline-start:auto}.links a{height:44px;display:flex;align-items:center;padding:0 14px;font:500 var(--t) Text}.links a:hover,.top .lang:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}.links .tel{font-weight:600}.groups{display:none}}
 body:not([data-page=home]):not([data-page=menu]) .groups{display:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01s!important;animation-duration:.01s!important;animation-delay:0s!important}}
+/* phones from 360 px wide: nothing leaves the screen, no words on top of a cup or of other words (22 Dec, evening) */
+@media(max-width:699px){.scene{grid-template-columns:minmax(0,1fr)}.brush{margin-top:7px}.brush.long{font-size:19px;transform:rotate(-2.5deg)}.title:has(.long){padding-bottom:12px}}
+@media(max-width:480px){.tag .row.has{--b:39px;--n:19px}.tag .row.has .pr b{font-size:20px}}

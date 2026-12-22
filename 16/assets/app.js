@@ -195,8 +195,8 @@ nav.addEventListener('click', (e) => { if (e.target === nav) nav.close(); });
 /* ---------- begin ---------- */
 await shop.ready; const films = fetch('../shared/making/making.json').then((r) => r.json()).then((j) => { making = j; }, () => {}); if (['drink', 'about'].includes(route.now.page)) await films;
 frame(); shop.on('change', change); shop.on('status', () => { counts(); if (route.now.page === 'status') statusDraw(); }); shop.on('lang', () => { frame(); draw(true); over(); });
-route.on(draw); const first = !location.hash || location.hash === '#/'; let fresh = true; try { fresh = !sessionStorage.getItem('mj.settled'); sessionStorage.setItem('mj.settled', 1); } catch {}
-if (first && fresh) document.body.classList.add('wait'); route.start();
+route.on(draw); const first = !location.hash || location.hash === '#/';
+if (first) document.body.classList.add('wait'); route.start();
 const shot = first && $('.hero img'); const late = performance.now() > 420;   // on a slow line the page has shown the name already, so it stays its full time and never flashes
-await opening($('#open'), { always: late, need: shot ? [shot.decode().catch(() => {}), warm(L('logo-w.svg'))] : [] }); if (first && fresh) { document.body.classList.replace('wait', 'settle'); }
+await opening($('#open'), { always: late, need: shot ? [shot.decode().catch(() => {}), warm(L('logo-w.svg'))] : [] }); if (first) { document.body.classList.replace('wait', 'settle'); }
 Object.assign(window, { shop, route });

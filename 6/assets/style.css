@@ -198,3 +198,6 @@ section.round.st8:not(.hero){height:404px}.st8 .tx{display:block;padding-top:6px
 @media(max-width:999.9px) and (max-height:700px){.hero.one:not(.single,.asks){--say:232px}.hero.single{--say:206px}.hero.asks{--say:134px}.one .line{display:none}}
 @media(min-width:620px) and (max-width:999.9px){.say{inset-inline:max(16px,calc(50vw - 270px))}.desk{max-width:660px;margin:auto}.rw{--pic:270px}.films li{flex-basis:190px!important}.where img{height:380px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* phones from 360 px wide: nothing leaves the screen, no words on top of a cup or of other words (22 Dec, evening) */
+@media(max-width:480px){.rw{column-gap:14px}:is(.cell,.sug) .st:not(.on){grid-template-columns:46px}:is(.cell,.sug) .st:not(.on) .more{grid-area:1/1}:is(.cell,.sug) .st:not(.on) :is(.less,.n){display:none}.cell .st.on{grid-template-columns:38px 20px 44px}.cell .st.on .less{width:40px}.cell .st.on .more{width:44px}
+.sug{grid-template-columns:58px minmax(0,1fr) auto;gap:0 12px}.sug .buy{gap:12px}.sug h3{font-size:19px}}

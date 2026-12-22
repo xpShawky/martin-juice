@@ -294,7 +294,7 @@ let rt = 0, lastW = innerWidth, lastH = innerHeight; addEventListener('resize', 
 
 await Promise.all([shop.ready, madeReady]); document.body.classList.add('up'); round.start(); frame();
 shop.on('lang', () => { frame(); page = null; show(route.now); }); round.on(changed); shop.on('status', (l) => { if (route.now.page === 'status') drawStatus(l.status); bar(); });
-route.on((r) => { show({ ...r, back: popped }); popped = false; }); const first = (() => { try { const f = !sessionStorage.getItem('mj3.sun'); sessionStorage.setItem('mj3.sun', '1'); return f; } catch { return true; } })();
-const isHome = route.now.page === 'home', mats = scene.load(); route.start(); if (first && isHome && scene.ok) { scene.t = 0; lit(); }
+route.on((r) => { show({ ...r, back: popped }); popped = false; }); const first = true;
+const isHome = route.now.page === 'home', mats = scene.load(); if (isHome) history.scrollRestoration = 'manual'; route.start(); if (first && isHome && scene.ok) { scene.t = 0; lit(); }
 await opening($('#open'), { need: [mats, ...(isHome ? onCounter().map((c) => url(c.it, c.sz, fit(geo.line.w))) : [])] });
 if (first && isHome && route.now.page === 'home') scene.rise(2000); cv.classList.add('on');

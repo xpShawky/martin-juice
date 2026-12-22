@@ -204,3 +204,6 @@ small{font-size:var(--sm);font-weight:400}
 .open{position:fixed;inset:0;z-index:90;background:var(--wall);display:grid;place-items:center;opacity:0;transition:opacity .16s}.open.in{opacity:1}.open.out{opacity:0;transition:opacity .26s;pointer-events:none}.open svg{height:min(46vh,420px);fill:none;stroke-linecap:round;stroke-linejoin:round}.open path{stroke-dasharray:1 1.1;stroke-dashoffset:1.05;stroke:var(--ink);stroke-width:7}.open .th{stroke:#c0393b;stroke-width:9}.open g .th{stroke-width:25}.open.in path{animation:ink .8s cubic-bezier(.5,.1,.4,1) forwards}.open.in .th{animation-duration:.9s;animation-delay:.42s}
 .nojs{text-align:center;padding:30vh 20px;font-size:60px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* phones from 360 px wide: nothing leaves the screen, no words on top of a cup or of other words (22 Dec, evening) */
+@media(max-width:480px){.under .st:not(.on){grid-template-columns:44px}.under .st:not(.on) :is(.less,.n){display:none}.under .st.on{grid-template-columns:38px 18px 44px}.under .st.on .less{width:38px}.under .buy{gap:6px}.under{max-width:min(174px,100% - 24px)}
+.one .brush{margin-top:4px}.one .brush:is(.long){font-size:21px;transform:rotate(-2.5deg);margin-top:8px}}

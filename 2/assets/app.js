@@ -44,9 +44,11 @@ let glide = 0; const slide = (a, to, ms = 380) => { cancelAnimationFrame(glide);
 const start = (m, a) => { const r = m.getBoundingClientRect(), b = a.getBoundingClientRect(); return pos(a) + (dirSign() > 0 ? r.left - b.left : b.right - r.right) - 28; };
 function goTo(id, now) { const a = $('#aisle'), m = $(`.mod[data-s="${CSS.escape(id)}"]`, a); if (!m) return; if (across()) { scrollTo({ top: 0, behavior: 'instant' }); now ? (a.scrollLeft = start(m, a) * dirSign()) : slide(a, start(m, a)); } else scrollTo({ top: m.getBoundingClientRect().top + scrollY - 108, behavior: now || still.matches ? 'instant' : 'smooth' }); }
 function walkBy(n) { const a = $('#aisle'), ms = $$('.mod', a), p = pos(a), at = ms.map((m) => start(m, a)); let k = n > 0 ? at.findIndex((x) => x > p + 30) : at.findLastIndex((x) => x < p - 30); if (k < 0) k = n > 0 ? ms.length - 1 : 0; slide(a, at[k]); }
-function marks() { const a = $('#aisle'); if (!a || home.hidden) return; const free = across() ? [0, innerWidth - (till.matches ? 330 : 0)] : [120, innerHeight * .6], seen = new Set(); let first = null;
+/** the word of the group that stands in front lights up in the strip: in the coolers and in the list of prices */
+const chips = (first) => $$('#groups .chips a').forEach((x) => { const on = x.dataset.g === first; if (on && !x.classList.contains('on')) { const c = x.parentElement, d = x.getBoundingClientRect(), e = c.getBoundingClientRect(); c.scrollBy({ left: d.left + d.width / 2 - e.left - e.width / 2, behavior: still.matches ? 'instant' : 'smooth' }); } x.classList.toggle('on', on); if (on) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); });
+function marks() { const a = $('#aisle'); if (home.hidden) { const g = $$('.board section[id^="g-"]', page); if (g.length) chips((g.findLast((s) => s.getBoundingClientRect().top < 190) || g[0]).id.slice(2)); return; } if (!a) return; const free = across() ? [0, innerWidth - (till.matches ? 330 : 0)] : [120, innerHeight * .6], seen = new Set(); let first = null;
   for (const m of $$('.mod', a)) { const r = m.getBoundingClientRect(), lo = across() ? (shop.dir === 'rtl' ? innerWidth - r.right : r.left) : r.top, hi = lo + (across() ? r.width : r.height), v = Math.min(hi, free[1]) - Math.max(lo, free[0]); if (v > (across() ? r.width * .45 : 1)) seen.add(m.dataset.s); if (v > 30 && !first) first = m.dataset.s; }
-  $$('#map a').forEach((x) => x.classList.toggle('on', seen.has(x.dataset.g))); $$('#groups .chips a').forEach((x) => { const on = x.dataset.g === first && !across() || across() && x.dataset.g === first; if (on && !x.classList.contains('on')) { const c = x.parentElement, d = x.getBoundingClientRect(), e = c.getBoundingClientRect(); c.scrollBy({ left: d.left + d.width / 2 - e.left - e.width / 2, behavior: still.matches ? 'instant' : 'smooth' }); } x.classList.toggle('on', on); if (on) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); });
+  $$('#map a').forEach((x) => x.classList.toggle('on', seen.has(x.dataset.g))); chips(first);
   const s = $$('#map .step'); if (s.length) { s[0].disabled = pos(a) < 6; s[1].disabled = pos(a) > end(a) - 6; } }
 let ticking = 0; const later = () => { if (!ticking) ticking = requestAnimationFrame(() => { ticking = 0; marks(); }); };
 addEventListener('scroll', later, { passive: true }); document.addEventListener('scroll', later, { passive: true, capture: true }); addEventListener('resize', later);
@@ -61,7 +63,7 @@ addEventListener('keydown', (e) => { if (home.hidden || !across() || e.target.cl
 function list() {
   const G = stations(q ? match : undefined);
   page.className = 'page board'; page.innerHTML = `<div class="light"><h1 class="sr">${t('prices')}</h1>${G.length ? '' : `<p class="nil">${t('none')}. ${t('noneTip')}</p>`}<div class="cols">${G.map((s) => `<section id="g-${s.id}" data-near><h2>${esc(s.name)}</h2><ul>${s.items.map((i) => `<li class="ln"><a class="pic" href="#/drink/${i.id}" tabindex="-1" aria-hidden="true">${shot(i, { lazy: true, style: `--g:${near1(i)}` })}</a><h3><a href="#/drink/${i.id}">${esc(shop.t(i.name))}</a></h3>${row(i)}</li>`).join('')}</ul></section>`).join('')}</div></div>${foot()}`;
- near(page);
+ near(page); requestAnimationFrame(marks);
 }
 
 /* ---------- a drink: it stands outside, in the light of the open cooler ---------- */
@@ -73,7 +75,7 @@ function drink(id) {
   page.className = `page drink ${zn}`;
   page.innerHTML = `<section class="scene"><img class="bg" alt="" src="assets/stage-${zn}-${wide.matches ? 'd' : 'p'}.webp">
     <div class="stand"><div class="cup"><i class="rf">${shot(i, { px: 640, hand: '', z: sizeOf(i), cls: 'as' })}</i><i class="sh"></i>${shot(i, { px: 640, hand: 'data-hand', z: sizeOf(i), cls: 'as', sizes: '(min-width:700px) 34vw, 56vw', alt: shop.t(i.name) })}</div></div>
-    <div class="what"><a class="back" href="#/" data-do="back">${I.go}<span>${shop.w('back')}</span></a><div class="title"><h1>${esc(shop.t(i.name))}</h1>${shop.lang === 'ar' && i.name.en ? `<span class="brush" lang="en" dir="ltr">${esc(i.name.en)}</span>` : ''}</div>${ctl(i)}${i.sizes.length ? `<input class="note" type="text" id="note" maxlength="60" value="${esc(note)}" placeholder="${t('cupNote')}" aria-label="${t('cupNote')}" autocomplete="off" enterkeyhint="done">` : ''}</div></section>
+    <div class="what"><a class="back" href="#/" data-do="back">${I.go}<span>${shop.w('back')}</span></a><div class="title"><h1>${esc(shop.t(i.name))}</h1>${shop.lang === 'ar' && i.name.en ? `<span class="brush${i.name.en.length > 20 ? ' long' : ''}" lang="en" dir="ltr">${esc(i.name.en)}</span>` : ''}</div>${ctl(i)}${i.sizes.length ? `<input class="note" type="text" id="note" maxlength="60" value="${esc(note)}" placeholder="${t('cupNote')}" aria-label="${t('cupNote')}" autocomplete="off" enterkeyhint="done">` : ''}</div></section>
     <div class="below${F.length ? ' two-up' : ''}">${F.length ? `<section class="made"><h2>${t('how')}</h2>${making(id)}</section>` : ''}<section class="next"><h2>${t('next')}</h2><div class="shelves"></div></section></div>${foot()}`;
   films(page);
   oneShelf($('.shelves', page), others.slice(0, F.length && F.length < 4 && wide.matches ? 2 : wide.matches && innerWidth > 1500 && !F.length ? 6 : 4));
@@ -163,7 +165,7 @@ document.addEventListener('click', (e) => {
   if (d.by) return changed(+x.closest('[data-key]').dataset.key, +d.by); if (d.do) return acts[d.do]?.(e, x); if (d.walk) return walkBy(+d.walk);
   if (d.film) return press(x); if (d.branch) { shop.me = { branch: d.branch }; return branches(); }
   if (x.getAttribute('aria-disabled') === 'true') return e.preventDefault();
-  const h = x.getAttribute('href') || ''; if (h.startsWith('#/drink/')) { e.preventDefault(); acts.in = true; const li = x.closest('li'); route.go(h.slice(2), li && $('.shot[data-hand-id]', li)); } else if (h.startsWith('#/at/') && route.now.page === 'home') { e.preventDefault(); goTo(h.slice(5)); } else if (h === '#/' && route.now.page === 'home') { e.preventDefault(); $('#burger').open && $('#burger').close(); across() ? slide($('#aisle'), 0) : scrollTo({ top: 0, behavior: 'smooth' }); }
+  const h = x.getAttribute('href') || ''; if (x.dataset.g && route.now.page === 'menu') { const s = document.getElementById('g-' + x.dataset.g); if (s) { e.preventDefault(); return scrollTo({ top: s.getBoundingClientRect().top + scrollY - 116, behavior: still.matches ? 'instant' : 'smooth' }); } } if (h.startsWith('#/drink/')) { e.preventDefault(); acts.in = true; const li = x.closest('li'); route.go(h.slice(2), li && $('.shot[data-hand-id]', li)); } else if (h.startsWith('#/at/') && route.now.page === 'home') { e.preventDefault(); goTo(h.slice(5)); } else if (h === '#/' && route.now.page === 'home') { e.preventDefault(); $('#burger').open && $('#burger').close(); across() ? slide($('#aisle'), 0) : scrollTo({ top: 0, behavior: 'smooth' }); }
 });
 document.addEventListener('input', (e) => { if (e.target.id === 'q') search(e.target.value); });
 document.addEventListener('change', (e) => { const x = e.target; if (x.id === 'note') { const v = x.value.trim(), id = route.now.id; shop.cart.filter((l) => l.item === id && (l.note || '') === note).forEach((l) => shop.edit(l.key, { note: v })); note = v; } else if (x.dataset.edit) { hush = true; shop.edit(+x.closest('[data-key]').dataset.key, { [x.dataset.edit]: x.value }); hush = false; } else if (x.name === 'type') way(); });
@@ -178,15 +180,14 @@ function along(box, el) { if (box.scrollWidth < box.clientWidth + 5) return; con
 function films(root) { rows = rows.filter((x) => x.box.isConnected || x.end()); const ol = $('.made .steps', root); if (!ol) return; const el = $$('[data-film]', ol); rows.push(ol._row = new Row(ol, el.map((b) => ({ el: b, src: `../shared/making/${b.dataset.film}.mp4` })), { change: (k) => along(ol, el[k]) })); }
 function press(b) { const ol = b.closest('.steps'); ol._row.toggle($$('[data-film]', ol).indexOf(b)); }
 
-/* ---------- the lights: once, on the first visit. Taps work from the start ---------- */
+/* ---------- the lights: on every load of the first screen. Taps work from the start ---------- */
 async function lights() {
-  let first = true; try { first = !sessionStorage.getItem('mj.cold'); sessionStorage.setItem('mj.cold', '1'); } catch {}
   const mods = $$('#aisle .mod'), see = mods.filter((m) => { const r = m.getBoundingClientRect(); return r.right > 0 && r.left < innerWidth && r.top < innerHeight; });
-  if (!first || still.matches || route.now.page !== 'home') { lit = true; mods.forEach((m) => m.classList.add('lit')); root.classList.add('day'); return; }
+  if (still.matches || route.now.page !== 'home') { lit = true; mods.forEach((m) => m.classList.add('lit')); root.classList.add('day'); return; }
   const pics = see.slice(0, 2).flatMap((m) => $$('img:not([data-src])', m)).map((i) => i.decode().catch(() => {})); await Promise.race([Promise.all([document.fonts.ready, ...pics]), new Promise((r) => setTimeout(r, 2600))]);
   await new Promise((r) => setTimeout(r, 260)); lit = true; root.classList.add('day', 'first'); $$('#aisle .mod').forEach((m) => { const k = see.indexOf(m); m.style.setProperty('--d', `${k < 0 ? 0 : k * (wide.matches ? 210 : 420)}ms`); m.classList.add(k < 0 ? 'lit' : 'start', 'lit'); }); setTimeout(() => { root.classList.remove('first'); $$('.mod.start').forEach((m) => m.classList.remove('start')); }, 2600);
 }
 
 await shop.ready; top(); shop.on('change', () => { if (hush) return money(); count(); refresh(); }); shop.on('lang', redraw); shop.on('status', () => { if (route.now.page === 'status') status(); else money(); }); wide.addEventListener('change', redraw); till.addEventListener('change', redraw);
 let rs = 0; addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(() => { if (route.now.page === 'order' && $('.there', page) && shop.count) $('.there', page).innerHTML = crate(shop.cups, { px: cratePx() }); }, 150); });
-route.on(draw); route.start(); lights();
+if (route.now.page === 'home') history.scrollRestoration = 'manual'; route.on(draw); route.start(); lights();

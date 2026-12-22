@@ -152,8 +152,8 @@ const openBurger = () => { const g = route.now.page === 'home' && list[st.at] ? 
   <div class="bt">${shop.last ? `<button data-usual>${shop.w('same')}<small>${shop.money(shop.last.total)}</small></button><a href="#/status">${T('طلبك فين', 'Track order')}</a>` : ''}<a href="#/branches">${shop.w('branches')}</a><a href="tel:${shop.hotline}" class="n">${shop.hotline}</a><div class="seg" role="group" aria-label="${T('اللغة', 'Language')}"><button data-lang="ar" lang="ar" aria-pressed="${shop.lang === 'ar'}">العربية</button><button data-lang="en" lang="en" aria-pressed="${shop.lang === 'en'}">English</button></div></div>`; burger.showModal(); burger.focus(); };
 const shut = () => burger.open && burger.close();
 
-// ---------- the first moment: out of the mango, 1.4 s, once ----------
-const intro = async () => { let seen = true; try { seen = !!localStorage.getItem('mj8.seen'); localStorage.setItem('mj8.seen', '1'); } catch {} const s = wide.matches ? $('.fan .slab') : $('#pager>.slab'); if (seen || still.matches || !s || route.now.page !== 'home') return;
+// ---------- the first moment: out of the mango, 1.4 s, on every load ----------
+const intro = async () => { const s = wide.matches ? $('.fan .slab') : $('#pager>.slab'); if (still.matches || !s || route.now.page !== 'home') return;
   const pic = $('.ph img', s), box = wide.matches ? s.parentElement : main; box.classList.add('hush'); await Promise.race([Promise.all([warm(pic.currentSrc || pic.src), ...$$('.pics img', s).slice(0, 3).map((i) => i.decode?.().catch(() => {}))]), new Promise((r) => setTimeout(r, 6000))]);
   const E = 'cubic-bezier(.3,.02,.12,1)', run = [], a = (el, kf, o) => el && run.push(el.animate(kf, { duration: 1400, easing: E, fill: 'backwards', ...o })), m = shop.dir === 'rtl' ? 'scaleX(-1) ' : '';
   $('.close-up')?.remove(); s.classList.add('pull'); a(pic, [{ transform: m + 'scale(9)' }, { transform: m + 'scale(1)' }], {});

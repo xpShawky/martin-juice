@@ -124,3 +124,7 @@ dialog{border:0;padding:0;color:var(--ink);max-width:none;max-height:none}dialog
 #open{position:fixed;inset:0;z-index:90;background:var(--wall) url(wall.webp) 50% 0/1068px;display:grid;place-items:center;overflow:hidden}#open .pane{position:absolute;width:62vmax;height:52vmax;background:rgba(255,214,206,.16);filter:blur(16px);transform:translateX(calc((1 - var(--p,0))*60%)) skewY(-26deg);transition:transform .6s var(--out)}#open img{position:relative;width:min(300px,60vw);height:auto}#open.out{opacity:0;transition:opacity .3s}
 @media (max-width:899px){#open{background-size:552px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* phones from 360 px wide: nothing leaves the screen, no words on top of a cup or of other words (22 Dec, evening) */
+@media(max-width:480px){.sheet{grid-template-columns:minmax(0,1fr)}.lines li,.sug:not(:empty){grid-template-columns:50px minmax(0,1fr) auto;column-gap:9px}
+.tick:has(.st b:not(:empty)) .egp{font-size:0}.tick:has(.st b:not(:empty)) .egp b{font-size:var(--body)}
+#bar{gap:10px}#bar .cups span{width:32px;height:44px;margin-inline-end:-13px}#bar .cups b{margin-inline-start:14px}#bar .key{padding:0 18px}}

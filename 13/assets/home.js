@@ -24,9 +24,9 @@ export const home = (v) => { const last = shop.last, m = shop.item(FIRST) || sho
   ${places()}`; };
 export const places = (h = 2) => `<section class="where wrap"><div class="room">${room()}</div><div class="w-in"><h${h}>${esc(T('where'))}</h${h}><a class="num" href="tel:${shop.hotline}" aria-label="${esc(T('call'))}">${shop.hotline}</a><ul>${shop.branches.map((b) => { const on = shop.me.branch === b.id; return `<li><h3>${esc(shop.t(b.name))}</h3><p>${shop.t(b.address) ? esc(shop.t(b.address)) : `<a href="tel:${shop.hotline}">${esc(T('bAsk'))}</a>`}</p><button type="button" class="word" data-branch="${b.id}" aria-pressed="${on}">${esc(T(on ? 'chosen' : 'pickHere'))}</button></li>`; }).join('')}</ul></div></section>`;
 
-/* the one moment: on the first visit the cup stands in half light, a softbox passes over the plastic once, and the juice lights the floor */
+/* the one moment: on every load the cup stands in half light, a softbox passes over the plastic once, and the juice lights the floor */
 const still = matchMedia('(prefers-reduced-motion: reduce)');
-export function light() { const c = $('.hero .first'); if (!c) return; let seen = true; try { seen = localStorage.getItem('mj.lit'); localStorage.setItem('mj.lit', '1'); } catch {} if (seen || still.matches || scrollY > 40 || !c.animate) return;
+export function light() { const c = $('.hero .first'); if (!c) return; if (still.matches || scrollY > 40 || !c.animate) return;
   const src = c.querySelector('img').currentSrc || c.querySelector('img').src, fix = c.closest('.fix'), T0 = 1900;
   const dusk = document.createElement('i'); dusk.className = 'dusk'; fix.insertBefore(dusk, fix.children[1]);
   const o = document.createElement('span'); o.className = 'lit'; o.style.setProperty('--cup', `url("${shop.img(shop.item(FIRST) || shop.items[0], null, 320)}")`); o.innerHTML = `<i class="dim"></i><img class="glow" src="${src}" alt=""><i class="sweep"><b></b></i>`; c.append(o);
