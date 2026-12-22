@@ -1,0 +1,7 @@
+/* Fredoka[wdth,wght] with Zain-ExtraBold for names and headlines; Fredoka[wdth,wght] with Zain-Regular for text. All SIL Open Font License. */
+@font-face{font-family:Big;src:url(fredoka-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2026,U+20AC,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:Big;src:url(zainextrabold-arabic.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Text;src:url(fredoka-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2026,U+20AC,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:Text;src:url(zainregular-arabic.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Brush;src:url(caveatbrushregular-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2026,U+20AC,U+2122,U+2190-2193,U+2212}
+:root{--big:Big,sans-serif;--text:Text,sans-serif;--brush:Brush,cursive}

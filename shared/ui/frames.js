@@ -1,0 +1,15 @@
+// A film that a finger or the scroll can hold: all frames in one file (webp pictures in a row), drawn on a canvas, so going back,
+// stopping and jumping are instant in every browser, Safari too. Made by app/pack-film.py.
+//   const f = new Frames(canvas, '/shared/making/iced-latte.pack'); await f.load(); f.at(.4)  ·  await f.play({ to: 1, ms: 1800 })
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+export class Frames {
+  constructor(canvas, url, { cover = true } = {}) { Object.assign(this, { c: canvas, url, cover, pics: new Map(), k: 0, want: 0 }); this.x = canvas.getContext('2d'); new ResizeObserver(() => this.paint(true)).observe(canvas); }
+  load() { return (this.loading ??= (async () => { const b = await (await fetch(this.url)).arrayBuffer(), n = new DataView(b).getUint32(0, true), h = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))); this.h = h; this.n = h.sizes.length; this.b = b; let o = 4 + n; this.o = h.sizes.map((s) => { const a = o; o += s; return a; }); await this.pic(0); this.paint(true); return h; })()); }
+  /** steps written by the packer: [{ at, ar, en }] with at from 0 to 1 */
+  get steps() { return this.h?.steps || []; }
+  pic(k) { if (!this.pics.has(k)) { const p = createImageBitmap(new Blob([new Uint8Array(this.b, this.o[k], this.h.sizes[k])], { type: 'image/webp' })).then((i) => { p.i = i; return i; }); this.pics.set(k, p); if (this.pics.size > 40) for (const [j, q] of this.pics) if (Math.abs(j - this.want) > 18) { q.then((i) => i.close()); this.pics.delete(j); if (this.pics.size <= 30) break; } } return this.pics.get(k); }
+  at(t) { if (!this.b) return; const k = Math.max(0, Math.min(this.n - 1, Math.round(t * (this.n - 1)))), d = Math.sign(k - this.want) || 1; this.want = k; this.t = t; for (let j = 0; j < 5; j++) if (k + j * d >= 0 && k + j * d < this.n) this.pic(k + j * d); this.pic(k).then(() => this.want === k && this.paint()); }
+  paint(force) { const p = this.b && this.pics.get(this.want); if (!p?.i || (!force && this.k === this.want && this.shown)) return; const c = this.c, d = Math.min(2, devicePixelRatio || 1), w = Math.round(c.clientWidth * d), h = Math.round(c.clientHeight * d); if (!w || !h) return; if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } const i = p.i, s = this.cover ? Math.max(w / i.width, h / i.height) : Math.min(w / i.width, h / i.height); this.x.clearRect(0, 0, w, h); this.x.imageSmoothingQuality = 'high'; this.x.drawImage(i, (w - i.width * s) / 2, (h - i.height * s) / 2, i.width * s, i.height * s); this.k = this.want; this.shown = true; }
+  stop() { this.run = null; }
+  async play({ from = this.t || 0, to = 1, ms } = {}) { await this.load(); if (still.matches) return this.at(to); const id = (this.run = Symbol()), T = ms ?? Math.abs(to - from) * this.n * (1000 / (this.h.fps || 24)), t0 = performance.now(); return new Promise((ok) => { const f = (t) => { if (this.run !== id) return ok(false); const q = Math.min(1, (t - t0) / T); this.at(from + (to - from) * q); q < 1 ? requestAnimationFrame(f) : ok(true); }; requestAnimationFrame(f); }); }
+}

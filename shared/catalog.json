@@ -1,0 +1,1042 @@
+{
+"hotline": "16507",
+"groups": [
+{
+"id": "fresh",
+"name": {
+"ar": "عصير فريش",
+"en": "Fresh juice"
+}
+},
+{
+"id": "shakes",
+"name": {
+"ar": "شيك وسموزي",
+"en": "Shakes and smoothies"
+}
+},
+{
+"id": "coffee",
+"name": {
+"ar": "قهوة وبوبا",
+"en": "Coffee and boba"
+}
+},
+{
+"id": "family",
+"name": {
+"ar": "إزازة العيلة",
+"en": "Family bottles"
+}
+},
+{
+"id": "gelato",
+"name": {
+"ar": "جيلاتو",
+"en": "Gelato"
+}
+},
+{
+"id": "season",
+"name": {
+"ar": "موسم الشتا",
+"en": "Winter season"
+}
+}
+],
+"items": [
+{
+"id": "fresh-juices-mango",
+"group": "fresh",
+"name": {
+"ar": "مانجو",
+"en": "Mango"
+},
+"sizes": [
+{
+"id": "m",
+"label": {
+"ar": "وسط",
+"en": "Medium"
+},
+"price": 65,
+"pic": "r_mango",
+"color": [
+0.902,
+0.553,
+0.008
+]
+},
+{
+"id": "l",
+"label": {
+"ar": "كبير",
+"en": "Large"
+},
+"price": 80,
+"pic": "L_mango",
+"color": [
+0.816,
+0.439,
+0.008
+]
+}
+],
+"pic": "r_mango",
+"color": [
+0.902,
+0.553,
+0.008
+]
+},
+{
+"id": "fresh-juices-orange",
+"group": "fresh",
+"name": {
+"ar": "برتقال",
+"en": "Orange"
+},
+"sizes": [
+{
+"id": "m",
+"label": {
+"ar": "وسط",
+"en": "Medium"
+},
+"price": 60,
+"pic": "r_orange",
+"color": [
+0.922,
+0.647,
+0.012
+]
+},
+{
+"id": "l",
+"label": {
+"ar": "كبير",
+"en": "Large"
+},
+"price": 75,
+"pic": "L_orange",
+"color": [
+0.902,
+0.596,
+0.004
+]
+}
+],
+"pic": "r_orange",
+"color": [
+0.922,
+0.647,
+0.012
+]
+},
+{
+"id": "fresh-juices-orange-carrots",
+"group": "fresh",
+"name": {
+"ar": "برتقال مع الجزر",
+"en": "Orange and carrot"
+},
+"sizes": [
+{
+"id": "m",
+"label": {
+"ar": "وسط",
+"en": "Medium"
+},
+"price": 60,
+"pic": "r_carrot",
+"color": [
+0.98,
+0.471,
+0.008
+]
+},
+{
+"id": "l",
+"label": {
+"ar": "كبير",
+"en": "Large"
+},
+"price": 75,
+"pic": "L_carrot",
+"color": [
+0.965,
+0.545,
+0.008
+]
+}
+],
+"pic": "r_carrot",
+"color": [
+0.98,
+0.471,
+0.008
+]
+},
+{
+"id": "fresh-juices-strawberry",
+"group": "fresh",
+"name": {
+"ar": "فراولة",
+"en": "Strawberry"
+},
+"sizes": [
+{
+"id": "m",
+"label": {
+"ar": "وسط",
+"en": "Medium"
+},
+"price": 55,
+"pic": "r_strawberry",
+"color": [
+0.753,
+0.231,
+0.227
+]
+},
+{
+"id": "l",
+"label": {
+"ar": "كبير",
+"en": "Large"
+},
+"price": 70,
+"pic": "L_strawberry",
+"color": [
+0.71,
+0.247,
+0.251
+]
+}
+],
+"pic": "r_strawberry",
+"color": [
+0.753,
+0.231,
+0.227
+]
+},
+{
+"id": "fresh-juices-kiwi",
+"group": "fresh",
+"name": {
+"ar": "كيوي",
+"en": "Kiwi"
+},
+"sizes": [
+{
+"id": "m",
+"label": {
+"ar": "وسط",
+"en": "Medium"
+},
+"price": 100,
+"pic": "r_kiwi2",
+"color": [
+0.718,
+0.671,
+0.227
+]
+},
+{
+"id": "l",
+"label": {
+"ar": "كبير",
+"en": "Large"
+},
+"price": 130,
+"pic": "L_kiwi",
+"color": [
+0.718,
+0.663,
+0.212
+]
+}
+],
+"pic": "r_kiwi2",
+"color": [
+0.718,
+0.671,
+0.227
+]
+},
+{
+"id": "fresh-juices-red-apple-pure",
+"group": "fresh",
+"name": {
+"ar": "تفاح أحمر",
+"en": "Red apple pure"
+},
+"sizes": [
+{
+"id": "m",
+"label": {
+"ar": "وسط",
+"en": "Medium"
+},
+"price": 90,
+"pic": "r_apple",
+"color": [
+0.847,
+0.235,
+0.09
+]
+},
+{
+"id": "l",
+"label": {
+"ar": "كبير",
+"en": "Large"
+},
+"price": 120,
+"pic": "L_apple",
+"color": [
+0.808,
+0.18,
+0.078
+]
+}
+],
+"pic": "r_apple",
+"color": [
+0.847,
+0.235,
+0.09
+]
+},
+{
+"id": "milk-shake-banana-salted-caramel",
+"group": "shakes",
+"name": {
+"ar": "كراميل مملح مع الموز",
+"en": "Salted caramel banana"
+},
+"sizes": [
+{
+"id": "single",
+"label": {
+"ar": "",
+"en": ""
+},
+"price": 130,
+"pic": "r_shake",
+"color": [
+0.753,
+0.6,
+0.408
+]
+}
+],
+"pic": "r_shake",
+"color": [
+0.753,
+0.6,
+0.408
+]
+},
+{
+"id": "iced-coffee-mocha-coconut-shake",
+"group": "shakes",
+"name": {
+"ar": "موكا جوز هند",
+"en": "Mocha coconut shake"
+},
+"sizes": [
+{
+"id": "price-1",
+"label": {
+"ar": "",
+"en": ""
+},
+"price": 140,
+"pic": "r_mochacoconut",
+"color": [
+0.776,
+0.643,
+0.502
+]
+}
+],
+"pic": "r_mochacoconut",
+"color": [
+0.776,
+0.643,
+0.502
+]
+},
+{
+"id": "natural-smoothie-greek-yogurt-berries",
+"group": "shakes",
+"name": {
+"ar": "زبادي يوناني مع التوت",
+"en": "Greek yogurt and berries"
+},
+"sizes": [
+{
+"id": "single",
+"label": {
+"ar": "",
+"en": ""
+},
+"price": 150,
+"pic": "L_pink",
+"color": [
+0.773,
+0.282,
+0.392
+]
+}
+],
+"pic": "L_pink",
+"color": [
+0.773,
+0.282,
+0.392
+]
+},
+{
+"id": "iced-coffee-iced-caramel-macchiato",
+"group": "coffee",
+"name": {
+"ar": "آيس كراميل ماكياتو",
+"en": "Iced caramel macchiato"
+},
+"sizes": [
+{
+"id": "price-1",
+"label": {
+"ar": "الأصغر",
+"en": "Smaller"
+},
+"price": 120,
+"pic": "r_macchiato",
+"color": [
+0.804,
+0.655,
+0.494
+]
+},
+{
+"id": "price-2",
+"label": {
+"ar": "الأكبر",
+"en": "Bigger"
+},
+"price": 140,
+"pic": "r_macchiato",
+"color": [
+0.804,
+0.655,
+0.494
+]
+}
+],
+"pic": "r_macchiato",
+"color": [
+0.804,
+0.655,
+0.494
+]
+},
+{
+"id": "boba-coffee-iced-latte",
+"group": "coffee",
+"name": {
+"ar": "آيس لاتيه بالبوبا",
+"en": "Iced latte"
+},
+"sizes": [
+{
+"id": "price-1",
+"label": {
+"ar": "",
+"en": ""
+},
+"price": 120,
+"pic": "r_bobacoffee",
+"color": [
+0.706,
+0.471,
+0.302
+]
+}
+],
+"pic": "r_bobacoffee",
+"color": [
+0.706,
+0.471,
+0.302
+]
+},
+{
+"id": "boba-drink-mango-smothie",
+"group": "coffee",
+"name": {
+"ar": "مانجو سموزي",
+"en": "Mango smoothie"
+},
+"sizes": [
+{
+"id": "single",
+"label": {
+"ar": "",
+"en": ""
+},
+"price": 85,
+"pic": "L_mangoboba",
+"color": [
+0.855,
+0.427,
+0.012
+]
+}
+],
+"pic": "L_mangoboba",
+"color": [
+0.855,
+0.427,
+0.012
+]
+},
+{
+"id": "coffee-latte",
+"group": "coffee",
+"name": {
+"ar": "لاتيه",
+"en": "Latte"
+},
+"sizes": [
+{
+"id": "price-1",
+"label": {
+"ar": "الأصغر",
+"en": "Smaller"
+},
+"price": 100,
+"pic": "h_latte",
+"color": [
+0.796,
+0.725,
+0.651
+]
+},
+{
+"id": "price-2",
+"label": {
+"ar": "الأكبر",
+"en": "Bigger"
+},
+"price": 120,
+"pic": "h_latte",
+"color": [
+0.796,
+0.725,
+0.651
+]
+}
+],
+"pic": "h_latte",
+"color": [
+0.796,
+0.725,
+0.651
+]
+},
+{
+"id": "coffee-affogato",
+"group": "gelato",
+"name": {
+"ar": "أفوجاتو",
+"en": "Affogato"
+},
+"sizes": [
+{
+"id": "price-1",
+"label": {
+"ar": "",
+"en": ""
+},
+"price": 90,
+"pic": "g_affogato",
+"color": [
+0.792,
+0.659,
+0.494
+]
+}
+],
+"pic": "g_affogato",
+"color": [
+0.792,
+0.659,
+0.494
+]
+},
+{
+"id": "ramadan-sobia",
+"group": "family",
+"name": {
+"ar": "سوبيا",
+"en": "Sobia"
+},
+"sizes": [
+{
+"id": "850-ml",
+"label": {
+"ar": "850 مل",
+"en": "850 ml"
+},
+"price": 110,
+"pic": "b_sobia",
+"color": [
+0.843,
+0.835,
+0.824
+]
+},
+{
+"id": "1200-ml",
+"label": {
+"ar": "1200 مل",
+"en": "1200 ml"
+},
+"price": 135,
+"pic": "b_sobia",
+"color": [
+0.843,
+0.835,
+0.824
+]
+}
+],
+"pic": "b_sobia",
+"color": [
+0.843,
+0.835,
+0.824
+]
+},
+{
+"id": "ramadan-sobia-strawberry",
+"group": "family",
+"name": {
+"ar": "سوبيا فراولة",
+"en": "Sobia strawberry"
+},
+"sizes": [
+{
+"id": "850-ml",
+"label": {
+"ar": "850 مل",
+"en": "850 ml"
+},
+"price": 110,
+"pic": "b_sobiaberry",
+"color": [
+0.878,
+0.769,
+0.808
+]
+},
+{
+"id": "1200-ml",
+"label": {
+"ar": "1200 مل",
+"en": "1200 ml"
+},
+"price": 135,
+"pic": "b_sobiaberry",
+"color": [
+0.878,
+0.769,
+0.808
+]
+}
+],
+"pic": "b_sobiaberry",
+"color": [
+0.878,
+0.769,
+0.808
+]
+},
+{
+"id": "ramadan-carob",
+"group": "family",
+"name": {
+"ar": "خروب",
+"en": "Carob"
+},
+"sizes": [
+{
+"id": "850-ml",
+"label": {
+"ar": "850 مل",
+"en": "850 ml"
+},
+"price": 75,
+"pic": "b_carob",
+"color": [
+0.467,
+0.29,
+0.204
+]
+},
+{
+"id": "1200-ml",
+"label": {
+"ar": "1200 مل",
+"en": "1200 ml"
+},
+"price": 95,
+"pic": "b_carob",
+"color": [
+0.467,
+0.29,
+0.204
+]
+}
+],
+"pic": "b_carob",
+"color": [
+0.467,
+0.29,
+0.204
+]
+},
+{
+"id": "ramadan-hibiscus",
+"group": "family",
+"name": {
+"ar": "كركدية",
+"en": "Hibiscus"
+},
+"sizes": [
+{
+"id": "850-ml",
+"label": {
+"ar": "850 مل",
+"en": "850 ml"
+},
+"price": 75,
+"pic": "b_hibiscus",
+"color": [
+0.141,
+0.004,
+0.012
+]
+},
+{
+"id": "1200-ml",
+"label": {
+"ar": "1200 مل",
+"en": "1200 ml"
+},
+"price": 95,
+"pic": "b_hibiscus",
+"color": [
+0.141,
+0.004,
+0.012
+]
+}
+],
+"pic": "b_hibiscus",
+"color": [
+0.141,
+0.004,
+0.012
+]
+},
+{
+"id": "ramadan-dates-with-hazelnut",
+"group": "family",
+"name": {
+"ar": "بلح بالبندق",
+"en": "Dates with hazelnut"
+},
+"sizes": [
+{
+"id": "850-ml",
+"label": {
+"ar": "850 مل",
+"en": "850 ml"
+},
+"price": 130,
+"pic": "b_dates",
+"color": [
+0.718,
+0.588,
+0.447
+]
+},
+{
+"id": "1200-ml",
+"label": {
+"ar": "1200 مل",
+"en": "1200 ml"
+},
+"price": 160,
+"pic": "b_dates",
+"color": [
+0.718,
+0.588,
+0.447
+]
+}
+],
+"pic": "b_dates",
+"color": [
+0.718,
+0.588,
+0.447
+]
+},
+{
+"id": "family-juices-martin-blend",
+"group": "family",
+"name": {
+"ar": "مارتن بليند",
+"en": "Martin blend"
+},
+"sizes": [
+{
+"id": "850",
+"label": {
+"ar": "850 مل",
+"en": "850 ml"
+},
+"price": 110,
+"pic": "b_blend",
+"color": [
+0.894,
+0.518,
+0.012
+]
+},
+{
+"id": "1200",
+"label": {
+"ar": "1200 مل",
+"en": "1200 ml"
+},
+"price": 135,
+"pic": "b_blend",
+"color": [
+0.894,
+0.518,
+0.012
+]
+}
+],
+"pic": "b_blend",
+"color": [
+0.894,
+0.518,
+0.012
+]
+},
+{
+"id": "s-hot-chocolate",
+"group": "season",
+"name": {
+"ar": "هوت شوكليت",
+"en": "Hot chocolate"
+},
+"sizes": [],
+"pic": "h_choco",
+"ask": true,
+"color": [
+0.255,
+0.675,
+0.62
+]
+},
+{
+"id": "s-marshmallow",
+"group": "season",
+"name": {
+"ar": "هوت شوكليت مارشميلو",
+"en": "Marshmallow hot chocolate"
+},
+"sizes": [],
+"pic": "h_marsh",
+"ask": true,
+"color": [
+0.227,
+0.659,
+0.58
+]
+},
+{
+"id": "s-choco-berry",
+"group": "season",
+"name": {
+"ar": "فراولة بالشوكولاتة",
+"en": "Strawberry and chocolate"
+},
+"sizes": [],
+"pic": "r_chocoberry",
+"ask": true,
+"color": [
+0.604,
+0.055,
+0.063
+]
+},
+{
+"id": "s-choco-pom",
+"group": "season",
+"name": {
+"ar": "رمان بالشوكولاتة",
+"en": "Pomegranate and chocolate"
+},
+"sizes": [],
+"pic": "r_chocopom",
+"ask": true,
+"color": [
+0.576,
+0.173,
+0.141
+]
+},
+{
+"id": "s-soft-lotus",
+"group": "gelato",
+"name": {
+"ar": "فانيليا لوتس",
+"en": "Vanilla Lotus"
+},
+"sizes": [],
+"pic": "g_softlotus",
+"ask": true,
+"color": [
+0.788,
+0.604,
+0.392
+]
+},
+{
+"id": "s-mango-blast",
+"group": "season",
+"name": {
+"ar": "مانجو بلاست",
+"en": "Mango Blast"
+},
+"sizes": [],
+"pic": "r_blast",
+"ask": true,
+"color": [
+0.914,
+0.565,
+0.016
+]
+}
+],
+"branches": [
+{
+"id": "tanta-saeed",
+"name": {
+"ar": "طنطا، شارع سعيد",
+"en": "Tanta, Said Street"
+},
+"address": {
+"ar": "شارع سعيد أمام مستشفى الأمريكان",
+"en": "Said Street in front of American Hospital"
+}
+},
+{
+"id": "tanta-estad",
+"name": {
+"ar": "طنطا، الإستاد",
+"en": "Tanta, Stadium Street"
+},
+"address": {
+"ar": "شارع الإستاد الرئيسي امام كونتكت كارز",
+"en": "The Stadium Street in front of Contact Cars beside Emaar Tower"
+}
+},
+{
+"id": "tanta-botros",
+"name": {
+"ar": "طنطا، شارع بطرس",
+"en": "Tanta, Boutros Street"
+},
+"address": {
+"ar": "شارع سعيد تقاطع شارع بطرس مع قطيني امام المركز الطبي سعيد",
+"en": "Said St., Boutros St. intersection with Quittini, in front of Said Medical Center"
+}
+},
+{
+"id": "banha",
+"name": {
+"ar": "بنها",
+"en": "Banha"
+},
+"address": {
+"ar": "",
+"en": ""
+}
+}
+],
+"pairs": [
+{
+"when": [
+"fresh"
+],
+"give": "milk-shake-banana-salted-caramel",
+"why": {
+"ar": "واحد فريش وواحد حلو",
+"en": "One fresh, one sweet"
+}
+},
+{
+"when": [
+"shakes"
+],
+"give": "fresh-juices-orange",
+"why": {
+"ar": "برتقال جنب الحلو",
+"en": "Orange beside something sweet"
+}
+},
+{
+"when": [
+"coffee"
+],
+"give": "coffee-affogato",
+"why": {
+"ar": "القهوة على آيس كريم",
+"en": "The same coffee, over ice cream"
+}
+},
+{
+"when": [
+"family"
+],
+"give": "fresh-juices-mango",
+"why": {
+"ar": "كوباية ليك لحد ما توصل البيت",
+"en": "A cup for the way home"
+}
+}
+],
+"parked": [
+{
+"id": "s-mango-passion",
+"group": "gelato",
+"name": {
+"ar": "مانجو باشون فروت",
+"en": "Mango Passionfruit"
+},
+"sizes": [],
+"pic": "g_cone",
+"ask": true
+}
+]
+}

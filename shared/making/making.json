@@ -1,0 +1,957 @@
+{
+ "iced-latte": {
+  "items": [
+   "iced-coffee-iced-caramel-macchiato",
+   "boba-coffee-iced-latte"
+  ],
+  "ar": "آيس لاتيه",
+  "en": "Iced latte",
+  "pack": "iced-latte.pack",
+  "packKB": 1281,
+  "steps": [
+   {
+    "ar": "الإسبريسو من الماكينة",
+    "en": "Espresso from the machine",
+    "film": "iced-latte-1.mp4",
+    "poster": "iced-latte-1.webp",
+    "seconds": 2.6,
+    "frames": 14,
+    "ground": "#30241F",
+    "at": 0.0
+   },
+   {
+    "ar": "التلج",
+    "en": "Ice",
+    "film": "iced-latte-2.mp4",
+    "poster": "iced-latte-2.webp",
+    "seconds": 1.05,
+    "frames": 14,
+    "ground": "#004B77",
+    "at": 0.1687
+   },
+   {
+    "ar": "اللبن",
+    "en": "Milk",
+    "film": "iced-latte-3.mp4",
+    "poster": "iced-latte-3.webp",
+    "seconds": 1.6,
+    "frames": 14,
+    "ground": "#A3A29B",
+    "at": 0.3373
+   },
+   {
+    "ar": "الإسبريسو على اللبن",
+    "en": "Espresso over the milk",
+    "film": "iced-latte-4.mp4",
+    "poster": "iced-latte-4.webp",
+    "seconds": 1.15,
+    "frames": 14,
+    "ground": "#014370",
+    "at": 0.506
+   },
+   {
+    "ar": "بيسيح لوحده",
+    "en": "Left to run down",
+    "film": "iced-latte-5.mp4",
+    "poster": "iced-latte-5.webp",
+    "seconds": 2.35,
+    "frames": 14,
+    "ground": "#B5B3AE",
+    "at": 0.6747
+   },
+   {
+    "ar": "جاهز",
+    "en": "Ready",
+    "film": "iced-latte-6.mp4",
+    "poster": "iced-latte-6.webp",
+    "seconds": 1.85,
+    "frames": 14,
+    "ground": "#191716",
+    "at": 0.8434
+   }
+  ]
+ },
+ "latte": {
+  "items": [
+   "coffee-latte"
+  ],
+  "ar": "لاتيه",
+  "en": "Latte",
+  "pack": "latte.pack",
+  "packKB": 1494,
+  "steps": [
+   {
+    "ar": "البن",
+    "en": "Beans",
+    "film": "latte-1.mp4",
+    "poster": "latte-1.webp",
+    "seconds": 0.8,
+    "frames": 14,
+    "circle": {
+     "what": "hopper ring, then bean pile",
+     "in": {
+      "x": 355,
+      "y": 857,
+      "r": 237,
+      "rx": 235,
+      "ry": 239
+     },
+     "out": {
+      "x": 360,
+      "y": 872,
+      "r": 326,
+      "rx": 340,
+      "ry": 312
+     },
+     "partial": false
+    },
+    "ground": "#75594A",
+    "at": 0.0
+   },
+   {
+    "ar": "الطحن",
+    "en": "Ground to order",
+    "film": "latte-2.mp4",
+    "poster": "latte-2.webp",
+    "seconds": 1.15,
+    "frames": 14,
+    "circle": {
+     "what": "grounds in the basket",
+     "in": {
+      "x": 362,
+      "y": 700,
+      "r": 128,
+      "rx": 142,
+      "ry": 113
+     },
+     "out": {
+      "x": 350,
+      "y": 700,
+      "r": 122,
+      "rx": 140,
+      "ry": 104
+     },
+     "partial": false
+    },
+    "ground": "#0A171B",
+    "at": 0.1687
+   },
+   {
+    "ar": "الإسبريسو",
+    "en": "Espresso",
+    "film": "latte-3.mp4",
+    "poster": "latte-3.webp",
+    "seconds": 0.85,
+    "frames": 14,
+    "circle": {
+     "what": "crema face",
+     "in": {
+      "x": 413,
+      "y": 360,
+      "r": 168,
+      "rx": 235,
+      "ry": 100
+     },
+     "out": {
+      "x": 410,
+      "y": 332,
+      "r": 186,
+      "rx": 260,
+      "ry": 112
+     },
+     "partial": false
+    },
+    "ground": "#B08357",
+    "at": 0.3373
+   },
+   {
+    "ar": "تبخير اللبن",
+    "en": "Steamed milk",
+    "film": "latte-4.mp4",
+    "poster": "latte-4.webp",
+    "seconds": 2.2,
+    "frames": 14,
+    "circle": {
+     "what": "jug rim",
+     "in": {
+      "x": 384,
+      "y": 1094,
+      "r": 116,
+      "rx": 116,
+      "ry": 116
+     },
+     "out": {
+      "x": 353,
+      "y": 800,
+      "r": 157,
+      "rx": 157,
+      "ry": 157
+     },
+     "partial": false
+    },
+    "ground": "#E3E3DF",
+    "at": 0.506
+   },
+   {
+    "ar": "الرسمة",
+    "en": "The pour",
+    "film": "latte-5.mp4",
+    "poster": "latte-5.webp",
+    "seconds": 1.3,
+    "frames": 14,
+    "circle": {
+     "what": "cup rim",
+     "in": {
+      "x": 470,
+      "y": 844,
+      "r": 432,
+      "rx": 480,
+      "ry": 384
+     },
+     "out": {
+      "x": 420,
+      "y": 757,
+      "r": 424,
+      "rx": 435,
+      "ry": 413
+     },
+     "partial": true
+    },
+    "ground": "#16120D",
+    "at": 0.6747
+   },
+   {
+    "ar": "جاهز",
+    "en": "Ready",
+    "film": "latte-6.mp4",
+    "poster": "latte-6.webp",
+    "seconds": 0.65,
+    "frames": 14,
+    "ground": "#060606",
+    "at": 0.8434
+   }
+  ]
+ },
+ "shake": {
+  "items": [
+   "iced-coffee-mocha-coconut-shake",
+   "milk-shake-banana-salted-caramel"
+  ],
+  "ar": "ميلك شيك",
+  "en": "Milkshake",
+  "pack": "shake.pack",
+  "packKB": 1838,
+  "steps": [
+   {
+    "ar": "الجيلاتو",
+    "en": "Gelato",
+    "film": "shake-1.mp4",
+    "poster": "shake-1.webp",
+    "seconds": 2.1,
+    "frames": 14,
+    "ground": "#AB9886",
+    "at": 0.0
+   },
+   {
+    "ar": "في الخلاط",
+    "en": "Into the blender",
+    "film": "shake-2.mp4",
+    "poster": "shake-2.webp",
+    "seconds": 0.95,
+    "frames": 14,
+    "ground": "#2E2B2B",
+    "at": 0.1687
+   },
+   {
+    "ar": "الشيك تقيل في الكوباية",
+    "en": "Thick, into the cup",
+    "film": "shake-3.mp4",
+    "poster": "shake-3.webp",
+    "seconds": 1.1,
+    "frames": 14,
+    "ground": "#62625F",
+    "at": 0.3373
+   },
+   {
+    "ar": "لحد فوق",
+    "en": "To the top",
+    "film": "shake-4.mp4",
+    "poster": "shake-4.webp",
+    "seconds": 1.75,
+    "frames": 14,
+    "ground": "#AE9978",
+    "at": 0.506
+   },
+   {
+    "ar": "كريمة وشوكولاتة",
+    "en": "Cream and chocolate",
+    "film": "shake-5.mp4",
+    "poster": "shake-5.webp",
+    "seconds": 1.9,
+    "frames": 14,
+    "ground": "#5D5750",
+    "at": 0.6747
+   },
+   {
+    "ar": "رشة شوكولاتة",
+    "en": "Chocolate shavings",
+    "film": "shake-6.mp4",
+    "poster": "shake-6.webp",
+    "seconds": 1.85,
+    "frames": 14,
+    "ground": "#AFA190",
+    "at": 0.8434
+   }
+  ]
+ },
+ "choco-pomegranate": {
+  "items": [
+   "s-choco-pom"
+  ],
+  "ar": "رمان بالشوكولاتة",
+  "en": "Pomegranate and chocolate",
+  "pack": "choco-pomegranate.pack",
+  "packKB": 1515,
+  "steps": [
+   {
+    "ar": "الرمان",
+    "en": "Pomegranate",
+    "film": "choco-pomegranate-1.mp4",
+    "poster": "choco-pomegranate-1.webp",
+    "seconds": 0.9,
+    "frames": 14,
+    "ground": "#A6A9A8",
+    "at": 0.0
+   },
+   {
+    "ar": "الشوكولاتة",
+    "en": "Chocolate",
+    "film": "choco-pomegranate-2.mp4",
+    "poster": "choco-pomegranate-2.webp",
+    "seconds": 0.95,
+    "frames": 14,
+    "ground": "#12141D",
+    "at": 0.2029
+   },
+   {
+    "ar": "رمان تاني",
+    "en": "More pomegranate",
+    "film": "choco-pomegranate-3.mp4",
+    "poster": "choco-pomegranate-3.webp",
+    "seconds": 0.95,
+    "frames": 14,
+    "ground": "#C1B2B0",
+    "at": 0.4058
+   },
+   {
+    "ar": "آخر طبقة",
+    "en": "The last layer",
+    "film": "choco-pomegranate-4.mp4",
+    "poster": "choco-pomegranate-4.webp",
+    "seconds": 1.2,
+    "frames": 14,
+    "ground": "#776766",
+    "at": 0.6087
+   },
+   {
+    "ar": "أول معلقة",
+    "en": "First spoon",
+    "film": "choco-pomegranate-5.mp4",
+    "poster": "choco-pomegranate-5.webp",
+    "seconds": 0.8,
+    "frames": 14,
+    "ground": "#A9473F",
+    "at": 0.8116
+   }
+  ]
+ },
+ "choco-strawberry": {
+  "items": [
+   "s-choco-berry"
+  ],
+  "ar": "فراولة بالشوكولاتة",
+  "en": "Strawberry and chocolate",
+  "pack": "choco-strawberry.pack",
+  "packKB": 1306,
+  "steps": [
+   {
+    "ar": "الفراولة",
+    "en": "Strawberries",
+    "film": "choco-strawberry-1.mp4",
+    "poster": "choco-strawberry-1.webp",
+    "seconds": 1.05,
+    "frames": 14,
+    "ground": "#9D9890",
+    "at": 0.0
+   },
+   {
+    "ar": "الشوكولاتة",
+    "en": "Chocolate",
+    "film": "choco-strawberry-2.mp4",
+    "poster": "choco-strawberry-2.webp",
+    "seconds": 1.25,
+    "frames": 14,
+    "ground": "#362318",
+    "at": 0.2029
+   },
+   {
+    "ar": "فراولة تاني",
+    "en": "More strawberries",
+    "film": "choco-strawberry-3.mp4",
+    "poster": "choco-strawberry-3.webp",
+    "seconds": 0.55,
+    "frames": 14,
+    "ground": "#CAA488",
+    "at": 0.4058
+   },
+   {
+    "ar": "الشوكولاتة لحد فوق",
+    "en": "Chocolate to the top",
+    "film": "choco-strawberry-4.mp4",
+    "poster": "choco-strawberry-4.webp",
+    "seconds": 1.1,
+    "frames": 14,
+    "ground": "#300B0D",
+    "at": 0.6087
+   },
+   {
+    "ar": "أول قطعة",
+    "en": "First bite",
+    "film": "choco-strawberry-5.mp4",
+    "poster": "choco-strawberry-5.webp",
+    "seconds": 1.85,
+    "frames": 14,
+    "ground": "#CB9E82",
+    "at": 0.8116
+   }
+  ]
+ },
+ "hot-chocolate": {
+  "items": [
+   "s-hot-chocolate"
+  ],
+  "ar": "هوت شوكليت",
+  "en": "Hot chocolate",
+  "pack": "hot-chocolate.pack",
+  "packKB": 895,
+  "steps": [
+   {
+    "ar": "من الماكينة",
+    "en": "From the machine",
+    "film": "hot-chocolate-1.mp4",
+    "poster": "hot-chocolate-1.webp",
+    "seconds": 1.45,
+    "frames": 14,
+    "ground": "#0C0806",
+    "at": 0.0
+   },
+   {
+    "ar": "في الكوباية",
+    "en": "Into the cup",
+    "film": "hot-chocolate-2.mp4",
+    "poster": "hot-chocolate-2.webp",
+    "seconds": 1.1,
+    "frames": 14,
+    "ground": "#A0AC98",
+    "at": 0.2545
+   },
+   {
+    "ar": "الكريمة",
+    "en": "Cream",
+    "film": "hot-chocolate-3.mp4",
+    "poster": "hot-chocolate-3.webp",
+    "seconds": 1.6,
+    "frames": 14,
+    "ground": "#528B89",
+    "at": 0.5091
+   },
+   {
+    "ar": "رشة شوكولاتة",
+    "en": "Chocolate shavings",
+    "film": "hot-chocolate-4.mp4",
+    "poster": "hot-chocolate-4.webp",
+    "seconds": 1.05,
+    "frames": 14,
+    "ground": "#576161",
+    "at": 0.7636
+   }
+  ]
+ },
+ "marshmallow": {
+  "items": [
+   "s-marshmallow"
+  ],
+  "ar": "هوت شوكليت مارشميلو",
+  "en": "Marshmallow hot chocolate",
+  "pack": "marshmallow.pack",
+  "packKB": 792,
+  "steps": [
+   {
+    "ar": "من الماكينة",
+    "en": "From the machine",
+    "film": "marshmallow-1.mp4",
+    "poster": "marshmallow-1.webp",
+    "seconds": 1.45,
+    "frames": 14,
+    "ground": "#0C0806",
+    "at": 0.0
+   },
+   {
+    "ar": "في الكوباية",
+    "en": "Into the cup",
+    "film": "marshmallow-2.mp4",
+    "poster": "marshmallow-2.webp",
+    "seconds": 1.1,
+    "frames": 14,
+    "ground": "#A0AC98",
+    "at": 0.2545
+   },
+   {
+    "ar": "المارشميلو",
+    "en": "Marshmallows",
+    "film": "marshmallow-3.mp4",
+    "poster": "marshmallow-3.webp",
+    "seconds": 1.2,
+    "frames": 14,
+    "ground": "#A5B5A7",
+    "at": 0.5091
+   },
+   {
+    "ar": "بتتحمّص",
+    "en": "Toasted",
+    "film": "marshmallow-4.mp4",
+    "poster": "marshmallow-4.webp",
+    "seconds": 0.7,
+    "frames": 14,
+    "circle": {
+     "what": "cup rim",
+     "in": {
+      "x": 387,
+      "y": 727,
+      "r": 258,
+      "rx": 258,
+      "ry": 259
+     },
+     "out": {
+      "x": 393,
+      "y": 736,
+      "r": 258,
+      "rx": 258,
+      "ry": 258
+     },
+     "partial": false
+    },
+    "ground": "#1A2527",
+    "at": 0.7636
+   }
+  ]
+ },
+ "affogato": {
+  "items": [
+   "coffee-affogato"
+  ],
+  "ar": "أفوجاتو",
+  "en": "Affogato",
+  "pack": "affogato.pack",
+  "packKB": 1028,
+  "steps": [
+   {
+    "ar": "الآيس كريم",
+    "en": "Soft serve",
+    "film": "affogato-1.mp4",
+    "poster": "affogato-1.webp",
+    "seconds": 2.2,
+    "frames": 14,
+    "ground": "#0D0E10",
+    "at": 0.0
+   },
+   {
+    "ar": "الإسبريسو",
+    "en": "Espresso",
+    "film": "affogato-2.mp4",
+    "poster": "affogato-2.webp",
+    "seconds": 1.15,
+    "frames": 14,
+    "ground": "#0E1213",
+    "at": 0.3415
+   },
+   {
+    "ar": "القهوة عليه وهي سخنة",
+    "en": "Poured over it hot",
+    "film": "affogato-3.mp4",
+    "poster": "affogato-3.webp",
+    "seconds": 1.5,
+    "frames": 14,
+    "ground": "#4B3632",
+    "at": 0.6829
+   }
+  ]
+ },
+ "mango-blast": {
+  "items": [
+   "s-mango-blast"
+  ],
+  "ar": "مانجو بلاست",
+  "en": "Mango Blast",
+  "pack": "mango-blast.pack",
+  "packKB": 1679,
+  "steps": [
+   {
+    "ar": "مانجو",
+    "en": "Mango",
+    "film": "mango-blast-1.mp4",
+    "poster": "mango-blast-1.webp",
+    "seconds": 0.95,
+    "frames": 14,
+    "ground": "#999686",
+    "at": 0.0
+   },
+   {
+    "ar": "بتتضرب",
+    "en": "Blended",
+    "film": "mango-blast-2.mp4",
+    "poster": "mango-blast-2.webp",
+    "seconds": 1.25,
+    "frames": 14,
+    "ground": "#AF4D06",
+    "at": 0.1687
+   },
+   {
+    "ar": "أول طبقة",
+    "en": "The first layer",
+    "film": "mango-blast-3.mp4",
+    "poster": "mango-blast-3.webp",
+    "seconds": 1.3,
+    "frames": 14,
+    "ground": "#BE9C64",
+    "at": 0.3373
+   },
+   {
+    "ar": "الطبقة التانية",
+    "en": "The second layer",
+    "film": "mango-blast-4.mp4",
+    "poster": "mango-blast-4.webp",
+    "seconds": 0.7,
+    "frames": 14,
+    "ground": "#C28735",
+    "at": 0.506
+   },
+   {
+    "ar": "مكعبات مانجو",
+    "en": "Mango cubes",
+    "film": "mango-blast-5.mp4",
+    "poster": "mango-blast-5.webp",
+    "seconds": 2.0,
+    "frames": 14,
+    "ground": "#D3A258",
+    "at": 0.6747
+   },
+   {
+    "ar": "أول معلقة",
+    "en": "First spoon",
+    "film": "mango-blast-6.mp4",
+    "poster": "mango-blast-6.webp",
+    "seconds": 1.35,
+    "frames": 14,
+    "ground": "#BE8137",
+    "at": 0.8434
+   }
+  ]
+ },
+ "orange": {
+  "items": [
+   "fresh-juices-orange"
+  ],
+  "ar": "برتقال",
+  "en": "Orange",
+  "pack": "orange.pack",
+  "packKB": 738,
+  "steps": [
+   {
+    "ar": "البرتقال",
+    "en": "Oranges",
+    "film": "orange-1.mp4",
+    "poster": "orange-1.webp",
+    "seconds": 1.3,
+    "frames": 14,
+    "ground": "#BC1B06",
+    "at": 0.0
+   },
+   {
+    "ar": "في العصّارة",
+    "en": "Into the press",
+    "film": "orange-2.mp4",
+    "poster": "orange-2.webp",
+    "seconds": 2.25,
+    "frames": 14,
+    "ground": "#AC3637",
+    "at": 0.3415
+   },
+   {
+    "ar": "في الكوباية",
+    "en": "Into the cup",
+    "film": "orange-3.mp4",
+    "poster": "orange-3.webp",
+    "seconds": 1.4,
+    "frames": 14,
+    "ground": "#7D3513",
+    "at": 0.6829
+   }
+  ]
+ },
+ "mango": {
+  "items": [
+   "fresh-juices-mango"
+  ],
+  "ar": "مانجو",
+  "en": "Mango",
+  "pack": "mango.pack",
+  "packKB": 776,
+  "steps": [
+   {
+    "ar": "مانجو",
+    "en": "Mango",
+    "film": "mango-1.mp4",
+    "poster": "mango-1.webp",
+    "seconds": 0.95,
+    "frames": 14,
+    "ground": "#999686",
+    "at": 0.0
+   },
+   {
+    "ar": "بتتضرب",
+    "en": "Blended",
+    "film": "mango-2.mp4",
+    "poster": "mango-2.webp",
+    "seconds": 0.95,
+    "frames": 14,
+    "ground": "#D48A06",
+    "at": 0.3415
+   },
+   {
+    "ar": "في الكوباية",
+    "en": "Into the cup",
+    "film": "mango-3.mp4",
+    "poster": "mango-3.webp",
+    "seconds": 0.7,
+    "frames": 14,
+    "ground": "#4E4944",
+    "at": 0.6829
+   }
+  ]
+ },
+ "strawberry": {
+  "items": [
+   "fresh-juices-strawberry"
+  ],
+  "ar": "فراولة",
+  "en": "Strawberry",
+  "pack": "strawberry.pack",
+  "packKB": 219,
+  "steps": [
+   {
+    "ar": "في الكوباية",
+    "en": "Into the cup",
+    "film": "strawberry-1.mp4",
+    "poster": "strawberry-1.webp",
+    "seconds": 0.75,
+    "frames": 14,
+    "ground": "#D7DAD3",
+    "at": 0.0
+   }
+  ]
+ },
+ "kiwi": {
+  "items": [
+   "fresh-juices-kiwi"
+  ],
+  "ar": "كيوي",
+  "en": "Kiwi",
+  "pack": "kiwi.pack",
+  "packKB": 317,
+  "steps": [
+   {
+    "ar": "كيوي وتلج",
+    "en": "Kiwi and ice",
+    "film": "kiwi-1.mp4",
+    "poster": "kiwi-1.webp",
+    "seconds": 2.05,
+    "frames": 14,
+    "ground": "#696327",
+    "at": 0.0
+   }
+  ]
+ },
+ "apple": {
+  "items": [
+   "fresh-juices-red-apple-pure"
+  ],
+  "ar": "تفاح أحمر",
+  "en": "Red apple",
+  "pack": "apple.pack",
+  "packKB": 256,
+  "steps": [
+   {
+    "ar": "من العصّارة",
+    "en": "From the juicer",
+    "film": "apple-1.mp4",
+    "poster": "apple-1.webp",
+    "seconds": 2.5,
+    "frames": 14,
+    "ground": "#8C7965",
+    "at": 0.0
+   }
+  ]
+ },
+ "mango-boba": {
+  "items": [
+   "boba-drink-mango-smothie"
+  ],
+  "ar": "مانجو سموزي بالبوبا",
+  "en": "Mango smoothie with boba",
+  "pack": "mango-boba.pack",
+  "packKB": 736,
+  "steps": [
+   {
+    "ar": "المانجو على البوبا",
+    "en": "Mango over the boba",
+    "film": "mango-boba-1.mp4",
+    "poster": "mango-boba-1.webp",
+    "seconds": 1.35,
+    "frames": 14,
+    "ground": "#D3C494",
+    "at": 0.0
+   },
+   {
+    "ar": "جاهز",
+    "en": "Ready",
+    "film": "mango-boba-2.mp4",
+    "poster": "mango-boba-2.webp",
+    "seconds": 2.75,
+    "frames": 14,
+    "ground": "#5B85B8",
+    "at": 0.5185
+   }
+  ]
+ },
+ "soft-serve": {
+  "items": [
+   "s-soft-lotus"
+  ],
+  "ar": "سوفت سيرف",
+  "en": "Soft serve",
+  "pack": "soft-serve.pack",
+  "packKB": 813,
+  "steps": [
+   {
+    "ar": "من الماكينة",
+    "en": "From the machine",
+    "film": "soft-serve-1.mp4",
+    "poster": "soft-serve-1.webp",
+    "seconds": 1.1,
+    "frames": 14,
+    "ground": "#0F0F0F",
+    "at": 0.0
+   },
+   {
+    "ar": "اللفة",
+    "en": "The twist",
+    "film": "soft-serve-2.mp4",
+    "poster": "soft-serve-2.webp",
+    "seconds": 1.9,
+    "frames": 14,
+    "ground": "#101013",
+    "at": 0.5185
+   }
+  ]
+ },
+ "place": {
+  "items": [],
+  "ar": "مارتن",
+  "en": "Martin",
+  "pack": "place.pack",
+  "packKB": 2743,
+  "steps": [
+   {
+    "ar": "الصبح على البار",
+    "en": "Morning on the bar",
+    "film": "place-1.mp4",
+    "poster": "place-1.webp",
+    "seconds": 4.9,
+    "frames": 14,
+    "ground": "#272521",
+    "at": 0.0
+   },
+   {
+    "ar": "الكاونتر",
+    "en": "The counter",
+    "film": "place-2.mp4",
+    "poster": "place-2.webp",
+    "seconds": 1.0,
+    "frames": 14,
+    "ground": "#725E4A",
+    "at": 0.1261
+   },
+   {
+    "ar": "الجيلاتو",
+    "en": "The gelato",
+    "film": "place-3.mp4",
+    "poster": "place-3.webp",
+    "seconds": 2.3,
+    "frames": 14,
+    "ground": "#896E5E",
+    "at": 0.2523
+   },
+   {
+    "ar": "المغرب",
+    "en": "Sunset",
+    "film": "place-4.mp4",
+    "poster": "place-4.webp",
+    "seconds": 2.7,
+    "frames": 14,
+    "ground": "#0A0B0D",
+    "at": 0.3784
+   },
+   {
+    "ar": "بالليل",
+    "en": "At night",
+    "film": "place-5.mp4",
+    "poster": "place-5.webp",
+    "seconds": 1.05,
+    "frames": 14,
+    "ground": "#1B1917",
+    "at": 0.5045
+   },
+   {
+    "ar": "الواجهة",
+    "en": "The front",
+    "film": "place-6.mp4",
+    "poster": "place-6.webp",
+    "seconds": 1.15,
+    "frames": 14,
+    "ground": "#573D24",
+    "at": 0.6306
+   },
+   {
+    "ar": "من الشارع",
+    "en": "From the street",
+    "film": "place-7.mp4",
+    "poster": "place-7.webp",
+    "seconds": 4.1,
+    "frames": 14,
+    "ground": "#5E563F",
+    "at": 0.7568
+   },
+   {
+    "ar": "العلامة",
+    "en": "The sign",
+    "film": "place-8.mp4",
+    "poster": "place-8.webp",
+    "seconds": 0.95,
+    "frames": 14,
+    "ground": "#624525",
+    "at": 0.8829
+   }
+  ]
+ }
+}
