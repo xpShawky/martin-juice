@@ -4,7 +4,7 @@ const ALL = [
   ['The Round', 'طلب الكل على صف واحد، وكل كوباية عليها اسم صاحبها.', 'The whole order in one line, each cup with its name.'],
   ['Arc', 'مارتن كله على قوس من نور.', 'All of Martin on one arc of light.'],
   ['Letters', 'اسم المشروب أكبر حاجة في الشارع.', 'The name of the drink, as large as a building.'],
-  ['After Dark', 'النور في إيدك، والعصير بينوّر.', 'You hold the light, and the juice glows.'],
+  ['After Dark', 'كوبايات مارتن على أسود سادة.', 'Martin\'s cups on plain black.'],
   ['Made for You', 'شوفها وهي بتتعمل، زي ما بتتعمل بجد.', 'See it made, the way it is really made.'],
   ['Fruit, up close', 'قرّب من الفاكهة لحد ما تملا الشاشة.', 'Come closer until the fruit fills the screen.'],
   ['The Thread', 'خيط واحد طالع من الكوباية، وكل حاجة بتسلّم اللي بعدها.', 'One line leaves the cup, and each thing hands it on.'],
@@ -15,10 +15,11 @@ const ALL = [
   ['Watch and Order', 'اتفرج عليها بتتعمل، واطلبها من جوه الفيديو.', 'Watch it being made and order from inside the film.'],
   ['Rooms', 'لكل مشروب أوضة ولون ونور.', 'One drink, one room, one light.'],
   ['Global', 'مارتن براند عالمي: هادي، مرتب، وسريع.', 'Martin as a global brand: calm, ordered, quick.'],
+  ['One Day', 'اليوم كله عند مارتن. الشمس بتلف مع صباعك، وفي ديسمبر الدنيا بتبقى تلج.', 'All day at Martin. The sun goes round with your finger, and in December it lies under snow.'],
 ];
 let en = false; try { en = JSON.parse(localStorage.getItem('mj.lang') || '"ar"') === 'en'; } catch {}
-const have = ALL.map((x, k) => [4, 6, 7, 9, 13, 16].includes(k + 1));
-const OUT = [], has = ALL.map((x, k) => ({ x, n: k + 1 })).filter((d, k) => have[k]), stay = has.filter((d) => !OUT.includes(d.n)), gone = has.filter((d) => OUT.includes(d.n));
+const have = ALL.map((x, k) => [4, 6, 7, 9, 13, 16, 17].includes(k + 1));
+const OUT = [], has = ALL.map((x, k) => ({ x, n: k + 1 })).filter((d, k) => have[k]), stay = has.filter((d) => !OUT.includes(d.n)).sort((a, b) => (b.n === 17) - (a.n === 17) || a.n - b.n), gone = has.filter((d) => OUT.includes(d.n));
 const $ = (s) => document.querySelector(s), nums = (l) => l.map((d) => d.n).join(' · ');
 const card = ({ x: [name, ar, e], n }, k) => `<a href="${n}/"><span class="pics"><img class="desk" src="${n}/desk.webp" alt="" width="1440" height="900" loading="${k < 2 ? 'eager' : 'lazy'}"><img class="phone" src="${n}/phone.webp" alt="" width="390" height="844" loading="${k < 2 ? 'eager' : 'lazy'}"></span><h2 lang="en" dir="ltr"><i>${n}</i>${name}</h2><p>${en ? e : ar}</p></a>`;
 const draw = () => {
