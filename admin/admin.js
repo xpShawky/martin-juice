@@ -38,7 +38,7 @@ function frame(html, withView) {
   const top = NAV.some((n) => n[0] === page()) ? page() : 'more';
   app.innerHTML = `<div class="shell ${withView ? 'withview' : ''}"><header class="top"><img src="../img/lockup.svg" alt="مارتن جوس"><span class="state">${S.dirty ? 'فيه مسودة' : 'كله منشور'}</span></header>
     <nav class="nav" aria-label="الأقسام">${NAV.map(([k, n]) => `<a href="#/${k}" ${top === k ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>${n}${k === 'orders' ? '<span class="n" hidden></span>' : ''}</a>`).join('')}</nav>
-    <main>${html}</main>${withView ? `<aside class="view"><p>الموقع زي ما الزبون شايفه دلوقتي</p><iframe src="${SITE}#/menu" title="شكل الموقع"></iframe></aside>` : ''}</div>${DEMO ? '<p class="demo">نسخة تجربة: كل حاجة هنا محفوظة على جهازك بس، وبتظهر في المواقع السبعة من نفس المتصفح.</p>' : ''}`;
+    <main>${html}</main>${withView ? `<aside class="view"><p>الموقع زي ما الزبون شايفه دلوقتي</p><iframe src="${SITE}#/menu" title="شكل الموقع"></iframe></aside>` : ''}</div>${DEMO ? '<p class="demo">نسخة تجربة: التغييرات على جهازك إنت بس<i>، وبتظهر في المواقع السبعة من نفس المتصفح</i>.</p>' : ''}`;
   badge(); bar();
 }
 function badge() {
