@@ -1,7 +1,10 @@
-/* Nunito[wght] with Zain-ExtraBold for names and headlines; Nunito[wght] with Zain-Regular for text. All SIL Open Font License. */
-@font-face{font-family:Big;src:url(nunito-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2026,U+20AC,U+2122,U+2190-2193,U+2212}
-@font-face{font-family:Big;src:url(zainextrabold-arabic.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:Text;src:url(nunito-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2026,U+20AC,U+2122,U+2190-2193,U+2212}
-@font-face{font-family:Text;src:url(zainregular-arabic.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:Brush;src:url(caveatbrushregular-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2026,U+20AC,U+2122,U+2190-2193,U+2212}
-:root{--big:Big,sans-serif;--text:Text,sans-serif;--brush:Brush,cursive}
+/* Site 13: Nunito cut at two weights (560 and 800) with Zain, Regular and ExtraBold. SIL Open Font License. Zain is drawn small in its square: 114 percent brings it to
+   the height of the Nunito beside it. The two scripts of one weight must name the same weights, or the browser takes only one of them. */
+@font-face{font-family:Big;src:url(nunito-latin-560.woff2) format("woff2");font-weight:100 650;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2026,U+20AC,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:Big;src:url(zainextrabold-arabic.woff2) format("woff2");size-adjust:114%;font-weight:100 650;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Big;src:url(nunito-latin-800.woff2) format("woff2");font-weight:651 900;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2026,U+20AC,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:Big;src:url(zainextrabold-arabic.woff2) format("woff2");size-adjust:114%;font-weight:651 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Text;src:url(nunito-latin-560.woff2) format("woff2");font-weight:100 650;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2026,U+20AC,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:Text;src:url(zainregular-arabic.woff2) format("woff2");size-adjust:114%;font-weight:100 650;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Text;src:url(nunito-latin-800.woff2) format("woff2");font-weight:651 900;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2026,U+20AC,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:Text;src:url(zainextrabold-arabic.woff2) format("woff2");size-adjust:114%;font-weight:651 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}

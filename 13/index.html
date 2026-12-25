@@ -3,37 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Martin Juice</title><meta property="og:title" content="Martin Juice"><meta property="og:image" content="https://xpshawky.github.io/martin-juice/13/link.jpg"><meta name="robots" content="noindex">
-<meta name="description" content="Juice, coffee and gelato in Tanta and Banha. Order here, pick up at the branch.">
+<title>مارتن جوس: عصير فريش وقهوة وجيلاتو</title><meta property="og:title" content="Martin Juice"><meta property="og:image" content="https://xpshawky.github.io/martin-juice/13/link.jpg"><meta name="robots" content="noindex">
+<meta name="description" content="عصير فريش وقهوة وجيلاتو. اطلب أونلاين واستلم من أقرب فرع في طنطا وبنها، أو نوصّلك.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="./assets/img/icon.png" type="image/png">
 <link rel="preload" href="./fonts/zainextrabold-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./fonts/zainregular-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="./fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/nunito-latin-560.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/nunito-latin-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../shared/img/r_mango-640.webp" as="image" fetchpriority="high">
 <link rel="stylesheet" href="./fonts/fonts.css">
+<link rel="stylesheet" href="../shared/counter/counter.css">
 <link rel="stylesheet" href="./assets/site.css">
 <link rel="preload" href="../shared/catalog.json" as="fetch" crossorigin>
+<link rel="preload" href="../shared/more.json" as="fetch" crossorigin>
 <link rel="modulepreload" href="../shared/shop.js">
-<link rel="modulepreload" href="./assets/main.js">
-<link rel="modulepreload" href="../shared/ui/route.js">
-<link rel="modulepreload" href="../shared/ui/swap.js">
-<link rel="modulepreload" href="../shared/ui/opening.js">
-<link rel="modulepreload" href="./assets/parts.js">
+<link rel="modulepreload" href="../shared/counter/counter.js">
+<link rel="modulepreload" href="../shared/counter/parts.js">
+<link rel="modulepreload" href="../shared/counter/words.js">
+<link rel="modulepreload" href="../shared/counter/find.js">
+<link rel="modulepreload" href="../shared/counter/cart.js">
 <link rel="modulepreload" href="./assets/words.js">
 <link rel="modulepreload" href="./assets/home.js">
-<link rel="modulepreload" href="./assets/pages.js">
-<link rel="modulepreload" href="./assets/menu.js">
-<link rel="modulepreload" href="./assets/order.js">
-<script type="module" src="./assets/main.js"></script>
 </head>
 <body>
-<a class="skip" href="#view" id="skip"></a>
+<a class="skip" href="#page"></a>
 <header id="head"></header>
-<main id="view" tabindex="-1"></main>
-<div id="bar" hidden></div>
-<dialog id="sheet"></dialog>
-<div id="open" hidden aria-hidden="true"><div class="open-word"><i></i></div></div>
-<p id="say" class="vh" role="status" aria-live="polite"></p>
+<main id="page" tabindex="-1"></main>
+<footer id="foot"></footer>
+<nav id="tab"></nav>
+<script type="module" src="./assets/site.js"></script>
 <script type="module" src="../trial.js"></script>
 </body>
 </html>

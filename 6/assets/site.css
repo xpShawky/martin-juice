@@ -1,0 +1,52 @@
+/* Site 6, After Dark: the drinks in full light on plain black. White letters, yellow only on what you press, every other colour comes out of a cup. */
+:root{
+  --ct-bg:#000;--ct-ink:#fff;--ct-mute:#c6c0ba;--ct-line:rgb(255 255 255/.25);--ct-panel:#171513;--ct-field:#141210;--ct-act:#ffda2a;--ct-act-ink:#171100;--ct-sel:#fff;--ct-sel-ink:#141005;--ct-soft:rgb(255 255 255/.13);--ct-ok:#8fe0a6;--ct-bad:#ff9f92;--ct-r:16px;--ct-foot:#0c0b0a;--ct-toast:#fff;--ct-w:800;
+  --ct-tile:radial-gradient(46% 5% at 50% 91.500%,rgb(255 238 218/.42),transparent),radial-gradient(64% 60% at 50% 50%,#5d534a 0,#39322c 42%,#191613 78%,#0f0d0c 100%)}
+html{color-scheme:dark}html[lang=en]{--ct-w:900}
+.ct-toast{color:var(--ct-act-ink)}.ct-toast :is(a,button){color:#7a2166}.ct-view [aria-pressed=true]{background:var(--ct-sel);color:var(--ct-sel-ink)}
+.ct-head.over{background:linear-gradient(rgb(0 0 0/.8),transparent)}
+
+/* ---------- the first screen ---------- */
+.dark{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;min-height:calc(100svh - 64px - var(--ct-safe));padding:calc(var(--ct-head) + 8px) 0 20px}
+.say{position:relative;z-index:2;display:grid;justify-items:center;text-align:center;padding:0 var(--ct-g)}.say h1{font:var(--ct-w) clamp(24px,7.200vw,42px)/1.350 var(--ct-big);text-wrap:balance}.say p{font-size:15.500px;line-height:1.500;color:#ddd8d3;text-wrap:balance}.say .ct-cta{margin-top:12px}.say .ct-btn{min-width:190px}
+.stand{position:relative;flex:1 1 auto;display:flex;flex-direction:column;min-width:0}
+.cups{position:relative;z-index:1;isolation:isolate;flex:1 1 auto;min-height:226px;margin-top:8px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline-offset:-6px}.cups:active{cursor:grabbing}
+.cup{position:absolute;left:50%;bottom:var(--foot);height:calc(var(--F)/var(--h));aspect-ratio:11/15;margin-left:calc(var(--F)/var(--h)*-.36667);transform-origin:50% 100%;will-change:transform,opacity}
+.cup img{position:absolute;pointer-events:none;max-width:none}.cup .l{inset:0;width:100%;height:100%;object-fit:contain}.cup .r{left:0;top:99.700%;width:100%;height:auto}
+.lamp{position:absolute;z-index:-1;pointer-events:none;inset-inline:0;top:var(--ct-head);height:72%;background:radial-gradient(48% 50% at 50% 56%,rgb(255 233 208/.19),rgb(255 233 208/.07) 55%,transparent)}
+.dark :is(.cup .l,.cup .r,.lamp){opacity:0;transition:opacity .8s}.dark.up :is(.cup .l,.cup .r,.lamp){opacity:1}.dark.up .late :is(.l,.r){transition-delay:.35s}
+.front{position:relative;z-index:2;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;align-items:start;padding:0 10px}.front .ct-round{margin-top:3px;background:var(--ct-soft);box-shadow:none}
+.mid{display:grid;justify-items:center;text-align:center;min-width:0}.mid h2{font:var(--ct-w) 28px/1.300 var(--ct-big);height:50px;display:grid;align-items:center;white-space:nowrap}.mid h2.two{white-space:normal;line-height:1.150;text-wrap:balance}.mid>div{width:100%;max-width:300px}
+.mid .ct-buy{padding-top:4px}.mid .ct-price{display:flex;justify-content:center;align-items:center;gap:6px;min-height:54px}.mid .ct-price b{font-size:24px}
+.hold{position:absolute;z-index:3;bottom:1px;inset-inline-end:10px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--ct-mute)}.hold svg{width:18px;height:18px}
+@media(hover:hover){.front .ct-round:hover{background:rgb(255 255 255/.24)}.hold:hover{color:#fff}.mid h2 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}}
+@media(max-width:899px){html[lang=en] .say h1{font-size:clamp(25px,7.600vw,40px);line-height:1.140;max-width:14ch}html[lang=en] .say p{margin-top:5px;max-width:34ch}}
+@media(min-width:900px){
+  .dark{display:grid;grid-template-columns:clamp(300px,26vw,500px) minmax(0,1fr);gap:clamp(24px,3.500vw,70px);min-height:min(100svh,1160px);padding:var(--ct-head) var(--ct-g) clamp(20px,3.400vh,40px)}
+  .say{justify-items:start;text-align:start;padding:0;align-self:center}.say h1{font-size:clamp(36px,4.050vw,78px);line-height:1.240}.say p{margin-top:18px;font-size:18px;max-width:19em}.say .ct-cta{margin-top:28px}.say .ct-btn{min-height:60px;border-radius:30px;padding-inline:44px;font-size:19px}
+  html[lang=en] .say h1{font-size:clamp(42px,4.700vw,86px);line-height:1.030;letter-spacing:-.022em;text-wrap:wrap}
+  .cups{min-height:360px;margin-top:0}.lamp{inset-inline-start:26%;top:4%;height:86%}
+  .front{grid-template-columns:52px minmax(0,500px) 52px;justify-content:center;gap:clamp(18px,2.400vw,44px);align-items:end;padding:0}.front .ct-round{width:52px;height:52px;margin:0}
+  .mid h2{line-height:1.200;height:clamp(58px,4.200vw,70px)}.mid>div{max-width:none}.mid .ct-buy{padding-top:8px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center}.mid :is(.ct-add,.ct-step){min-height:54px;border-radius:27px;font-size:17px}.mid .ct-seg{border-radius:27px}.mid .ct-seg button{border-radius:24px}
+  .hold{bottom:1px;inset-inline-end:0;width:52px;height:52px}}
+
+/* ---------- the parts under it ---------- */
+.part{padding:clamp(54px,8vw,124px) var(--ct-g) 0}.part>h2,.part>header h2{font:var(--ct-w) clamp(30px,4.200vw,68px)/1.200 var(--ct-big);text-wrap:balance}html[lang=en] :is(.part>h2,.part>header h2){line-height:1.060;letter-spacing:-.022em}
+.part>header{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:clamp(18px,2.400vw,36px)}
+.made{display:grid;gap:22px}.made>header{display:block;margin:0}.made>header p{margin-top:8px;font-size:18px;color:var(--ct-mute)}.made .ct-film{max-height:none;aspect-ratio:9/13}
+.press{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:center}.press .ct-tile{aspect-ratio:1/1.250}.press h3{font:var(--ct-w) 24px/1.300 var(--ct-big)}
+.where{padding-bottom:clamp(56px,8vw,124px);display:grid;gap:22px}.shop{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:50% 78%;border-radius:var(--ct-r)}
+@media(min-width:900px){
+  .made{grid-template-columns:minmax(0,1fr) minmax(400px,.8fr);grid-template-rows:1fr auto;gap:clamp(36px,4vw,64px) clamp(48px,7vw,130px);max-width:none;margin:0;align-items:end}.made .ct-film{grid-area:1/2/3/3;aspect-ratio:4/5.200}.made>header{grid-area:1/1;align-self:start}.made>header h2{font-size:clamp(46px,5.600vw,98px)}.made>header p{font-size:22px;margin-top:18px}.press{grid-area:2/1;grid-template-columns:170px minmax(0,440px);gap:28px;align-self:end}.press h3{font-size:32px}
+  .where{grid-template-columns:minmax(360px,.8fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:clamp(24px,2.800vw,44px) clamp(48px,7vw,130px)}.where .shop{grid-area:1/1/3/2;aspect-ratio:1/.940}.where h2{grid-area:1/2}.where .ct-places{grid-area:2/2;align-self:start}}
+@media(min-width:900px) and (max-width:1180px){.where .ct-places{grid-template-columns:1fr}}
+
+/* ---------- the counter in the same light ---------- */
+@media(max-width:899px){[data-page=home] .ct-toast{inset:calc(var(--ct-head) + 8px) 12px auto}}@media(min-width:900px){html[dir=rtl][data-page=home] .ct-toast{inset:auto 28px 28px auto}}
+.ct-foot nav{align-content:start}.ct-places li>div{display:flex;flex-direction:column;align-items:flex-start}.ct-places .do{margin-top:auto;padding-top:14px}
+.ct-stage{background:radial-gradient(34% 4% at 50% 91%,rgb(255 238 218/.34),transparent),radial-gradient(58% 56% at 50% 52%,#4a423a 0,#26211d 46%,#0b0a09 78%,#000 100%)}
+.ct-card.plain h3{-webkit-line-clamp:3}@media(min-width:900px){.where .ct-places li{padding:24px 18px;gap:12px}.where .do{gap:8px 14px}}
+/* the list on a telephone: a drink with two sizes gets the full width for them, the button under it; a price never breaks in two */
+.ct-seg em{white-space:nowrap}@media(max-width:599px){.look-rows .ct-card:not(.plain) .ct-buy:not(.one){grid-template-columns:minmax(0,1fr)}.look-rows .ct-card:not(.plain) .one .ct-step span{font-size:0}.look-rows .ct-card:not(.plain) .one .ct-step b{font-size:18px}}
+@media(max-width:389px){[data-page=drink] .ct-bar .ct-btn{padding-inline:16px;gap:8px;font-size:16px}}
+@media(max-width:389px){.look-rows .ct-card:not(.plain) .ct-add.line svg{display:none}}

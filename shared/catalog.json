@@ -11,8 +11,8 @@
 {
 "id": "shakes",
 "name": {
-"ar": "شيك وسموزي",
-"en": "Shakes and smoothies"
+"ar": "ميلك شيك وسموزي",
+"en": "Milkshakes and smoothies"
 }
 },
 {
@@ -25,7 +25,7 @@
 {
 "id": "family",
 "name": {
-"ar": "إزازة العيلة",
+"ar": "عصائر عائلي",
 "en": "Family bottles"
 }
 },
@@ -39,8 +39,8 @@
 {
 "id": "season",
 "name": {
-"ar": "موسم الشتا",
-"en": "Winter season"
+"ar": "مشروبات الشتا",
+"en": "Winter drinks"
 }
 }
 ],
@@ -314,7 +314,7 @@
 "group": "shakes",
 "name": {
 "ar": "كراميل مملح مع الموز",
-"en": "Salted caramel banana"
+"en": "Banana salted caramel"
 },
 "sizes": [
 {
@@ -410,8 +410,8 @@
 {
 "id": "price-1",
 "label": {
-"ar": "الأصغر",
-"en": "Smaller"
+"ar": "وسط",
+"en": "Medium"
 },
 "price": 120,
 "pic": "r_macchiato",
@@ -424,8 +424,8 @@
 {
 "id": "price-2",
 "label": {
-"ar": "الأكبر",
-"en": "Bigger"
+"ar": "كبير",
+"en": "Large"
 },
 "price": 140,
 "pic": "r_macchiato",
@@ -448,7 +448,7 @@
 "group": "coffee",
 "name": {
 "ar": "آيس لاتيه بالبوبا",
-"en": "Iced latte"
+"en": "Iced latte with boba"
 },
 "sizes": [
 {
@@ -477,8 +477,8 @@
 "id": "boba-drink-mango-smothie",
 "group": "coffee",
 "name": {
-"ar": "مانجو سموزي",
-"en": "Mango smoothie"
+"ar": "مانجو سموزي بالبوبا",
+"en": "Mango smoothie with boba"
 },
 "sizes": [
 {
@@ -514,8 +514,8 @@
 {
 "id": "price-1",
 "label": {
-"ar": "الأصغر",
-"en": "Smaller"
+"ar": "وسط",
+"en": "Medium"
 },
 "price": 100,
 "pic": "h_latte",
@@ -528,8 +528,8 @@
 {
 "id": "price-2",
 "label": {
-"ar": "الأكبر",
-"en": "Bigger"
+"ar": "كبير",
+"en": "Large"
 },
 "price": 120,
 "pic": "h_latte",

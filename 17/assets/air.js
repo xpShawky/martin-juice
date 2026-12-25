@@ -1,7 +1,8 @@
 // The air over the day on a telephone. The snow is two pictures that slide down (site.css: the telephone moves them by itself, no work for the page);
 // the steam of a hot cup is one very small drawing, only over a cup that stands still.
 const still = matchMedia('(prefers-reduced-motion: reduce)'), A = (n) => new URL(`./img/${n}`, import.meta.url).href;
-export const airHTML = (snow) => (snow ? `<div class="air" aria-hidden="true"><i class="fl"><img src="${A('flakes-far.webp')}" alt=""></i><i class="fl nr"><img src="${A('flakes-near.webp')}" alt=""></i></div>` : '');
+/** n copies stand side by side on a wide screen */
+export const airHTML = (snow, n = 1) => { const f = (x) => `<div>${`<img src="${A(x)}" alt="">`.repeat(n)}</div>`; return snow ? `<div class="air${n > 1 ? ' many' : ''}" aria-hidden="true"><i class="fl">${f('flakes-far.webp')}</i><i class="fl nr">${f('flakes-near.webp')}</i></div>` : ''; };
 const VQ = 'attribute vec2 a;varying vec2 u;void main(){u=a;gl_Position=vec4(a.x*2.-1.,1.-a.y*2.,0.,1.);}';
 const FQ = `precision highp float;varying vec2 u;uniform float T;float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}

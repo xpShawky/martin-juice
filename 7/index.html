@@ -3,33 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Martin Juice</title><meta property="og:title" content="Martin Juice"><meta property="og:image" content="https://xpshawky.github.io/martin-juice/7/link.jpg"><meta name="robots" content="noindex">
-<meta name="description" content="مارتن جوس، عصير وقهوة وجيلاتو. طنطا وبنها. اختار مشروبك واطلبه. 16507">
-<meta name="theme-color" content="#d8d5d0">
+<title>مارتن جوس | Martin Juice</title><meta property="og:title" content="Martin Juice"><meta property="og:image" content="https://xpshawky.github.io/martin-juice/7/link.jpg"><meta name="robots" content="noindex">
+<meta name="description" content="عصير فريش وقهوة وجيلاتو في طنطا وبنها. اطلب أونلاين واستلم من أقرب فرع، أو نوصّلك.">
+<meta name="theme-color" content="#faf1e5">
 <link rel="icon" href="assets/img/icon.png">
 <link rel="preload" as="font" type="font/woff2" href="fonts/baloobhaijaan2-arabic.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="fonts/fredoka-latin.woff2" crossorigin>
-<link rel="modulepreload" href="../shared/shop.js"><link rel="modulepreload" href="../shared/ui/slider.js"><link rel="modulepreload" href="../shared/ui/route.js"><link rel="modulepreload" href="../shared/ui/opening.js"><link rel="modulepreload" href="../shared/ui/swap.js">
-<link rel="modulepreload" href="assets/stage.js"><link rel="modulepreload" href="assets/words.js">
+<link rel="preload" as="image" href="assets/made/pom-empty-640.webp" media="(max-width:899px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/made/pom-empty-1100.webp" media="(min-width:900px)" fetchpriority="high">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="../shared/counter/counter.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="modulepreload" href="assets/site.js">
+<link rel="modulepreload" href="../shared/counter/counter.js">
+<link rel="modulepreload" href="../shared/shop.js">
 </head>
 <body>
-<div class="opening" id="opening" hidden><i><img src="assets/img/lockup.webp" alt="" width="449" height="160"><img src="assets/img/lockup.webp" alt="" width="449" height="160"></i></div>
-<header class="top" id="top"></header>
-<main id="main">
-  <section class="page" id="p-home" hidden></section>
-  <section class="page" id="p-menu" hidden></section>
-  <section class="page" id="p-drink" hidden></section>
-  <section class="page" id="p-order" hidden></section>
-  <section class="page" id="p-status" hidden></section>
-  <section class="page" id="p-branches" hidden></section>
-</main>
-<footer class="foot" id="foot"></footer>
-<a class="bar" id="bar" href="#/order" hidden></a>
-<dialog class="drawer" id="drawer"></dialog>
-<p class="sr" id="say" aria-live="polite"></p>
-<script type="module" src="assets/app.js"></script>
+<a class="skip" href="#page"></a>
+<header id="head"></header>
+<main id="page" tabindex="-1"></main>
+<footer id="foot"></footer>
+<nav id="tab"></nav>
+<script type="module" src="./assets/site.js"></script>
 <script type="module" src="../trial.js"></script>
 </body>
 </html>

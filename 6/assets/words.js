@@ -1,12 +1,17 @@
-// The words of this site that ../shared/shop.js does not have. Each language is written for itself.
-export const W = {
-  ar: { menu: 'المنيو', home: 'الرئيسية', branches: 'الفروع', usual: 'نفس طلبك', order: 'طلبك', open: 'افتح القايمة', close: 'اقفل', other: 'English', call: 'كلّم 16507', all: (n) => `شوف الكل (${n})`, all0: 'شوف الكل', shelf: 'ارجع للرف', every: 'الكل', on: 'اللي بعدهم', back: 'اللي قبلهم', next: 'اللي بعده', prev: 'اللي قبله', see: 'شوف المشروب', groups: 'أقسام المنيو', row: 'المشروبات', offer: 'اطلب دلوقتي واستلم من طنطا أو بنها.', go: 'كمّل الطلب', note: 'ملاحظة على المشروب', notePh: 'مثلاً: سكر أقل', notePs: 'ملاحظة: سكر أقل، من غير تلج', withit: 'يتاخد معاه', made: 'بيتعمل كده', watch: 'شغّل', lineNote: 'اسم أو ملاحظة', removed: (n) => `${n} اتشال`, undo: 'رجّعه', emptyT: 'طلبك لسه فاضي', emptyL: 'افتح المنيو', addMore: 'زوّد مشروب', details: 'بيانات الاستلام', how: 'هتستلمه إزاي؟', place: 'أكّد الطلب', wait: 'لحظة', code: 'كود الطلب', show: 'قول الكود ده وانت بتستلم', status: 'حالة الطلب', none: 'مفيش طلب شغّال دلوقتي', branchN: (n) => `${n} فروع في طنطا وبنها`, map: 'على الخريطة', hot: 'للطلب والأسئلة', cups: 'كل اللي في الطلب', pressT: 'برتقال من الماكينة على كوبايتك', pressP: 'بيتعصر ساعة ما تطلبه.', doors: 'تشرب إيه؟', skip: 'روح للمنيو', usualT: 'زي المرة اللي فاتت', usualGo: 'اطلبه تاني', err: 'حصلت مشكلة، جرّب تاني أو كلّم 16507' },
-  en: { menu: 'Menu', home: 'Home', branches: 'Branches', usual: 'The usual', order: 'Your order', open: 'Open menu', close: 'Close', other: 'العربية', call: 'Call 16507', all: (n) => `See all ${n}`, all0: 'See all', shelf: 'Back to the shelf', every: 'All', on: 'Further along the shelf', back: 'Back along the shelf', next: 'Next drink', prev: 'Previous drink', see: 'See this drink', groups: 'Menu sections', row: 'Drinks', offer: 'Order now, pick it up in Tanta or Banha.', go: 'Checkout', note: 'Note for this drink', notePh: 'Less sugar, for example', notePs: 'A note: less sugar, no ice', withit: 'Goes well with it', made: 'How we make it', watch: 'Play', lineNote: 'Name or note', removed: (n) => `${n} removed`, undo: 'Undo', emptyT: 'Your order is empty', emptyL: 'Open the menu', addMore: 'Add another drink', details: 'Your details', how: 'Pick up or delivery?', place: 'Place order', wait: 'One moment', code: 'Order code', show: 'Say this code when you pick up', status: 'Order status', none: 'No order in progress', branchN: (n) => `${n} branches in Tanta and Banha`, map: 'Open in Maps', hot: 'Orders and questions', cups: 'Everything in this order', pressT: 'Oranges\u00a0in, juice\u00a0out', pressP: 'Pressed when you order it.', doors: 'What are you having?', skip: 'Skip to the menu', usualT: 'Same as last time', usualGo: 'Order it again', err: 'Something went wrong. Try again or call 16507.' },
-};
-// One short line for a drink, said to the person who will drink it, and only what Martin's own pictures show (PRODUCTS.md).
-export const LINE = {
-  'fresh-juices-mango': ['مانجو تقيل، يتشرب على مهل', 'Thick mango, best taken slowly'], 'fresh-juices-orange': ['خفيف، ومعصور ساعة ما تطلبه', 'Light, and pressed when you order'], 'fresh-juices-orange-carrots': ['برتقال وجزر، معصورين سوا', 'Orange and carrot, juiced together'], 'fresh-juices-strawberry': ['ساقعة، ولونها من الفراولة', 'Cold, and red from the strawberries'], 'fresh-juices-kiwi': ['كيوي تقيل، وبذوره فيه', 'Thick kiwi, seeds and all'], 'fresh-juices-red-apple-pure': ['تفاح أحمر، ورغوة على الوش', 'Red apple under a soft foam'],
-  'milk-shake-banana-salted-caramel': ['كريمة وكراميل ومكسرات على الوش', 'Whipped cream, caramel, chopped nuts'], 'iced-coffee-mocha-coconut-shake': ['كريمة وشوكولاتة على الوش', 'Under whipped cream and chocolate'], 'natural-smoothie-greek-yogurt-berries': ['تقيل، ينفع فطار', 'Thick enough for breakfast'],
-  'iced-coffee-iced-caramel-macchiato': ['إسبريسو نازل على لبن ساقع', 'Espresso poured over cold milk'], 'boba-coffee-iced-latte': ['لاتيه ساقع، والبوبا تحت', 'With black boba at the bottom'], 'boba-drink-mango-smothie': ['مانجو فوق، وبوبا ملونة تحت', 'Mango over coloured boba'], 'coffee-latte': ['إسبريسو ولبن سخن', 'Espresso and steamed milk'], 'coffee-affogato': ['آيس كريم وعليه إسبريسو سخن', 'Hot espresso over soft serve'],
-  's-hot-chocolate': ['كريمة وشوكولاتة وبسكوتة', 'Cream, chocolate, a gingerbread man'], 's-marshmallow': ['مارشميلو متحمّص على الوش', 'Toasted marshmallows on top'], 's-choco-berry': ['فراولة وموز وبراونيز وبندق', 'Strawberry, banana, brownie, hazelnut'], 's-choco-pom': ['رمان في شوكولاتة بلجيكي سايحة', 'Pomegranate in melted Belgian chocolate'], 's-mango-blast': ['مانجو على مانجو، ومكعبات فوق', 'Mango on mango, with mango cubes'],
+// The words of the first page. Each language is written for itself.
+export const WORDS = {
+  ar: {
+    title: 'مارتن جوس | عصير فريش وقهوة وجيلاتو',
+    what: 'عصير فريش وقهوة وجيلاتو', how: 'اطلب أونلاين واستلم من أقرب فرع، أو نوصّلك.',
+    menu: 'المنيو', see: 'شوف المنيو', drinks: 'مشروبات مارتن', stop: 'إيقاف الحركة', run: 'تشغيل الحركة',
+    fresh: 'كل كوباية بتتعمل على الطلب', freshP: 'فاكهة طازة كل مرة، من غير نكهات صناعية.',
+    places: 'فروعنا في طنطا وبنها', shop: 'واجهة الجيلاتو جوه فرع مارتن جوس',
+  },
+  en: {
+    title: 'Martin Juice | Fresh juice, coffee and gelato',
+    what: 'Fresh juice, coffee and gelato', how: 'Order online and pick up from your nearest branch, or get it delivered.',
+    menu: 'Menu', see: 'See the menu', drinks: 'Martin’s drinks', stop: 'Stop the slideshow', run: 'Start the slideshow',
+    fresh: 'Every cup is made to order', freshP: 'Real fresh fruit every time. No artificial flavours.',
+    places: 'Find us in Tanta and Banha', shop: 'The gelato counter inside a Martin Juice branch',
+  },
 };
