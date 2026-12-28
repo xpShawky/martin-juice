@@ -1,5 +1,5 @@
 // One project and what was made for it. The pictures say what each one is; a film of the first screen runs while it is in sight.
-const V = '?v=202612281703';      // the number of the publication, written by make-static.py
+const V = '?v=202612281857';      // the number of the publication, written by make-static.py
 const WORKS = [[9, 'The Thread'], [13, 'The Store'], [16, 'Global'], [7, 'Made for You'], [4, 'Arc'], [6, 'After Dark'], [17, 'Winter']];
 const T = { en: { other: 'العربية', s: 'Online ordering for a juice and coffee shop with four branches. Open any design, search the menu, fill the cart and place an order.', b: 'Control panel', admin: 'Owner’s panel', adminS: 'Menu, prices, photos, sold out, offers, customers and sales.', branch: 'Branch screen', branchS: 'Orders arrive here. Order from a design in another tab and watch it come in.', f: 'A design presentation. Orders are not sent to the shop.', open: 'Open' },
   ar: { other: 'English', s: 'طلب أونلاين لمحل عصير وقهوة ليه أربع فروع. افتح أي تصميم، دوّر في المنيو، واملا السلة واطلب.', b: 'لوحة التحكم', admin: 'لوحة صاحب المحل', adminS: 'المنيو والأسعار والصور، والأصناف اللي خلصت، والعروض، والزباين، والمبيعات.', branch: 'شاشة الفرع', branchS: 'الطلبات بتوصل هنا. اطلب من أي تصميم في تبويب تاني وشوفها وهي جاية.', f: 'عرض تصميم. الطلبات مش بتوصل للمحل.', open: 'افتح' } };
