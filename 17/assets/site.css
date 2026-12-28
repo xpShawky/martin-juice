@@ -1,5 +1,5 @@
 /* Winter at Martin's (site 17). The counter's values first, then the first page: screens that stop and move by themselves, on telephones and computers alike. */
-:root{--ct-bg:#fffaf4;--ct-ink:#3a0f31;--ct-mute:#765a6d;--ct-line:rgb(58 15 49/.15);--ct-tile:linear-gradient(#fbd8bf,#fdeadb);--ct-soft:rgb(116 31 97/.08);--ct-r:20px;--e:cubic-bezier(.2,.8,.2,1);--ct-foot:#1b0a20}
+:root{--ct-bg:#f0f0f3;--ct-ink:#3a0f31;--ct-mute:#765a6d;--ct-line:rgb(58 15 49/.15);--ct-tile:linear-gradient(#f8cdb6,#fbdcc6 52%,#f6f6f8 66%,#ececf0);--ct-panel:#fbfbfc;--ct-field:#fff;--ct-soft:rgb(116 31 97/.08);--ct-r:20px;--e:cubic-bezier(.2,.8,.2,1);--ct-foot:#1b0a20}
 .ct-head.lit.over{color:#fff}@media(min-width:900px){.ct-head.over .ct-find{background:rgb(255 255 255/.36)}.ct-head.over .ct-find input::placeholder{color:inherit}.ct-head.over .ct-cart:not(.on){box-shadow:inset 0 0 0 1.5px currentColor}}
 .ct-stage{background:#f4bfae url(img/wd-snow-3-rest.webp) 50% 100%/cover no-repeat}.ct-stage .ct-cup{bottom:13%;height:calc(var(--f)*70%)}
 /* the page */
@@ -27,3 +27,13 @@ html.paged{scroll-snap-type:y mandatory;overscroll-behavior-y:none}.story{--pg:1
 .wd .info{inset-block-start:calc(var(--foot) + 16px)}.wd .info .tag{width:auto;display:grid;grid-template-columns:auto auto auto;align-items:center;gap:0 28px}.wd .info h3{font-size:27px}.wd .info .ct-buy{grid-template-columns:210px 210px;padding:0}.wd .dots{padding:0}.wd [data-film=shop] .word{inset:34vh auto auto var(--ct-g);width:36vw}.wd [data-film=shop] .word h2{font-size:min(4.4vw,8.4vh)}.wd .whole .word p{display:block;margin-top:14px;font-size:19px;line-height:1.8}.wd .whole .ct-btn{margin-top:22px}.wd .down{display:grid;top:auto;bottom:14px;inset-inline:0;margin:auto;opacity:0;transition:opacity .5s}.wd .card.rest .down{opacity:.75;animation:nod 1.5s 1.2s 3 ease-in-out}@keyframes nod{50%{transform:translateY(7px)}}
 @media(min-width:900px){.after{padding-top:calc(var(--ct-head) + 44px)}.after>h2{font-size:44px;margin-bottom:24px}.after>h2+*+h2{margin-top:84px}}
 @media(prefers-reduced-motion:reduce){.air{display:none}}
+/* ---------- the menu in the same place: every group begins at the horizon, under its own sky, and its cups stand in the snow below it ---------- */
+html[data-when=day]{--ct-bg:#ebe6e1;--ct-tile:linear-gradient(#f8cdb6,#fbdcc6 52%,#efe9e4 66%,#e6dfd8)}
+.sky{position:relative;isolation:isolate;margin-inline:calc(var(--ct-g)*-1);height:176px;margin-bottom:-26px}.sky::before{content:"";position:absolute;z-index:-1;inset:0;background:var(--sky) 0 100%/cover no-repeat;-webkit-mask:linear-gradient(#000 72%,transparent);mask:linear-gradient(#000 72%,transparent)}[dir=ltr] .sky::before{transform:scaleX(-1)}
+.sky header{display:block;margin:0;padding:22px var(--ct-g) 0;color:#3a0f31}.sky h2{font-size:31px;line-height:1.25}.sky small{color:inherit;opacity:.85}.sky.dusk header{color:#fff}
+.look-grid .ct-secs>.ct-sec+.ct-sec{margin-top:40px}
+:is(.look-grid,.ct-more) .ct-tile{background:none;border-radius:0;overflow:visible}:is(.look-grid,.ct-more) .ct-tile::after{content:"";position:absolute;z-index:2;left:50%;bottom:calc(8.5% - 9px);width:74%;height:22px;transform:translateX(-50%);background:url(img/drift.webp) 50% 100%/100% 100% no-repeat;pointer-events:none}html[data-when=day] .ct-tile::after{display:none}
+.look-grid .ct-card:nth-child(2n) .ct-tile::after{transform:translateX(-50%) scaleX(-1)}
+@media(min-width:900px){.sky{margin-inline:0;height:250px;margin-bottom:-30px;border-radius:26px 26px 0 0;overflow:hidden}.sky header{padding:34px 40px 0}.sky h2{font-size:48px}.sky small{font-size:18px}:is(.look-grid,.ct-more) .ct-tile::after{height:30px;bottom:calc(8.5% - 12px)}}
+/* what stands a little outside its box never makes the page wider */
+:is(.ct-menu,.ct-more){overflow-x:clip}

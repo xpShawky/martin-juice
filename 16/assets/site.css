@@ -1,63 +1,63 @@
-/* Global. One warm cream from the header to the branches, the tiles one shade deeper, yellow only on the action, plum only in letters and at the foot. The film is the one dark piece.
+/* Global. White from the header to the branches, the tiles one quiet grey, yellow only on the action, plum only in letters and at the foot. The colour comes from the photographs: one for every group, here and in the menu.
    Everything of the menu, the cart and the order stands in ../../shared/counter/counter.css; here are its values and this site's first page. */
-:root{--plum:#3b1033;--ct-bg:#fbf4e6;--ct-ink:#2a0e26;--ct-mute:#695466;--ct-line:#e4d6c1;--ct-tile:#f2e6cf;--ct-panel:#fffaf0;--ct-field:#fffaf0;--ct-act:#ffda2a;--ct-act-ink:#2a0e26;--ct-sel:var(--plum);--ct-soft:#f2e6cf;--ct-r:14px;--ct-w:800;--ct-foot:#2a0b25;--ct-cup:.86;
+:root{--plum:#3b1033;--ct-bg:#fff;--ct-ink:#2a0e26;--ct-mute:#67555f;--ct-line:#e2dedf;--ct-tile:#f3f1f1;--ct-panel:#fff;--ct-field:#fff;--ct-act:#ffda2a;--ct-act-ink:#2a0e26;--ct-sel:var(--plum);--ct-soft:#f0edee;--ct-r:14px;--ct-w:800;--ct-foot:#1b0a18;--ct-cup:.86;
  --h1:clamp(40px,min(16vw,7.4svh),66px);--h2:clamp(33px,9.4vw,44px);--air:76px;--side:max(var(--ct-g),calc(50vw - 860px))}
 @media(min-width:900px){:root{--h1:clamp(56px,min(6.3vw,13svh),124px);--h2:clamp(42px,4vw,74px);--air:clamp(96px,9vw,168px)}}
 body{font-weight:500;-webkit-font-smoothing:antialiased}#page{overflow-x:clip}
 
-/* what is chosen: plum letters and a plum line on the light panel, the same in the sizes, in the groups and in the order form */
+/* what is chosen: plum letters and a plum line on white, the same in the sizes, in the groups and in the order form */
 .ct-seg button[aria-checked=true],.ct-seg.big button[aria-checked=true],.ct-cats a[aria-current],.ct-view button[aria-pressed=true]{background:var(--ct-panel);color:var(--plum);box-shadow:inset 0 0 0 2px var(--plum)}
-.ct-panel .ct-many,.ct-panel .ct-seg{--ct-soft:#f2e6cf}
+.ct-panel .ct-many,.ct-panel .ct-seg{--ct-soft:#f0edee}
 
 /* ---------- the loading: the name, and a line that fills ---------- */
 #open{position:fixed;inset:0;z-index:90;background:#1b0a18;display:grid;place-content:center;gap:26px;transition:opacity .38s}#open i{height:3px;border-radius:2px;background:#fff;transform:scaleX(var(--p,.08));transform-origin:0 50%}[dir=rtl] #open i{transform-origin:100% 50%}#open :is(img,i){transition:opacity .14s,transform .35s cubic-bezier(.2,.8,.2,1)}#open.out{opacity:0;pointer-events:none}#open.out :is(img,i){opacity:0}body[data-page]:not([data-page=home]) #open{display:none}
-.hero.settle .shelf{animation:settle .8s cubic-bezier(.2,.8,.2,1) both}.hero.settle .words{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}@keyframes settle{from{transform:scale(1.035)}}@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.hero.settle picture{animation:settle 1s cubic-bezier(.2,.8,.2,1) both}.hero.settle .words{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}@keyframes settle{from{transform:scale(1.05)}}@keyframes rise{from{opacity:0;transform:translateY(12px)}}
 
 /* ---------- the parts of the page: words, then the cups ---------- */
-.part{padding:var(--air) var(--side) 0}:is(.part,.pom) :is(h1,h2){font-family:var(--ct-big);font-weight:850;font-size:var(--h2);line-height:1.24;text-wrap:balance}html[lang=en] :is(.part,.pom) :is(h1,h2){line-height:1.03;letter-spacing:-.03em}
+.part{padding:var(--air) var(--side) 0}:is(.part,.pom,.scene) :is(h1,h2){font-family:var(--ct-big);font-weight:850;font-size:var(--h2);line-height:1.24;text-wrap:balance}html[lang=en] :is(.part,.pom,.scene) :is(h1,h2){line-height:1.03;letter-spacing:-.03em}
 .words p{margin-top:8px;font-size:17.5px;line-height:1.55;max-width:27em;text-wrap:balance;color:var(--ct-mute)}.words .ct-btn{margin-top:20px}.words>.ct-link{margin-top:8px;font-size:17px;font-weight:700}
-@media(min-width:900px){.words p{font-size:21px;margin-top:14px}.words .ct-btn{margin-top:28px;min-height:58px;border-radius:29px;padding-inline:36px;font-size:18px}.words>.ct-link{font-size:19px;margin-top:14px}
- :is(.juice,.family) .words{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:0 40px}:is(.juice,.family) .words p{grid-row:2}:is(.juice,.family) .words>a{grid-area:1/2/3/3;margin:0}}
+@media(min-width:900px){.words p{font-size:21px;margin-top:14px}.words .ct-btn{margin-top:28px;min-height:58px;border-radius:29px;padding-inline:36px;font-size:18px}.words>.ct-link{font-size:19px;margin-top:14px}}
 
-/* a cup and a shelf of cups. --h is the height of the photograph's frame; the frame is wider than the cup, so its sides are drawn in */
-.cup{position:relative;display:block;flex:none;height:var(--h);aspect-ratio:11/15;margin:0 calc(var(--h)*var(--in,.18)*-.7333);pointer-events:none}.cup img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.cup .sh{inset:auto auto -8.2% -36.4%;width:172.7%;height:22%;max-width:none}
-.shelf{display:flex;align-items:flex-start;justify-content:space-between}
+/* a photograph from edge to edge, the words on its empty side */
+.scene{position:relative;overflow:hidden;overflow:clip;isolation:isolate}.scene picture{position:absolute;inset:0;z-index:-1}.scene picture img{width:100%;height:100%;object-fit:cover}.scene.night{background:#0e0b0a;color:#fff}.scene.night .words p{color:rgb(255 255 255/.86)}.scene.day{color:var(--ct-ink)}.scene.day .words p{color:#4a3547}
+.scene:not(.hero){margin-top:var(--air);aspect-ratio:860/1290;max-height:150vw}.scene:not(.hero) .words{padding:34px var(--ct-g) 0}.scene:not(.hero) picture img{object-position:50% 100%}.cof{aspect-ratio:1/1.24!important}.cof picture{inset:auto 0 0;height:78%}.cof picture img{object-position:12% 100%}[dir=ltr] .cof picture img{object-position:88% 100%}.cof picture::after{content:"";position:absolute;inset:0 0 auto;height:34%;background:linear-gradient(#0e0b0a,rgb(14 11 10/0))}
+@media(min-width:900px){.scene:not(.hero){aspect-ratio:auto;max-height:none;height:min(50vw,86vh);min-height:520px;display:flex;align-items:center;justify-content:flex-start}.scene:not(.hero) .words{padding:0 var(--side);width:min(56%,900px)}.scene.day{color:var(--ct-ink)}.cof{aspect-ratio:auto!important}.cof picture{inset:0;height:auto}.cof picture img{object-position:0 50%}[dir=ltr] .cof picture img{object-position:100% 50%}.scene.day picture img{object-position:50% 82%!important}.cof picture::after{display:none}.fam{align-items:flex-start!important}.fam .words{padding-top:clamp(44px,6vw,96px)!important}.fam picture img{object-position:50% 100%!important}}
+/* first screen: the photograph of the season */
+.hero{height:calc(100vh - 64px);height:calc(100svh - 64px - var(--ct-safe));min-height:540px;background:#0d0b14;color:#fff}.hero picture img{object-position:50% 74%}.hero .words{height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:calc(var(--ct-head) + 6px) var(--ct-g) 18px}.hero .who{font-weight:600;font-size:15.5px;opacity:.9}.hero h1{font-size:clamp(27px,8.4vw,46px)!important;white-space:nowrap;line-height:1.24!important;margin-top:4px}html[lang=en] .hero h1{font-size:clamp(27px,8.3vw,44px)!important;line-height:1.04!important;margin-top:8px}.hero .words p{color:rgb(255 255 255/.92);margin-top:auto;font-size:16.5px;max-width:21em;text-shadow:0 1px 14px rgb(0 0 0/.5)}.hero .ct-cta{margin-top:12px;width:100%;justify-content:center;gap:6px 22px}.hero .ct-cta .ct-btn{margin:0;flex:1 1 200px;max-width:340px}.hero .ct-link{color:#fff;margin:0!important}.hero::after{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:46%;background:linear-gradient(rgb(10 6 8/0),rgb(10 6 8/.78));pointer-events:none}
+@media(max-width:899px){.hero{background:#070b1f}.hero picture{inset:30px 0 0!important;-webkit-mask:linear-gradient(transparent,#000 76px);mask:linear-gradient(transparent,#000 76px)}.hero picture img{object-position:50% 0!important}}@media(max-width:899px) and (max-height:809px){.hero .words p{display:none}.hero .ct-cta{margin-top:auto}}@media(max-width:899px) and (max-height:719px){.hero .ct-cta{display:none}}      /* the same button stands right below, in the row that never leaves */
+@media(min-width:900px){.hero{height:100vh;height:100svh;min-height:600px;max-height:1160px}html[lang=en] .hero h1{font-size:clamp(50px,5.7vw,104px)!important}.hero picture img{object-position:50% 62%}.hero::after{display:none}.hero .words{width:min(56%,960px);align-items:flex-start;text-align:start;justify-content:center;padding:var(--ct-head) var(--side) 0;max-width:none}.hero .who{font-size:19px}.hero h1{font-size:clamp(50px,5.7vw,104px)!important;white-space:normal}.hero .words p{margin-top:16px;font-size:21px}.hero .ct-cta{margin-top:30px;justify-content:flex-start;gap:12px 28px}.hero .ct-cta .ct-btn{flex:none;min-width:230px}}
+.ct-head.lit.over{color:#fff}@media(min-width:900px){.ct-head.lit.over .ct-find{background:rgb(255 255 255/.17)}.ct-head.lit.over .ct-find input::placeholder{color:rgb(255 255 255/.8)}.ct-head.lit.over .ct-cart:not(.on){box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.5)}}
 
-/* first screen */
-.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto minmax(150px,1fr);gap:24px;padding-block:calc(var(--ct-head) + 14px) calc(64px + var(--ct-safe) + 30px);overflow:hidden;overflow:clip}.hero h1{font-size:var(--h1)!important}.hero h1 span{display:block}.hero .words p{margin-top:10px;color:inherit}.hero .ct-cta{margin-top:18px}.hero .ct-cta .ct-btn{margin:0}.hero .shelf{container-type:size;--h:min(100cqh/.87,100cqw/1.55);align-items:flex-end}
-@media(min-width:900px){.hero{height:100vh;height:100svh;min-height:620px;max-height:1160px;padding-block:var(--ct-head) 0;grid-template:minmax(0,1fr)/auto minmax(0,1fr);align-items:center;gap:0 clamp(40px,5.4vw,120px)}.hero .words p{max-width:21em}.hero .ct-cta{margin-top:30px;gap:12px 26px}.hero .shelf{height:78%;align-self:end;margin-bottom:9svh;--h:min(100cqh/.87,100cqw/1.58)}}
+/* the groups, each with its photograph */
+.groups{padding-top:44px}.groups h2{margin-bottom:18px}.doors{display:grid;grid-template-columns:1fr 1fr;gap:20px 12px}.doors .pic{display:block;position:relative;overflow:hidden;aspect-ratio:1/.94;border-radius:var(--ct-r)}.doors .ph{position:absolute;inset-block:0;left:0;width:auto;height:100%;max-width:none;transition:transform .5s cubic-bezier(.2,.8,.2,1)}[dir=ltr] .doors .ph{left:auto;right:0}.doors b{display:block;font:var(--ct-w) 18px/1.35 var(--ct-big);margin-top:10px}.doors small{font-size:14.5px;color:var(--ct-mute)}
+@media(min-width:900px){.groups{padding-top:clamp(56px,5vw,92px)}.groups h2{margin-bottom:30px}.doors{grid-template-columns:repeat(3,1fr);gap:38px 20px}.doors .pic{aspect-ratio:1/.72}.doors b{font-size:23px;margin-top:14px}.doors small{font-size:16px}}@media(hover:hover){.doors a:hover .ph{transform:scale(1.035)}.doors a:hover b{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}}
+/* in the menu the same photographs open the groups */
+.ban{position:relative;overflow:hidden;border-radius:var(--ct-r);aspect-ratio:2.1/1;margin-bottom:18px;isolation:isolate}.ban .ph{position:absolute;z-index:-1;inset-block:0;left:0;width:auto;height:100%;max-width:none}[dir=ltr] .ban .ph{left:auto;right:0}.ban.night{color:#fff}.ban.day{color:var(--ct-ink)}.ban header{height:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;width:52%;margin:0;padding-inline-start:16px}.ban h2{font-size:25px;line-height:1.22;text-wrap:balance}.ban small{color:inherit;opacity:.86;font-size:14.5px}
+@media(min-width:600px){.ban{aspect-ratio:3/1}.ban .ph{width:100%;object-fit:cover}.ban header{padding-inline-start:34px}.ban h2{font-size:34px}}@media(min-width:900px){.ban{aspect-ratio:3.4/1;margin-bottom:28px}.ban header{padding-inline-start:48px}.ban h2{font-size:46px}.ban small{font-size:18px}.ct-menu .ct-sec+.ct-sec{margin-top:34px}}
 
-/* the groups */
-.groups{padding-top:44px}.groups h2{margin-bottom:18px}@media(min-width:900px){.groups{padding-top:clamp(56px,5vw,92px)}.groups h2{margin-bottom:30px}}
+/* the film, with its words on the same dark */
+.pom{margin-top:var(--air);background:#1b0a18;color:#fff}.film{position:relative;overflow:hidden;background:#24040a;cursor:pointer;aspect-ratio:4/4.4}.film :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.film video{opacity:0}.film.up video{opacity:1}.film .ct-round{position:absolute;inset:auto auto 16px 16px;background:rgb(20 5 18/.6);color:#fff;box-shadow:none}.pom .words{padding:28px var(--ct-g) 40px}.pom .words .ct-btn{margin-top:18px}
+@media(min-width:900px){.pom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);align-items:center}.pom .words{order:-1;padding:0 var(--side);padding-inline-end:40px}.film{aspect-ratio:auto;height:min(46vw,84vh);min-height:500px}}
 
-/* the film, the one dark piece */
-.pom{padding-top:var(--air)}.film{position:relative;overflow:hidden;background:#24040a;cursor:pointer;aspect-ratio:4/5}.film :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.film video{opacity:0}.film.up video{opacity:1}.film .ct-round{position:absolute;inset:auto auto 16px 16px;background:rgb(20 5 18/.6);color:#fff;box-shadow:none}.pom .words{padding:26px var(--side) 0}
-@media(min-width:900px){.film{aspect-ratio:auto;height:calc(100vh - var(--ct-head) - 130px);min-height:480px;max-height:980px}.pom .words{display:flex;align-items:center;justify-content:space-between;padding-top:34px}.pom .words .ct-btn{margin:0}}
-
-/* the large row: the juices stand free on the cream, each with its sizes and its button */
-.juice .row{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;margin:10px calc(var(--ct-g)*-1) 0;padding:0 var(--ct-g) 6px;scroll-padding-inline:var(--ct-g)}.juice .row::-webkit-scrollbar{display:none}.juice .ct-card{flex:none;width:min(56vw,240px);scroll-snap-align:start}
+/* the large row: the juices stand free on the white, each with its sizes and its button */
+.juice{padding-top:22px}.juice .row{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;margin:10px calc(var(--ct-g)*-1) 0;padding:0 var(--ct-g) 6px;scroll-padding-inline:var(--ct-g)}.juice .row::-webkit-scrollbar{display:none}.juice .ct-card{flex:none;width:min(56vw,240px);scroll-snap-align:start}
 .juice .ct-tile{background:none;overflow:visible;aspect-ratio:1/1.32;border-radius:0}.juice .ct-cup{height:calc(var(--f)*96%);bottom:3%}.juice .ct-text,[dir=rtl] .juice .ct-en{text-align:center}
 @media(min-width:900px){.juice .row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(16px,2vw,36px);margin:0;padding:0;overflow:visible}.juice .ct-card{width:auto}.juice .ct-tile{aspect-ratio:1/1.36}.juice .ct-card h3{font-size:22px}}
 
 /* the smaller row that slides */
-.coffee .ct-rail{margin-top:22px}@media(max-width:899px){.coffee .ct-rail>*{width:42vw}}
-@media(min-width:900px){.coffee{display:grid;grid-template-columns:minmax(200px,.62fr) minmax(0,2fr);gap:clamp(32px,4.6vw,84px);align-items:center}.coffee .ct-rail{margin-top:0;gap:18px}.coffee .ct-rail>*{width:calc((100% - 54px)/4)}}
-@media(min-width:900px) and (max-width:1199px){.coffee .ct-rail>*{width:calc((100% - 36px)/2.6)}}
-
-/* the bottles: one quiet line, a name and a price */
-.family .shelf{--h:min(56vw,250px);overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;margin:26px calc(var(--ct-g)*-1) 0;padding:0 calc(var(--ct-g) - 6px) 12px;scroll-padding-inline:var(--ct-g)}.family .shelf::-webkit-scrollbar{display:none}.family li{flex:0 0 36vw;max-width:170px;scroll-snap-align:start}.family li a{display:grid;justify-items:center;text-align:center}.family b{font:var(--ct-w) 17px/1.35 var(--ct-big);margin-top:14px}.family small{font-size:14.5px;color:var(--ct-mute);margin-top:2px}
-@media(min-width:900px){.family .shelf{--h:min(20.5vw,350px);overflow:visible;margin:40px 0 0;padding:0}.family li{flex:1 1 0;max-width:none}.family b{font-size:19px;margin-top:20px}.family small{font-size:16px}}
-@media(hover:hover){.family a:hover b{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}}
+.coffee{padding-top:26px}@media(max-width:899px){.coffee .ct-rail>*{width:42vw}}@media(min-width:900px){.juice{padding-top:44px}.coffee{padding-top:40px}.coffee .ct-rail{gap:20px}.coffee .ct-rail>*{width:calc((100% - 60px)/4)}}
 
 /* the branches */
-.where{padding-bottom:50px}.where>img{width:calc(100% + 2*var(--ct-g));max-width:none;margin-inline:calc(var(--ct-g)*-1);height:auto;aspect-ratio:16/10;object-fit:cover;object-position:100% 0}.where h2{margin-block:34px 8px}
+.where{padding-top:var(--air);padding-bottom:50px}.where>img{width:calc(100% + 2*var(--ct-g));max-width:none;margin-inline:calc(var(--ct-g)*-1);height:auto;aspect-ratio:16/10;object-fit:cover;object-position:100% 0}.where h2{margin-block:34px 8px}
 .ct-places{gap:0}.ct-places li{box-shadow:none;border-bottom:1px solid var(--ct-line);border-radius:0;padding:22px 0 18px;gap:12px}.ct-places li:last-child{border:0}.ct-places .do{margin-top:10px;gap:6px 16px}.ct-places .p{margin-top:3px}
 @media(min-width:900px){.where{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:clamp(26px,2.6vw,44px) clamp(40px,4.6vw,84px);align-items:center;padding-bottom:var(--air)}.where h2{grid-column:1/3;order:-1;margin:0}.where>img{width:100%;margin:0;border-radius:var(--ct-r)}.where .ct-places{grid-template-columns:1fr 1fr;gap:0 32px}.where .ct-places li:nth-last-child(-n+2){border:0}.where .ct-places li{padding:24px 0 20px}.where .ct-btn.s{padding-inline:17px}}
 
-/* the drink's own page: the cup stands in the middle of its cream */
+/* the drink's own page: the cup stands in the middle of its quiet grey */
 @media(min-width:900px){.ct-stage .ct-cup{height:calc(var(--f)*76%);bottom:13%}}
 /* the cart and the bottom row on narrow telephones: size and price on one line, "Track your order" inside its button */
 .ct-line .z{white-space:nowrap}@media(max-width:379px){.ct-line{grid-template-columns:64px minmax(0,1fr);gap:12px}.ct-line .r{gap:4px 6px}.ct-line .r .ct-step{grid-template-columns:38px 20px 38px}.ct-line .r .ct-step button{margin:2px;width:34px;height:34px}.ct-tab{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,2.5fr)}.ct-tab .full{padding-inline:10px}}
 /* the header between a tablet and a wide screen: no word breaks, the search gives way first */
 .ct-head :is(.ct-now,.ct-cart,.ct-lang){flex:none;white-space:nowrap}@media(min-width:900px) and (max-width:1179px){.ct-head .ct-find{width:auto;flex:0 1 250px;padding-inline:14px}.ct-links a[href^="tel:"],.ct-cart .m{display:none}}
 @media(max-width:1179px){.ct-bar .ct-btn{white-space:nowrap;padding-inline:17px;gap:8px;font-size:16px}}
+/* what stands a little outside its box never makes the page wider */
+:is(.ct-menu,.ct-more){overflow-x:clip}

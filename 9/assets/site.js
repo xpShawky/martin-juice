@@ -1,6 +1,6 @@
 // 9. The Thread. One line leaves the cup and hands every part of the page to the next. The counter (../shared/counter) does the ordering; this file is the first page.
 import { counter } from '../../shared/counter/counter.js';
-import { SIGN } from './sign.js'; import { WORDS } from './words.js'; import { Hero } from './hero.js'; import { Road } from './road.js';
+import { SIGN } from './sign.js'; import { WORDS } from './words.js'; import { Hero } from './hero.js'; import { Road } from './road.js'; import { Order } from './tied.js';
 const L = (n) => new URL(`./${n}`, import.meta.url).href;
 
 /** which drinks stand on a shelf, the first ones on a telephone; the rest of the group is one tap away */
@@ -14,7 +14,7 @@ const WRITE = 1.05, NS = 'http://www.w3.org/2000/svg';
 const sign = () => { const e = document.createElementNS(NS, 'path'), l = SIGN.guides.map((d) => { e.setAttribute('d', d); return e.getTotalLength() || 1; }), all = l.reduce((x, y) => x + y, 0); let w = 0; const G = SIGN.guides.map((d, k) => { const t = (l[k] / all) * WRITE, p = `<path class="g" pathLength="1" style="--t:${(t * 1.12).toFixed(3)}s;--w:${w.toFixed(3)}s" d="${d}"/>`; w += t; return p; }).join('');
   return `<div class="sign" role="img" aria-label="Martin Juice"><svg viewBox="0 36 480 204"><mask id="sg" maskUnits="userSpaceOnUse" x="-10" y="20" width="500" height="240">${G}</mask><g mask="url(#sg)">${SIGN.ink.map((d) => `<path d="${d}"/>`).join('')}</g></svg></div>`; };
 
-let hero = null, road = null, stop = null;
+let hero = null, road = null, stop = null, order = null;
 const home = {
   html(C) { const T = WORDS[C.shop.lang]; hero ??= new Hero(C);
     return `<div class="home"><svg class="thread back" aria-hidden="true"></svg>${hero.html(T)}
@@ -32,4 +32,5 @@ const home = {
     stop = () => { off.abort(); eye.disconnect(); clearTimeout(late); cancelAnimationFrame(tk); }; },
   end() { stop?.(); road?.end(); hero?.end(); stop = road = null; },
 };
-await counter({ look: 'grid', logo: [L('logo.svg'), L('logo.svg')], over: true, title: (C) => WORDS[C.shop.lang].title, home });
+await counter({ look: 'grid', logo: [L('logo.svg'), L('logo.svg')], over: true, title: (C) => WORDS[C.shop.lang].title, home,
+  dress(C, { page }) { (order ??= new Order(C)).dress(page); if (page === 'home') hero?.tie(); }, added: (C, { item, size }) => order.added(item, size) });

@@ -45,7 +45,7 @@ export class Trio {
   /* ---------- who stands in front ---------- */
   show(k) {
     const { C } = this, i = this.list[k]; if (this.size && front !== k && this.els[front]?._pic !== picOf(this.list[front])) { this.dress(front); } front = k; this.size = null; const [h, b] = this.mid.children; h.style.fontSize = `${this.fs[k].toFixed(1)}px`; h.classList.toggle('two', this.fs[k] === 20.5); h.innerHTML = `<a href="#/drink/${i.id}">${C.name(i)}</a>`; b.innerHTML = C.buy(i);
-    const z = b.querySelector('[data-size][aria-checked=true]')?.dataset.size; if (z && z !== i.sizes[0].id) this.sized(z); }
+    clearTimeout(this.pre); this.pre = setTimeout(() => i.sizes.slice(1).forEach((x) => { if ((x.pic || i.pic) !== (i.sizes[0].pic || i.pic)) [this.C.shop.img(i, x.id, this.geo.F * Math.min(2, devicePixelRatio) > 860 ? 1100 : 640), at(`mirror/${picOf(i, x.id)}.webp`)].forEach((u) => { new Image().src = u; }); }), 700); const z = b.querySelector('[data-size][aria-checked=true]')?.dataset.size; if (z && z !== i.sizes[0].id) this.sized(z); }
   tap(x) { if (x === undefined) return this.open(); const b = this.cups.getBoundingClientRect(), d = (x - b.left - b.width / 2) * this.turn.sign(), e = Math.abs(d) < this.geo.D * .55 ? 0 : Math.sign(d); e ? this.turn.by(e) : this.open(); }
   open() { location.hash = `#/drink/${this.list[this.turn.i].id}`; }
   /* ---------- by itself ---------- */

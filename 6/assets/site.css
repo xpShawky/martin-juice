@@ -50,3 +50,11 @@ html{color-scheme:dark}html[lang=en]{--ct-w:900}
 .ct-seg em{white-space:nowrap}@media(max-width:599px){.look-rows .ct-card:not(.plain) .ct-buy:not(.one){grid-template-columns:minmax(0,1fr)}.look-rows .ct-card:not(.plain) .one .ct-step span{font-size:0}.look-rows .ct-card:not(.plain) .one .ct-step b{font-size:18px}}
 @media(max-width:389px){[data-page=drink] .ct-bar .ct-btn{padding-inline:16px;gap:8px;font-size:16px}}
 @media(max-width:389px){.look-rows .ct-card:not(.plain) .ct-add.line svg{display:none}}
+/* ---------- the menu on the same black mirror: no boxes, every cup in its own light and again in the floor under it; what is in the cart has the lamp on ---------- */
+:is(.ct-menu,.ct-more,.ct-doors) .ct-tile{background:none;border-radius:0;overflow:visible}:is(.ct-menu,.ct-more,.ct-doors) .ct-cup{bottom:20%}:is(.ct-menu,.ct-more,.ct-doors,.ct-stage) .ct-pic{-webkit-box-reflect:below -1px linear-gradient(transparent 74%,rgb(0 0 0/.38))}:is(.ct-menu,.ct-more,.ct-doors) .ct-soft{display:none}
+:is(.ct-menu,.ct-more,.ct-doors) .ct-tile::before{content:"";position:absolute;inset:-6% -14% 0;background:radial-gradient(50% 46% at 50% 46%,rgb(255 226 196/.22),rgb(255 226 196/.07) 58%,transparent),radial-gradient(44% 5% at 50% 80%,rgb(255 238 218/.34),transparent);transition:opacity .35s}
+.ct-card.has .ct-tile::before{background:radial-gradient(52% 50% at 50% 46%,rgb(255 205 120/.52),rgb(255 205 120/.16) 60%,transparent),radial-gradient(50% 6% at 50% 80%,rgb(255 226 170/.7),transparent)}
+.look-rows .ct-card:not(.plain){grid-template-columns:118px minmax(0,1fr);border-color:rgb(255 255 255/.14)}.look-rows .ct-card:not(.plain) .ct-tile{width:118px;aspect-ratio:1/1.3}@media(min-width:760px){.look-rows .ct-card:not(.plain){grid-template-columns:150px minmax(0,1fr)}.look-rows .ct-card:not(.plain) .ct-tile{width:150px}}
+/* what stands a little outside its box never makes the page wider */
+:is(.ct-menu,.ct-more){overflow-x:clip}
+@media(min-width:760px){.look-rows .ct-card:not(.plain) .ct-step span{font-size:0}.look-rows .ct-card:not(.plain) .ct-step b{font-size:18px}}

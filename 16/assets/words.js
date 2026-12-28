@@ -2,7 +2,7 @@
 export const WORDS = {
   ar: {
     title: 'مارتن جوس: عصير فريش وقهوة وجيلاتو',
-    what: ['عصير فريش', 'وقهوة', 'وجيلاتو'], how: 'اطلب أونلاين واستلم من أقرب فرع، أو نوصّلك.', foot: 'عصير فريش وقهوة وجيلاتو',
+    who: 'عصير فريش وقهوة وجيلاتو', what: 'موسم الهوت شوكليت', how: 'بالكريمة وبسكوتة الزنجبيل، أو بالمارشميلو المحمّص.', foot: 'عصير فريش وقهوة وجيلاتو',
     menu: 'المنيو', see: 'شوف المنيو',
     pom: 'رمان بالشوكولاتة', pomAlt: 'شوكولاتة بتنزل على حبّ الرمان',
     juice: 'عصير فريش', juiceP: 'فاكهة طازة كل مرة، من غير نكهات صناعية.',
@@ -12,7 +12,7 @@ export const WORDS = {
   },
   en: {
     title: 'Martin Juice: fresh juice, coffee and gelato',
-    what: ['Fresh juice,', 'coffee', 'and gelato'], how: 'Order online and pick up from your nearest branch, or get it delivered.', foot: 'Fresh juice, coffee and gelato',
+    who: 'Fresh juice, coffee and gelato', what: 'Hot chocolate season', how: 'With cream and a gingerbread man, or with toasted marshmallows.', foot: 'Fresh juice, coffee and gelato',
     menu: 'Menu', see: 'See the menu',
     pom: 'Pomegranate and chocolate', pomAlt: 'Melted chocolate running over pomegranate seeds',
     juice: 'Fresh juice', juiceP: 'Real fresh fruit every time. No artificial flavours.',

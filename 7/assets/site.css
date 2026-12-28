@@ -1,6 +1,8 @@
-/* 7. Made for You. One sheet of warm paper from the first screen to the last, soft light from above; plum words, and yellow on what you press. */
-:root{--paper:#faf1e5;--plum:#741f61;--lit:radial-gradient(85% 72% at 50% 40%,#fffaf2,#f8eada 62%,#f1dec8);
---ct-bg:var(--paper);--ct-ink:#33102b;--ct-mute:#6d5262;--ct-line:rgb(74 32 40/.17);--ct-tile:var(--lit);--ct-panel:#fffaf3;--ct-field:#fffdf9;--ct-act:#ffda2a;--ct-act-ink:#33102b;--ct-sel:var(--plum);--ct-sel-ink:#fff;--ct-soft:rgb(120 62 40/.095);--ct-r:26px;--ct-w:800;--ct-foot:#2f0a22;--ct-g:16px}
+/* 7. Made for You. One grey studio from the first screen to the menu: a light wall, a grey floor, two soft lights at the sides, and every cup stands on that floor and shows in it. Plum words, yellow on what you press. */
+:root{--paper:#efedea;--plum:#741f61;
+/* wall, the light where it meets the floor, floor, and back into the page */
+--set:linear-gradient(#efedea,#dcd9d5 16%,#d6d3cf 40%,#e9e7e4 58%,#f1efed 64%,#cbc7c2 69%,#d3cfcb 80%,#dedbd7 91%,#efedea);--lit:linear-gradient(#dcd9d5,#d6d3cf 42%,#ecebe8 62%,#f3f1ef 67%,#cbc7c2 72%,#d6d3cf 86%,#dedbd7);
+--ct-bg:var(--paper);--ct-ink:#33102b;--ct-mute:#5b4654;--ct-line:#cfcac6;--ct-tile:var(--lit);--ct-panel:#faf9f7;--ct-field:#fff;--ct-act:#ffda2a;--ct-act-ink:#33102b;--ct-sel:var(--plum);--ct-sel-ink:#fff;--ct-soft:rgb(51 16 43/.075);--ct-r:26px;--ct-w:800;--ct-foot:#2f0a22;--ct-g:16px}
 html[lang=en]{--ct-w:600}
 @media(min-width:600px){:root{--ct-g:28px}}
 @media(min-width:900px){:root{--ct-r:32px;--ct-g:max(clamp(28px,3.4vw,64px),calc((100vw - 1600px)/2))}body{font-size:18px}}
@@ -8,7 +10,10 @@ h1,h2{font-family:var(--ct-big);font-weight:var(--ct-w);line-height:1.28;text-wr
 .home{overflow:clip}.home img{max-width:none}
 
 /* ---------- the drink that is made in front of you ---------- */
-.hero{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto auto;height:calc(100svh - 64px);min-height:560px;max-height:940px;padding-top:var(--ct-head);background:radial-gradient(70% 34% at 50% 58%,#fffbf5,transparent),radial-gradient(95% 15% at 50% 65%,rgb(214 172 128/.34),transparent)}
+.hero{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto auto;height:calc(100svh - 64px);min-height:560px;max-height:940px;padding-top:var(--ct-head)}
+.studio{grid-area:1/1;margin:calc(var(--ct-head)*-1) 0 -92px;background:url(img/studio-p.webp) 50% 100%/cover no-repeat;pointer-events:none;-webkit-mask:linear-gradient(#000 calc(100% - 92px),transparent);mask:linear-gradient(#000 calc(100% - 92px),transparent)}.hero>:not(.studio){z-index:1}.stage{grid-area:1/1}
+/* what stands on the floor shows in it */
+.pour :is(.done,.empty),.stand img:not(.soft),:is(.ct-menu,.ct-rail,.ct-doors,.ct-stage) .ct-pic{-webkit-box-reflect:below -1px linear-gradient(transparent 76%,rgb(0 0 0/.3))}
 .stage{position:relative;min-height:0;clip-path:inset(0 -100vw -120px)}
 .pour{position:absolute;left:50%;bottom:12px;height:calc(100% + 26px);aspect-ratio:11/15;transform:translateX(-50%)}.pour>:not(.soft){position:absolute;inset:0;width:100%;height:100%}
 .pour .soft,.stand .soft{position:absolute;width:172.7%;left:-36.4%;bottom:-8.2%;height:22%;pointer-events:none}
@@ -18,7 +23,7 @@ h1,h2{font-family:var(--ct-big);font-weight:var(--ct-w);line-height:1.28;text-wr
 .name{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 10px 0 6px;font-weight:600;font-size:15.5px;color:var(--plum)}.name svg{width:16px;height:16px;stroke-width:2.6}[dir=ltr] .name{padding:0 6px 0 10px}
 .say{grid-row:3;text-align:center;padding:2px 14px 18px}.say h1{font-size:min(8.1vw,42px)}html[lang=en] .say h1{font-size:min(8.6vw,38px)}.say p{font-size:15.5px;line-height:1.45;color:var(--ct-mute);text-wrap:balance;margin-top:3px}.say .ct-cta{justify-content:center;margin-top:12px}.say .ct-btn{min-width:210px}
 .steps li{display:flex;align-items:center;gap:12px;min-height:44px;font-weight:600;color:var(--ct-mute);transition:color .2s}.steps i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-variant-numeric:lining-nums;box-shadow:inset 0 0 0 1.5px var(--ct-line);transition:background-color .2s}.steps .on{color:var(--ct-ink)}.steps .on i{background:var(--ct-act);color:var(--ct-act-ink);box-shadow:none}
-@media(min-width:900px){.hero{grid-template:minmax(0,1fr)/minmax(0,1.3fr) clamp(300px,32vw,480px) minmax(0,.86fr);gap:0 clamp(18px,2.4vw,44px);height:100vh;min-height:620px;max-height:1060px;padding-inline:var(--ct-g);background:radial-gradient(56% 78% at 47% 50%,#fffcf7,transparent),radial-gradient(46% 9% at 47% 90%,rgb(214 172 128/.36),transparent)}[dir=ltr] .hero{background:radial-gradient(56% 78% at 53% 50%,#fffcf7,transparent),radial-gradient(46% 9% at 53% 90%,rgb(214 172 128/.36),transparent)}
+@media(min-width:900px){.hero{grid-template:minmax(0,1fr)/minmax(0,1.3fr) clamp(300px,32vw,480px) minmax(0,.86fr);gap:0 clamp(18px,2.4vw,44px);height:100vh;min-height:620px;max-height:1060px;padding-inline:var(--ct-g)}.studio{grid-area:1/1/2/4;margin:calc(var(--ct-head)*-1) calc(var(--ct-g)*-1) 0;background:url(img/studio.webp) 50% 42%/cover no-repeat;-webkit-mask:linear-gradient(#000 84%,transparent);mask:linear-gradient(#000 84%,transparent)}
 .stage{grid-area:1/2}.pour{bottom:clamp(44px,8vh,84px);height:calc(100% - clamp(16px,4vh,50px))}
 .say{grid-area:1/1;align-self:center;text-align:start;padding:0 0 4vh}.say h1{font-size:clamp(50px,5.65vw,104px);line-height:1.22}html[lang=en] .say h1{font-size:clamp(48px,5.3vw,98px);line-height:1;text-wrap:wrap}.say p{font-size:21px;margin-top:18px;max-width:27em}.say .ct-cta{justify-content:flex-start;margin-top:30px}.say .ct-btn{min-width:236px;min-height:64px;border-radius:32px;font-size:20px}
 .order{grid-area:1/3;align-self:end;display:grid;justify-items:start;padding-bottom:clamp(44px,8vh,84px)}.order .steps{display:block}.name{font-size:20px;font-weight:700;padding:0!important;margin-bottom:8px}.name svg{width:19px;height:19px}.steps li{font-size:18px;min-height:48px}}
@@ -44,7 +49,21 @@ h1,h2{font-family:var(--ct-big);font-weight:var(--ct-w);line-height:1.28;text-wr
 .where{display:grid;gap:22px;padding-bottom:64px}.where>img{width:calc(100% + var(--ct-g)*2);margin-inline:calc(var(--ct-g)*-1);height:auto;aspect-ratio:5/4;object-fit:cover;object-position:50% 70%}.ct-places li{background:var(--ct-panel);box-shadow:none}
 @media(min-width:900px){.where{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(36px,4.6vw,84px);align-items:center;padding-block:130px}.where>img{width:100%;margin:0;aspect-ratio:auto;height:min(700px,82vh);border-radius:var(--ct-r)}.where .ct-places li{padding:22px}}
 
-/* ---------- the counter's own pages on the same paper ---------- */
+/* ---------- the counter's own pages in the same studio ---------- */
 .ct-foot nav{align-content:start}.ct-links [aria-current]{text-decoration-color:var(--ct-act);text-decoration-thickness:4px}
-.ct-stage{background:radial-gradient(70% 56% at 50% 46%,#fffcf7,transparent),radial-gradient(80% 10% at 50% 89.5%,rgb(214 172 128/.36),transparent)}
-@media(min-width:900px){.ct-stage{background:none;max-height:none;overflow:visible}.ct-drink{--x:71%;background:radial-gradient(44% 62% at var(--x) 48%,#fffcf7,transparent),radial-gradient(32% 9% at var(--x) 90.5%,rgb(214 172 128/.38),transparent);overflow-x:clip}[dir=ltr] .ct-drink{--x:29%}}
+.ct-stage{background:linear-gradient(transparent 82%,var(--paper)),url(img/studio-p.webp) 50% 100%/cover no-repeat}.ct-stage .ct-cup{bottom:15%;height:calc(var(--f)*74%)}
+@media(min-width:900px){.ct-stage{background:none;max-height:none;overflow:visible}.ct-drink{background:linear-gradient(transparent 82%,var(--paper)),url(img/studio.webp) 50% 30%/cover no-repeat;overflow-x:clip}}
+/* the menu: a row is one set in the studio. The floor runs from edge to edge under all the cups of the row, and each one shows in it */
+:is(.ct-menu:not(.look-rows),.ct-more,.home) :is(.ct-rail,.ct-grid,.ct-doors){--gp:14px}:is(.ct-menu:not(.look-rows),.ct-more,.home) .ct-tile{background:none;border-radius:0;overflow:visible;isolation:auto;aspect-ratio:1/1.12}:is(.ct-menu:not(.look-rows),.ct-more,.home) .ct-cup{bottom:17%}
+:is(.ct-menu:not(.look-rows),.ct-more,.home) .ct-tile::before{content:"";position:absolute;z-index:-1;inset:0 calc(var(--gp)*-.5 - 14px);background:var(--set)}
+:is(.ct-rail,.ct-grid,.ct-doors){position:relative;z-index:0}.ct-soft{filter:contrast(1.1)}
+@media(min-width:900px){:is(.ct-menu:not(.look-rows),.ct-more,.home) :is(.ct-rail,.ct-grid,.ct-doors){--gp:20px}}
+@media(min-width:900px){.home .ct-doors>:first-child .ct-tile::before{inset-inline-start:calc(var(--ct-g)*-1)}.home .ct-doors>:last-child .ct-tile::before{inset-inline-end:calc(var(--ct-g)*-1)}}
+/* by taste: the real fruit, one press */
+.tastes{margin:2px 0 20px}.tastes h2{font:var(--ct-w) 20px/1.4 var(--ct-big);margin-bottom:6px}.tastes .row{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--ct-g)*-1);padding:2px calc(var(--ct-g) - 4px)}.tastes .row::-webkit-scrollbar{display:none}
+.tastes button{flex:none;display:grid;justify-items:center;align-content:start;gap:2px;width:86px;padding:8px 4px 9px;border-radius:18px;font-weight:600;font-size:14px;line-height:1.3;text-align:center;touch-action:manipulation}.tastes img{width:66px;height:50px;object-fit:contain}.tastes [aria-pressed=true]{background:var(--ct-panel);box-shadow:inset 0 0 0 2px var(--plum);color:var(--plum)}
+@media(min-width:900px){.tastes{margin-bottom:34px}.tastes .row{gap:10px;margin-inline:-8px;padding-inline:8px;flex-wrap:wrap;overflow:visible}.tastes button{width:112px;font-size:15.5px;padding:12px 6px}.tastes img{width:88px;height:66px;transition:transform .16s}.tastes h2{font-size:24px}}@media(hover:hover){.tastes button:hover img{transform:scale(1.06)}}
+/* the cart is a cup, and every drink is one more layer in it */
+.gl{fill:none}.gl .o{stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}.ct-cart>svg.gl{width:25px;height:30px;overflow:visible}.gl.big{width:62px;height:82px;margin-inline-start:auto;flex:none}.gl.big .o{stroke-width:2;stroke:var(--ct-ink)}.ct-basket header.top{display:flex;align-items:flex-end;gap:12px}.ct-side h2 .gl.big{width:44px;height:58px;margin-block:-8px}
+/* what stands a little outside its box never makes the page wider */
+:is(.ct-menu,.ct-more){overflow-x:clip}

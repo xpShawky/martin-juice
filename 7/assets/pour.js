@@ -1,6 +1,6 @@
 // The drink that is made in front of you: pomegranate falls into the cup, chocolate comes down over it, twice. A film of transparent pictures in one file,
 // drawn on a canvas over the photographed empty cup; its last picture is the finished drink itself. It runs, the drink stands a while, and it is made again.
-const still = matchMedia('(prefers-reduced-motion: reduce)'), wait = (ms) => new Promise((r) => setTimeout(r, ms)), HOLD = 4200, FADE = 450;
+export const still = matchMedia('(prefers-reduced-motion: reduce)'), wait = (ms) => new Promise((r) => setTimeout(r, ms)), HOLD = 4200, FADE = 450;
 /** read while it arrives: it starts as soon as its first pictures are here and never runs ahead of the line */
 class Film {
   constructor(canvas, url) { Object.assign(this, { c: canvas, url, pics: new Map(), k: 0, have: 0 }); this.open = new Promise((ok, no) => { this.ok = ok; this.no = no; }); this.open.catch(() => {}); }

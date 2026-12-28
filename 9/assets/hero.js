@@ -1,6 +1,6 @@
 // The first screen: what Martin is, the button, and the cup whose printed line leaves the cup, lies down on the ledge and goes round "Add to cart".
 import { Slider } from '../../shared/ui/slider.js'; import { warm } from '../../shared/ui/swap.js';
-import { Line, curve, still, NS } from './thread.js'; import { shape, css } from './shapes.js';
+import { Line, curve, still, NS } from './thread.js'; import { shape, css } from './shapes.js'; import { knot } from './tied.js';
 const $ = (q, e) => e.querySelector(q), $$ = (q, e) => [...e.querySelectorAll(q)];
 /** the end of the printed line, continued over the cup to its edge: the round cup's print ends low, the tall one's at the slice of lemon */
 const TAIL = { r: 'M567 1300 C567 1312 566 1320 569 1332 C573 1350 582 1361 596 1366 C612 1373 632 1377 650 1374 C670 1370 688 1360 704 1350 C718 1340 733 1326 748 1322 C763 1316 780 1314 792 1318', L: 'M388 946 C376 980 352 1010 350 1056 C348 1110 384 1168 440 1190 C500 1212 560 1204 612 1222 C664 1240 690 1290 728 1308 C750 1318 774 1320 792 1318' };
@@ -26,9 +26,13 @@ export class Hero {
     this.fill(); this.measure();
     if (!this.slider) this.slider = new Slider(b, { start: this.at, layout: (d) => this.layout(d), step: () => this.geo.X1, onChange: (k) => { this.at = k; this.fill(); }, onMove: (p) => { this.wake(p); this.live(p); }, onTap: () => C.go('drink/' + this.item.id) });
     this.slider.draw(); this.live();
-    h.addEventListener('click', (e) => { const g = e.target.closest('[data-go]'), z = e.target.closest('.hbuy [data-size]'); if (g) this.slider.go(this.at + Number(g.dataset.go)); if (z) { this.dress(this.at, z.dataset.size, true); this.cost(); } }); }
+    h.addEventListener('click', (e) => { const g = e.target.closest('[data-go]'), z = e.target.closest('.hbuy [data-size]'); if (g) this.slider.go(this.at + Number(g.dataset.go)); if (z) { this.dress(this.at, z.dataset.size, true); this.cost(); setTimeout(() => this.tie(), 280); } }); }
   end() { this.on = false; cancelAnimationFrame(this.run); this.run = 0; this.fin?.(); }
-  fill() { const { C, item: i, el: h } = this; h.parentElement.style.setProperty('--hc', css(i.sizes[0].color || i.color)); const a = $('h1 a', h), b = $('.brush', h); a.textContent = C.t(i.name); a.href = '#/drink/' + i.id; if (b) b.textContent = i.name.en; if (this.geo) this.name(); this.buy.innerHTML = C.buy(i); $('.hnav span', h).textContent = `${this.at + 1} / ${this.list.length}`; $$('.hnav .arr', h).forEach((x, k) => x.setAttribute('aria-disabled', k ? this.at === this.list.length - 1 : this.at === 0)); const z = $('[aria-checked=true]', this.buy)?.dataset.size; if (z && z !== this.sizes[i.id]) this.dress(this.at, z); this.cost(); }
+  fill() { const { C, item: i, el: h } = this; h.parentElement.style.setProperty('--hc', css(i.sizes[0].color || i.color)); const a = $('h1 a', h), b = $('.brush', h); a.textContent = C.t(i.name); a.href = '#/drink/' + i.id; if (b) b.textContent = i.name.en; if (this.geo) this.name(); this.buy.innerHTML = C.buy(i); $('.hnav span', h).textContent = `${this.at + 1} / ${this.list.length}`; $$('.hnav .arr', h).forEach((x, k) => x.setAttribute('aria-disabled', k ? this.at === this.list.length - 1 : this.at === 0)); const z = $('[aria-checked=true]', this.buy)?.dataset.size; if (z && z !== this.sizes[i.id]) this.dress(this.at, z); this.cost(); this.soon(); }
+  /** the thread goes round the foot of every cup that is in the cart */
+  tie() { if (!this.box || !this.geo) return; this.list.forEach((i, k) => { const n = this.C.shop.of(i.id), c = $('.cup', this.cups[k]); if (n || c._knot) { const on = knot(c, i, this.sizes[i.id], n, this.geo.u * Number(this.cups[k].dataset.s || 1), $('img', c)); if (on && k === this.at && this.on && !still.matches) for (const p of on.flatMap((s) => [...s.children])) { const l = p.getTotalLength(); p.animate([{ strokeDasharray: `${l} ${l + 9}`, strokeDashoffset: l }, { strokeDasharray: `${l} ${l + 9}`, strokeDashoffset: 0 }], { duration: 560, easing: 'cubic-bezier(.4,.1,.2,1)' }); } } }); }
+  /** the other size of the drink in the middle is unpacked before anybody asks for it */
+  soon() { const i = this.item; clearTimeout(this.wait); this.wait = setTimeout(() => i.sizes.forEach((z) => warm(this.C.shop.img(i, z.id, this.big ? 1100 : 640))), 500); }
   cost() { const i = this.item, z = i.sizes.find((x) => x.id === this.sizes[i.id]) || i.sizes[0]; $('.hprice', this.el).innerHTML = `<b>${z.price}</b> ${this.C.w('egp')}`; }
 
   /* ---------- the measures of the screen ---------- */

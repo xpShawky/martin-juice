@@ -1,17 +1,17 @@
-// 7. Made for You. A drink is made in front of you, on warm paper. The counter (../shared/counter) does the ordering; this file is the first page.
+// 7. Made for You. A drink is made in front of you, in a grey studio. The counter (../shared/counter) does the ordering; this file is the first page.
 import { counter } from '../../shared/counter/counter.js'; import { Row } from '../../shared/ui/reels.js';
-import { WORDS, SHAKE } from './words.js'; import { Pour } from './pour.js';
+import { WORDS, SHAKE } from './words.js'; import { Pour } from './pour.js'; import { dress, top, begin } from './layers.js';
 const L = (n) => new URL(`./${n}`, import.meta.url).href, POM = 's-choco-pom', MOCHA = 'iced-coffee-mocha-coconut-shake';
 const steps = (l) => `<ol class="steps">${l.map((s, k) => `<li><i>${k + 1}</i>${s}</li>`).join('')}</ol>`, light = (el, k) => el?.querySelectorAll('li').forEach((x, n) => x.classList.toggle('on', n === k));
 const control = (C) => `<button type="button" class="ct-round" aria-label="${C.w('pause')}">${C.ico.pause}${C.ico.play}</button>`;
-/** a cup standing on the paper: its shadow and itself */
+/** a cup standing on the floor: its shadow and itself */
 const stand = (C, i, px) => `<span class="stand"><img class="soft" src="${C.shop.pic(`soft/${i.sizes[0]?.pic || i.pic}`)}" alt="" loading="lazy"><img src="${C.shop.img(i, i.sizes[0]?.id, px)}" alt="" width="1100" height="1500" loading="lazy" decoding="async"></span>`;
 
 let pour = null, rows = [], stop = null;
 const home = {
   html(C) { const T = WORDS[C.shop.lang], big = C.wide.matches, p = C.shop.item(POM), m = C.shop.item(MOCHA), px = big ? 1100 : 640, fresh = C.shop.in('fresh').filter((i) => i.sizes.length), g = C.shop.groups.find((x) => x.id === 'fresh');
     return `<div class="home">
-      <section class="hero"><div class="stage"><a class="pour" href="#/${p ? `drink/${POM}` : 'menu/season'}" aria-label="${T.pom}"><img class="soft" src="${C.shop.pic('soft/r_chocopom')}" alt=""><img class="empty" src="${L(`made/pom-empty-${px}.webp`)}" alt="" fetchpriority="high"><canvas></canvas><img class="done" src="${C.shop.pic(`r_chocopom-${px}`)}" alt="" decoding="async"></a></div>
+      <section class="hero"><i class="studio" aria-hidden="true"></i><div class="stage"><a class="pour" href="#/${p ? `drink/${POM}` : 'menu/season'}" aria-label="${T.pom}"><img class="soft" src="${C.shop.pic('soft/r_chocopom')}" alt=""><img class="empty" src="${L(`made/pom-empty-${px}.webp`)}" alt="" fetchpriority="high"><canvas></canvas><img class="done" src="${C.shop.pic(`r_chocopom-${px}`)}" alt="" decoding="async"></a></div>
         <div class="say"><h1>${T.what}</h1><p>${T.under}</p>${C.cta()}</div>
         <div class="order"><a class="name" href="#/${p ? `drink/${POM}` : 'menu/season'}">${T.pom}${C.ico.next}</a>${steps(T.pour)}</div></section>
       <section class="sec"><header class="hd"><h2>${T.groups}</h2></header>${C.cats()}</section>
@@ -28,4 +28,4 @@ const home = {
     stop = () => off.abort(); },
   end() { stop?.(); pour?.end(); rows.forEach((r) => r.end()); rows = []; stop = pour = null; },
 };
-await counter({ look: 'rails', logo: [L('logo-w.svg'), L('logo.svg')], over: true, title: (C) => WORDS[C.shop.lang].title, home });
+await counter({ look: 'rails', logo: [L('logo-w.svg'), L('logo.svg')], over: true, title: (C) => WORDS[C.shop.lang].title, home, dress, menu: { top, begin } });

@@ -25,6 +25,10 @@ export class Line {
   /** what happens when the line has come this far */
   mark(run) { this.marks.push({ i: this.p.length - 1, run }); return this; }
   loop(x, y, r, turn = 1, from = Math.PI / 2, ry = r) { for (let i = 0; i <= 12; i++) { const a = from + turn * (i / 12) * Math.PI * 2; this.to(x + Math.cos(a) * r, y + Math.sin(a) * ry); } return this; }
+  /** caught: n loops round a standing cup, with loose ends lying on the shelf. r is half its width near the foot, s the direction */
+  caught(x, y, u, r, n = 1, s = 1, tail = .1) { const q = (a, b) => this.to(x + s * a * u, y - b * u); this.front(false); if (tail) q(-(r + tail), -.004); q(-(r + .045), .022); for (let i = 0; i < n; i++) { const k = i * .05, w = r * (1 + i * .02) + .012; this.front(); q(-w, .062 + k); q(-w * .55, .032 + k); q(0, .024 + k); q(w * .55, .034 + k); this.front(false); q(w, .078 + k); q(w * .3, .128 + k); q(-w * .6, .122 + k); } this.front(); const k = (n - 1) * .05, w = r * (1 + n * .02) + .012; q(-w, .108 + k); q(-w * .5, .078 + k); q(w * .2, .068 + k); q(w * .75, .078 + k); this.front(false); q(w + .03, .05 + k * .6); if (tail) { q(r + .075, .012); q(r + tail + .03, -.004); } return this; }
+  /** a cup with its straw in one stroke: the line comes down as the straw, runs along the rim and round the cup, and leaves under it */
+  glass(x, y, q = 1) { const t = y - 13, b = y + 17; return this.to(x, y - 40, x + q * 8, y - 31, x + q * 4, y - 20, x + q * 1, t - 1, x - q * 11, t, x - q * 14.5, t + 1, x - q * 14, t + 5, x - q * 11, b - 4, x - q * 9.5, b, x - q * 6, b + 1, x + q * 6, b + 1, x + q * 9.5, b, x + q * 11, b - 4, x + q * 14, t + 5, x + q * 14.5, t + 1, x + q * 11, t, x - q * 11, t, x - q * 14.5, t + 1, x - q * 14, t + 5, x - q * 11, b - 4, x - q * 9, b + .5, x - q * 2, b + 1.5, x, b + 6); }
   /** once round a button: it comes down on one side (d 1: the left one), goes under, up the far side, back over the top, and passes outside its own beginning */
   round(x, y, hw, hh, d, grow = 5) { const A = Math.PI, r = hh, s = Math.max(0, hw - hh), at = (cx, a, o = 0) => this.to(x + d * (cx + Math.cos(a) * (r + o)), y + Math.sin(a) * (r + o * .5));
     for (const a of [1, .83, .67]) at(-s, a * A); this.to(x - d * s * .4, y + r + .6, x + d * s * .35, y + r - .4); for (const a of [.4, .2, 0, -.2, -.4]) at(s, a * A); this.to(x + d * s * .3, y - r - .6, x - d * s * .45, y - r + .2); for (const [a, o] of [[-.62, .2], [-.82, .6], [-1, 1]]) at(-s, a * A, grow * o); return this; }
@@ -32,6 +36,8 @@ export class Line {
   over(x, y, hw, hh, d) { const A = Math.PI, r = hh, s = Math.max(0, hw - hh), at = (cx, a) => this.to(x + d * (cx + Math.cos(a) * r), y - Math.sin(a) * r);
     for (const a of [1, .83, .67]) at(-s, a * A); this.to(x - d * s * .4, y - r - .6, x + d * s * .35, y - r + .4); for (const a of [.4, .2, 0, -.2, -.4]) at(s, a * A); return this.to(x + d * s * .3, y + r + .8, x - d * s * .4, y + r + 2.5, x - d * (s + r * .35), y + r + 9); }
 }
+/** a short piece of the thread, drawn at once: svgs are the layer behind and the layer in front */
+export function plain([B, F], line, w = 2.4) { const P = line.p, C = curve(P); B.replaceChildren(); F.replaceChildren(); let i = 0; while (i < C.length) { let j = i, d = `M${P[i].x.toFixed(1)} ${P[i].y.toFixed(1)}`; while (j < C.length && P[j].f === P[i].f && P[j].c === P[i].c) d += C[j++]; strokes(P[i].f ? F : B, d, P[i].c, w); i = j; } }
 /** draws a finished Line into the two layers and keeps it in step with the scroll */
 export class Thread {
   constructor(back, front) { this.back = back; this.front = front; this.cur = this.max = 0; this.tick = this.tick.bind(this); }
