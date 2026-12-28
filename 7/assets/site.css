@@ -67,3 +67,6 @@ h1,h2{font-family:var(--ct-big);font-weight:var(--ct-w);line-height:1.28;text-wr
 .gl{fill:none}.gl .o{stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}.ct-cart>svg.gl{width:25px;height:30px;overflow:visible}.gl.big{width:62px;height:82px;margin-inline-start:auto;flex:none}.gl.big .o{stroke-width:2;stroke:var(--ct-ink)}.ct-basket header.top{display:flex;align-items:flex-end;gap:12px}.ct-side h2 .gl.big{width:44px;height:58px;margin-block:-8px}
 /* what stands a little outside its box never makes the page wider */
 :is(.ct-menu,.ct-more){overflow-x:clip}
+/* ---------- the third view: the portrait in the studio (show.js) ---------- */
+.s-studio7 .ct-room{background:linear-gradient(transparent 86%,var(--paper)),url(img/studio.webp) 50% 58%/cover no-repeat}@media(max-width:899px){.s-studio7 .ct-room{background:linear-gradient(transparent 86%,var(--paper)),url(img/studio-p.webp) 50% 100%/cover no-repeat}}.s-studio7 .ct-pic{-webkit-box-reflect:below -1px linear-gradient(transparent 78%,rgb(0 0 0/.34))}
+.s-studio7 .tastes{margin:6px var(--ct-g) 0}.s-studio7 .tastes h2{text-align:center;font-size:18px}@media(min-width:760px){.s-studio7 .tastes .row{justify-content:center}}

@@ -19,5 +19,5 @@ addEventListener('click', (e) => { if (e.target.closest?.('[data-down]')) day?.g
 /** the sky over each group of the menu: the afternoon goes by while you read down */
 const SKY = { fresh: 0, shakes: 1, coffee: 3, family: 4, gelato: 1, season: 4 }, sky = (c, g, usual) => { root.dataset.when = season.snow ? 'snow' : 'day'; const k = SKY[g.id] ?? 0; return `<div class="sky ${k === 4 ? 'dusk' : ''}" style="--sky:url(${L(`sky-${root.dataset.when}-${k}.webp`)})">${usual}</div>`; };
 root.dataset.when = season.snow ? 'snow' : 'day'; season.on((v) => { root.dataset.when = v; });
-await counter({ look: 'grid', menu: { head: sky }, logo: [L('lockup-w.svg'), L('lockup.svg')], over: true, title: () => w('site'), foot: () => w('foot'), home });
+await counter({ look: 'grid', show: () => import('./show.js'), menu: { head: sky }, logo: [L('lockup-w.svg'), L('lockup.svg')], over: true, title: () => w('site'), foot: () => w('foot'), home });
 const again = () => { if (!root.classList.contains('paged')) return; scrollTo({ top: 0, behavior: 'instant' }); opened = false; stood = null; C.redraw(); }; season.on(again); tall.addEventListener('change', again);

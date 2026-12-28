@@ -39,7 +39,7 @@ export class Order {
   constructor(C) { this.C = C; this.new = null; addEventListener('hashchange', () => document.getElementById('tie')?.classList.remove('on')); addEventListener('click', (e) => { if (e.target.closest?.('[data-size]')) setTimeout(() => this.dress(), 260); }); addEventListener('resize', () => { clearTimeout(this.t); this.t = setTimeout(() => this.dress(), 180); }); }
   dress(page = document.body.dataset.page) {
     const { C } = this, root = document.getElementById('page'); if (!C.shop) return;
-    for (const c of $$('.ct-card[data-id],.ct-drink', root)) { const id = c.dataset.id || c.dataset.drink, i = C.shop.item(id), cup = $('.ct-cup', c), pic = cup && $('.ct-pic', cup), n = C.shop.of(id), step = $('.ct-step', c); if (!i) continue;
+    for (const c of $$('.ct-card[data-id],.ct-drink,.ct-turn>[data-id]', root)) { const id = c.dataset.id || c.dataset.drink, i = C.shop.item(id), cup = $('.ct-cup', c), pic = cup && $('.ct-pic', cup), n = C.shop.of(id), step = $('.ct-step', c); if (!i) continue;
       if (pic && (n || cup._knot)) { const got = i.sizes.filter((x) => C.shop.of(id, x.id)), z = n ? C.sizeOf(i)?.id : ''; const on = knot(cup, i, z, got.length ? n : 0, cup.offsetHeight / 1.5, pic); if (on && this.new === id) on.forEach((s) => pull($$('path', s), 560)); }
       if (step && !$('.ring', step)) ring(step, threadColor(i), this.new === id); }
     if (page === 'cart' && C.shop.count) { const top = $('.ct-basket header.top', root); if (top && !$('.tied', root)) { const b = document.createElement('div'); b.className = 'tied'; b.setAttribute('aria-hidden', 'true'); top.after(b); const big = C.wide.matches; tied(b, C, C.shop.cups, { ...room(C.shop.cups, b.clientWidth, big ? 150 : 96, big ? 84 : 58), w: big ? 2.8 : 2.2 }); } }
@@ -47,7 +47,7 @@ export class Order {
   /** a drink went into the cart: the note at the edge of the screen is the cart itself, tied */
   added(item, size) {
     const { C } = this; this.new = item.id; $$('.ring', document).forEach((r) => { if (r.closest('[data-buy]')?.dataset.buy === item.id) r.remove(); }); $$('.ct-card', document).forEach((c) => { if (c.dataset.id === item.id) { const k = $('.ct-cup', c); if (k) k._knot = ''; } }); this.dress(); setTimeout(() => { this.new = null; }, 60);
-    if (document.body.dataset.page === 'menu' && innerWidth >= 1180) return true;
+    if (document.querySelector('.ct-side')?.offsetParent) return true;
     let b = document.getElementById('tie'); if (!b) { b = document.createElement('a'); b.id = 'tie'; b.href = '#/cart'; b.innerHTML = '<span class="tied" aria-hidden="true"></span><span class="w" role="status"><b></b><u></u></span>'; document.body.append(b); }
     $('b', b).textContent = C.w('added', C.t(item.name)); $('u', b).textContent = C.w('viewCart'); b.classList.add('on'); const t = $('.tied', b), cups = C.shop.cups, big = innerWidth >= 900; tied(t, C, cups, { u: Math.max(big ? 46 : 30, Math.min(big ? 62 : 38, room(cups, t.clientWidth, 70, 10).u)), w: 1.9, ends: 12, now: true });
     clearTimeout(this.off); this.off = setTimeout(() => b.classList.remove('on'), 3200); return true; }

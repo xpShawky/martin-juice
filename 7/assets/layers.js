@@ -22,10 +22,11 @@ const TASTES = [
   ['beans', 'قهوة', 'Coffee', /قهوة|لاتيه|ماكياتو|موكا|أفوجاتو|كابتشينو|إسبريسو|coffee|latte|macchiato|mocha|affogato|cappuccino|espresso/i], ['caramel', 'كراميل ومكسرات', 'Caramel and nuts', /كراميل|بندق|لوتس|فستق|caramel|nut\b|nuts|lotus|pistachio/i], ['green', 'كيوي وتفاح', 'Kiwi and apple', /كيوي|تفاح|kiwi|apple/i],
 ];
 const AR = { ar: 'اختار بالطعم', en: 'Pick by taste' };
-const of = (C, re) => { const l = C.shop.every.filter((i) => re.test(`${i.name.ar} ${i.name.en}`)), seen = new Set(); return l.filter((i) => !seen.has(i.id) && seen.add(i.id)); };
-export const top = (C) => { const k = C.shop.lang === 'ar' ? 1 : 2; return `<div class="tastes"><h2>${AR[C.shop.lang]}</h2><div class="row" role="group" aria-label="${AR[C.shop.lang]}">${TASTES.filter((x) => of(C, x[3]).length).map((x) => `<button type="button" data-taste="${x[0]}" aria-pressed="false"><img src="${new URL(`img/fam/${x[0]}.webp`, import.meta.url).href}" alt="" width="240" height="180" loading="lazy" decoding="async"><span>${x[k]}</span></button>`).join('')}</div></div>`; };
+export const of = (C, re) => { if (typeof re === 'string') re = TASTES.find((x) => x[0] === re)[3]; const l = C.shop.every.filter((i) => re.test(`${i.name.ar} ${i.name.en}`)), seen = new Set(); return l.filter((i) => !seen.has(i.id) && seen.add(i.id)); };
+export const tastes = (C) => { const k = C.shop.lang === 'ar' ? 1 : 2; return `<div class="tastes"><h2>${AR[C.shop.lang]}</h2><div class="row" role="group" aria-label="${AR[C.shop.lang]}">${TASTES.filter((x) => of(C, x[3]).length).map((x) => `<button type="button" data-taste="${x[0]}" aria-pressed="false"><img src="${new URL(`img/fam/${x[0]}.webp`, import.meta.url).href}" alt="" width="240" height="180" loading="lazy" decoding="async"><span>${x[k]}</span></button>`).join('')}</div></div>`; };
+export const top = (C) => tastes(C);
 export function begin(el, C) {
-  const row = el.querySelector('.tastes'); if (!row) return; const mark = (id) => row.querySelectorAll('[data-taste]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.taste === id)));
+  const row = el.querySelector('.ct-list .tastes'); if (!row) return; const mark = (id) => row.querySelectorAll('[data-taste]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.taste === id)));
   row.addEventListener('click', (e) => { const b = e.target.closest('[data-taste]'); if (!b) return; const x = TASTES.find((q) => q[0] === b.dataset.taste), on = b.getAttribute('aria-pressed') === 'true'; mark(on ? '' : x[0]); C.show(on ? '' : x[C.shop.lang === 'ar' ? 1 : 2], on ? null : of(C, x[3])); });
   el.addEventListener('click', (e) => { if (e.target.closest('[data-cat]')) mark(''); }); el.addEventListener('input', () => mark(''));
 }

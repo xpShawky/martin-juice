@@ -5,7 +5,7 @@ import { Arc } from './arc.js';
 const L = (n) => new URL(`./${n}`, import.meta.url).href;
 let arc = null;
 await counter({
-  look: 'grid', dark: true, over: true, logo: [L('logo-w.svg'), L('logo.svg')], title: (C) => WORDS[C.shop.lang].title,
+  look: 'grid', show: () => import('./show.js'), dark: true, over: true, logo: [L('logo-w.svg'), L('logo.svg')], title: (C) => WORDS[C.shop.lang].title,
   home: {
     html(C) {
       const w = WORDS[C.shop.lang], shakes = C.shop.in('shakes').filter((i) => i.sizes.length).slice(0, 3);

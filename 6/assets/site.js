@@ -5,7 +5,7 @@ import { Trio } from './trio.js';
 const L = (n) => new URL(`./${n}`, import.meta.url).href;
 let trio = null;
 await counter({
-  look: 'rows', dark: true, over: true, logo: [L('logo-w.svg'), L('logo.svg')], title: (C) => WORDS[C.shop.lang].title,
+  look: 'grid', show: () => import('./show.js'), dark: true, over: true, logo: [L('logo-w.svg'), L('logo.svg')], title: (C) => WORDS[C.shop.lang].title,
   dress(C) { document.querySelectorAll('#page .ct-card[data-id]').forEach((e) => e.classList.toggle('has', C.shop.of(e.dataset.id) > 0)); },
   home: {
     html(C) {

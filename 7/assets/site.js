@@ -28,4 +28,4 @@ const home = {
     stop = () => off.abort(); },
   end() { stop?.(); pour?.end(); rows.forEach((r) => r.end()); rows = []; stop = pour = null; },
 };
-await counter({ look: 'rails', logo: [L('logo-w.svg'), L('logo.svg')], over: true, title: (C) => WORDS[C.shop.lang].title, home, dress, menu: { top, begin } });
+await counter({ look: 'grid', show: () => import('./show.js'), logo: [L('logo-w.svg'), L('logo.svg')], over: true, title: (C) => WORDS[C.shop.lang].title, home, dress, menu: { top, begin } });

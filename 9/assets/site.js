@@ -32,5 +32,5 @@ const home = {
     stop = () => { off.abort(); eye.disconnect(); clearTimeout(late); cancelAnimationFrame(tk); }; },
   end() { stop?.(); road?.end(); hero?.end(); stop = road = null; },
 };
-await counter({ look: 'grid', logo: [L('logo.svg'), L('logo.svg')], over: true, title: (C) => WORDS[C.shop.lang].title, home,
+await counter({ look: 'grid', show: () => import('./show.js'), logo: [L('logo.svg'), L('logo.svg')], over: true, title: (C) => WORDS[C.shop.lang].title, home,
   dress(C, { page }) { (order ??= new Order(C)).dress(page); if (page === 'home') hero?.tie(); }, added: (C, { item, size }) => order.added(item, size) });

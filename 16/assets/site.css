@@ -61,3 +61,5 @@ body{font-weight:500;-webkit-font-smoothing:antialiased}#page{overflow-x:clip}
 @media(max-width:1179px){.ct-bar .ct-btn{white-space:nowrap;padding-inline:17px;gap:8px;font-size:16px}}
 /* what stands a little outside its box never makes the page wider */
 :is(.ct-menu,.ct-more){overflow-x:clip}
+/* ---------- the third view: a room for every group (show.js) ---------- */
+.s-rooms .ct-room i{inset:0;background:50% 100%/cover no-repeat;opacity:0;transition:opacity .45s}.s-rooms .ct-room .on{opacity:1}.s-rooms .ct-turn{overflow:hidden}.s-rooms .ct-front{padding-top:16px}@media(min-width:1400px){.s-rooms{margin-inline:var(--ct-g)}.s-rooms .ct-room{border-radius:var(--ct-r);overflow:hidden}}

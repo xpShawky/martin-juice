@@ -97,3 +97,9 @@ html[lang=ar] .ct-pay fieldset:first-of-type .ct-tick>span{font-size:15.5px}
 .look-tabs .ct-grid{row-gap:52px}@media(min-width:900px){.look-tabs .ct-grid{row-gap:76px}}
 /* what stands a little outside its box never makes the page wider */
 :is(.ct-menu,.ct-more){overflow-x:clip}
+/* ---------- the third view: a cup, its light, and the names (show.js) ---------- */
+.s-names .ct-tile .ct-cup::before,.s-names .ct-cup::before{opacity:1}.s-names .ct-front h2{position:absolute;width:1px;height:1px;min-height:0;overflow:hidden;clip-path:inset(50%)}.s-names .ct-turn{overflow:visible}
+.words13{position:relative;z-index:3;height:calc(var(--rh)*2.5);margin:0;padding:0;list-style:none;overflow:hidden}.words13 li{position:absolute;inset-inline:0;top:calc(var(--rh)*.55);height:var(--rh);display:grid;place-items:center;will-change:transform}.words13 button{font:var(--ct-w) 40px/1.15 var(--ct-big);color:var(--plum);white-space:nowrap;touch-action:manipulation}
+@media(max-width:899px){.words13 button{font-size:min(10.4vw,42px)}}
+@media(min-width:900px){.words13{position:absolute;top:0;inset-inline:50% var(--ct-g);height:var(--h);-webkit-mask:linear-gradient(transparent,#000 20% 80%,transparent);mask:linear-gradient(transparent,#000 20% 80%,transparent)}.words13 li{top:calc(50% - var(--rh)/2);justify-content:start;transform-origin:0 50%}[dir=rtl] .words13 li{transform-origin:100% 50%}.words13 button{font-size:clamp(50px,5.4vw,96px);text-align:start;line-height:1.02;max-width:none}}
+@media(max-width:899px){.s-names .ct-front{grid-template-columns:minmax(0,1fr)}.s-names .ct-front .ct-round{display:none}.s-names .ct-front .ct-buy{margin:0 4px}}
